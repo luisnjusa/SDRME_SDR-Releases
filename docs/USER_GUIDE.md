@@ -1,0 +1,328 @@
+# SDRMe Spectrum — Beginner's User Manual
+
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.86-alpha**)!
+
+Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
+
+> **What is an SDR?** Instead of a traditional radio with fixed knobs and a single tiny dial, an SDR plugs a small USB radio receiver into your computer. Your computer draws a live picture of all the radio signals around you at once — so you can literally *see* stations on screen and click on them to listen.
+
+---
+
+## Welcome & Before You Start
+
+To listen to live radio signals, you need three simple things:
+
+1. **A supported USB radio receiver + antenna**:
+   - **SDRplay RSP1A**, **RSPdx**, or **RSPdx-R2** — covers almost everything from longwave AM up through shortwave, FM, aircraft, and UHF (`1 kHz – 2 GHz`).
+   - **RTL-SDR Blog V3 or V4** — compact, affordable USB dongle (`500 kHz – 1.766 GHz`; the V4 tunes shortwave and AM natively, while the V3 switches to Direct Sampling automatically below `24 MHz`).
+   - *(No radio plugged in yet? You can still explore the whole app right now using the built-in **RF Simulator** under **Settings > RF Simulator**, or by playing back an **I/Q WAV** recording.)*
+2. **One-time driver setup** (Windows):
+   - **SDRplay radios**: install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
+   - **RTL-SDR Blog V3 / V4**: run [Zadig](https://zadig.akeo.ie/) once to attach the **WinUSB** driver to `Bulk-In, Interface (Interface 0)`.
+3. **Speakers or headphones** connected to your computer.
+
+> **Tip:** Always attach your antenna to the radio *before* plugging the radio into USB, and plug directly into a USB port on your PC rather than an unpowered USB hub.
+
+### Using Linux (64-bit PC AppImage & `.deb`)
+SDRMe Spectrum is also available for 64-bit Linux PCs (`amd64` / `x86_64`) on the GitHub Releases page:
+- **Ubuntu, Debian & Mint**: install with `sudo apt install ./SDRME_SDR-<version>-linux-amd64.deb` (adds a desktop menu entry).
+- **Other distributions**: download `SDRME_SDR-<version>-linux-x86_64.AppImage`, make it executable (`chmod +x`), and launch it *(on Ubuntu 24.04 it may need `libfuse2t64`; if it closes immediately, start with `--no-sandbox`)*.
+- **Drivers**: install the **SDRplay API for Linux** from [sdrplay.com/api](https://www.sdrplay.com/api/) for RSP1A/RSPdx, or add the one-time RTL-SDR udev rule (no Zadig needed on Linux). Settings and logs live in `~/.config/SDRME_SDR`.
+
+---
+
+## Your First 60 Seconds
+
+![Four simple steps to hear your first signal in SDRMe Spectrum](guide/quick-start-flow.svg)
+
+Follow these four steps the first time you open the app:
+
+1. **Plug in your radio** (with its antenna attached).
+2. In the top-left **Signal Source** box, choose **SDR Live** (leave **Hardware** on **Auto**) and click **Connect**.
+3. Click the bright cyan **Start Audio** button in the top-right corner.
+4. Click the **FM-BC** button under **Band** on the radio faceplate to jump to local FM broadcast radio — then click any tall bright peak on the colorful graph to hear a station immediately!
+
+If you do not hear anything yet, check two quick things:
+- Look at the **AF** volume knob next to the S-Meter and make sure it is not muted (**M** toggles mute).
+- Check the **Audio Output Device** drop-down in the left column under **Audio Output** to make sure your speakers or headphones are selected.
+
+---
+
+## Meet the Screen
+
+SDRMe Spectrum is laid out like a modern tabletop radio receiver, with five main zones:
+
+![Annotated map of the five main areas of the SDRMe Spectrum screen](guide/screen-tour.svg)
+
+Here is how the live screen looks in action:
+
+![SDRMe Spectrum main screen showing the left control rack, radio faceplate, live spectrum, waterfall, and audio scopes](guide/snap-main-overview.png)
+
+1. **Top Bar** — Hides or shows the left panel (**Ctrl+B**), opens your **Frequency Manager** (saved stations) and **SW Schedule** (shortwave broadcast directory), opens **Settings**, and turns audio **Start / Stop**.
+2. **Left Control Rack** — Collapsible drawers for connecting your radio (**Signal Source**), picking modes and filters (**Demodulator**), cleaning up static (**Noise Filter**), selecting speakers (**Audio Output**), recording (**Audio / Baseband Recorder**), and connecting external ham apps (**CAT Control**). Click **Collapse all** / **Expand all** at the top to tidy up in one click.
+3. **Radio Faceplate** — The heart of everyday listening: giant frequency digits, Back/History/Forward (`Ctrl+Z`), **Direct** frequency entry, **Bookmark**, **Mode pills**, the **FT8/FT4** button, rotary **Tune** and **AF** volume knobs, live **S-Meter**, **Step** size bar, and 20 **Band** preset buttons.
+4. **Live Spectrum & Waterfall** — The live view of the airwaves, with **Zoom**, **Floor**, **Range**, and **Auto** sliders neatly tucked along the right edge.
+5. **Bottom Decoders & Scopes** — Live text panels (**FT8 / FT4**, **CW Morse**, **POCSAG Pagers**, **M17**, **Voice Transcription**) and **Audio Spectrum & Oscilloscope**. Everything stays pinned cleanly inside your monitor without main-page scrolling — and you can click **Detach** on any text panel to float and drag it anywhere over the screen.
+
+---
+
+## Tuning Around & Finding Stations
+
+You never have to fight with tiny buttons — SDRMe Spectrum gives you six natural ways to move around the dial:
+
+![Close-up of the radio faceplate showing the frequency digits, history controls, mode pills, FT8/FT4 pill, knobs, S-Meter, Step bar, and 2-row Band presets](guide/snap-vfo-faceplate.png)
+
+- **Click on the spectrum or waterfall** — Point at any bright signal and click. The radio jumps right there.
+- **Scroll on any frequency digit** — Hover over any digit in the big frequency display and roll your mouse wheel up or down (or click the top half / bottom half of a digit) to step by that exact digit.
+  - **Pro tip:** **Right-click** any digit to neatly round the frequency off to that digit (for example, right-clicking the `4` in `14.233.400` snaps cleanly to `14.233.000`).
+- **Turn the Tune knob or press Arrow keys** — Drag or scroll on the rotary **TUNE** knob, or press **Left / Right** arrows on your keyboard. Use the **STEP** row (`10 Hz` up to `100 kHz`) to choose how big each click is.
+- **Type a frequency directly** — Click **Direct** (or press **F**), type a number like `98.1` (MHz) or `7132k` (kHz), and press **Enter**.
+- **Jump with the 20 Band buttons** — The **BAND** area gives you two tidy rows ordered from lowest to highest frequency (`LW`, `MW`, `160m`, `80m`, `60m`, `40m`, `30m`, `20m`, `17m`, `15m` on Row 1; `12m`, `11m`, `10m`, `6m`, `FM-BC`, `Air`, `2m`, `1.25m`, `70cm`, `7/800` on Row 2).
+  - **Per-band memory:** Every band remembers the last station and mode you listened to there! Leave `20m` to check `FM-BC`, click `20m` again, and you return right where you left off.
+  - **Reset a band:** Click the already-lit (amber) band button a second time to snap back to that band's default starting frequency.
+- **Go back with `Ctrl+Z` (Frequency History)** — Just like undo in a word processor! Press **Ctrl+Z** (or click the small **Back** arrow above **Direct**) to jump back to your previous station, mode, and filter. Press **Ctrl+Y** (or **Ctrl+Shift+Z**) to go forward again, or click the small **Clock** button to pick from your last 50 stations.
+
+### Volume & Mute
+
+- Roll your mouse wheel or drag up/down on the small **AF** knob right next to the **TUNE** knob (hold **Shift** for 10 % jumps).
+- Click the **AF** button underneath, **double-click** the knob, or press **M** on your keyboard to mute and unmute instantly.
+
+---
+
+## Reading the Spectrum & Waterfall
+
+If you have never seen a waterfall display before, it is actually super intuitive:
+
+![Visual guide showing how AM, SSB voice, CW Morse, FT8, and FM signals look on the spectrum and waterfall](guide/waterfall-reading.svg)
+
+- **Top half (Spectrum)** — A live graph of radio strength from left (lower frequency) to right (higher frequency). Tall spikes are strong signals; the flat bumpy line along the bottom is background radio noise.
+- **Bottom half (Waterfall)** — The exact same signals recorded over time, scrolling downward like a waterfall. Bright warm colors (yellow, orange, red) mean strong energy; dark blue means quiet air.
+- **Yellow line & shaded box (VFO & Filter Passband)** — Shows exactly where you are tuned and how wide your listening "ear" is. **Drag the shaded edges left or right** directly on the spectrum to squeeze out an annoying neighboring station!
+- **Right-edge sliders (`Zoom`, `Floor`, `Range`, `Auto`)**:
+  - **Auto** — Click this anytime the colors look too dark or too washed out; it adjusts **Floor** and **Range** automatically.
+  - **Zoom** (or hold **Ctrl + mouse wheel** over the spectrum) — Magnifies a narrow slice of the band all the way down to `500 Hz` wide so you can separate closely packed Morse or FT8 signals.
+  - **Shift + drag** (or drag the frequency ruler) — Slides your zoomed view left and right without retuning.
+- **Toolbar extras**: **Palette** picks your favorite waterfall colors (or click **Edit** to make your own), **Peak** draws a yellow peak-hold line showing the strongest recent signals, **3D** turns the spectrum into a tilted 3D landscape, **Time** stamps UTC or Local time markers down the waterfall, and **Marks** shows your saved bookmarks right on the display.
+
+---
+
+## Choosing the Right Mode
+
+Different radio services broadcast voice and data in different ways. Picking the right mode makes garbled sound suddenly snap into crystal-clear speech or music.
+
+![Quick cheat sheet showing which mode to pick for FM, AM, Shortwave, Airband, Ham Voice, FT8, and Digital Radio](guide/modes-cheat-sheet.svg)
+
+Use the illuminated **Mode pills** right underneath the frequency display:
+
+| Pill | Best for | Good to know |
+|---|---|---|
+| **WFM** | Local FM music & news (`88–108 MHz`) | Decodes stereo sound, station/song text (**RDS**), and digital **HD Radio** (**HD1–HD4** buttons next to the dial light up automatically on HD stations). |
+| **AM** | Local AM broadcast (`MW`), international shortwave, and **Airband** (`108–137 MHz`) | Click the bright center spike on the waterfall. Turn on **SW Schedule** to see the broadcaster's name! |
+| **NFM** | Local ham repeaters (`2m`, `1.25m`, `70cm`), NOAA weather (`162.4–162.55 MHz`), walkie-talkies (FRS/GMRS), marine & rail | Raise **Squelch** slightly (or press **Auto** under Squelch) so the hiss goes quiet between transmissions. |
+| **LSB** | Amateur radio voice on lower shortwave bands (`160m`, `80m`, `40m` — below `10 MHz`) | If voices sound like Donald Duck or Darth Vader, nudge the dial slowly by `100 Hz` or switch between **LSB** and **USB**. |
+| **USB** | Amateur radio voice on upper shortwave bands (`20m`–`10m` — `10 MHz` and above), maritime/utility, and digital modes | Also used for **FT8 / FT4 / WSPR** and **DRM** (Wide USB). |
+| **CW** | Morse code | Opens the live **CW Decoded Text** panel using the smart **Viterbi** decoder (copies weak and hand-sent Morse cleanly; switch to **Fast** for zero delay). |
+| **Digital** | Switches the pill row to digital voice & pager decoders | Includes **P25** (public safety, auto C4FM/LSM + trunk following), **DMR**, **YSF** (Yaesu Fusion), **NXDN**, **D-STAR**, **M17**, **FreeDV** (HF digital voice), **TETRA**, and **POCSAG** (pagers). Press **‹ Digital** to return. |
+| **FT8/FT4** | Worldwide weak-signal amateur radio text modes | One click switches to USB, closes voice/CW panels, temporarily disables noise filters, and opens the **FT8 / FT4 Digital Modes** panel. |
+
+> **Not sure what a signal is?** Tune to it and click **Identify signal** in the left **Demodulator** drawer — the app listens briefly and suggests the matching digital mode with a one-click **Switch** button.
+
+---
+
+## Saving Favorite Stations (Frequency Manager)
+
+Whenever you find a station you want to visit again, click the small **Bookmark** ribbon right next to the **Direct** button (it lights up cyan once saved).
+
+![Frequency Manager floating window showing saved stations, search, sorting, and SDR-Console import/export](guide/snap-freq-manager.png)
+
+- Click **Frequency Manager ▾** in the top bar for a quick dropdown, or open the full floating window (drag its title bar to move it, drag the corner to resize it — you can still click the spectrum behind it!).
+- Every bookmark remembers the **frequency, mode, filter width, and notes**.
+- Organize entries across **Memory Banks 1–9**, sort by Frequency, Name, System, or Bank, and tick **Show on spectrum** (or press **Marks** above the spectrum) to pin magenta labels onto your live waterfall.
+- **Coming from SDR-Console?** Click **Import SDR-Console** / **Export SDR-Console** at the bottom of the Frequency Manager to bring over your existing `SDR-QuickMemory_*.xml` file with all banks intact.
+
+---
+
+## Identifying Shortwave Broadcasts (SW Schedule)
+
+Shortwave radio carries international stations from around the world, and they change frequencies throughout the day. SDRMe Spectrum uses the free **EiBi** worldwide schedule to tell you *who* you are hearing right now:
+
+1. Click **SW Schedule** in the top bar and press **Download** (takes 2 seconds).
+2. Tune anywhere between `10 kHz` and `30 MHz`: a warm highlighted bar right below the frequency immediately names the **station, language, target area, and transmitter site**.
+3. Click the **SW** button in the spectrum toolbar to place live station labels right on top of the active carriers on the waterfall — click any label to tune straight to it!
+
+---
+
+## Cleaning Up Noisy Signals
+
+Radio airwaves always have some static, hiss, or electrical hum. Open **Noise Filter** in the left column whenever a voice sounds noisy:
+
+![Noise Filter panel showing Filter Strength presets, AI Voice Filter, Impulse Noise Blanker, Auto Notch, and I/Q Notch](guide/snap-noise-filter.png)
+
+- **Noise Filter (`Off` / `Light` / `Voice` / `DX Max`)** — Reduces steady background hiss on AM, FM, and SSB voice. **Light** or **Voice** (around 45–60 %) is the sweet spot for natural sound.
+- **AI Voice Filter (`Smart` / `Super`)** — Turn **NR** on first, then try **Smart** (RNNoise) or **Super** (DeepFilterNet 3). These local AI filters run right on your PC and can pull human speech out of heavy HF static. *(Voice only — turn off for music or digital modes.)*
+- **Impulse Noise Blanker (`NB`) & Wideband NB (`WNB`)** — Zaps sharp rhythmic clicks and pops from power lines, appliances, or car ignitions. **WNB** runs directly in the radio bridge across the whole band.
+- **Auto Notch (`ANF`) & I/Q Notch (`IQN`)** — Automatically hunts down and silences steady high-pitched whistle/heterodyne tones without hurting the voice.
+- **Squelch** (in the **Demodulator** drawer) — Keeps your speakers quiet on FM/AM until a real station starts talking. Press **Auto** once on a quiet channel and the app sets the squelch level for you automatically.
+
+> **Good to know:** Noise filters and notch filters are awesome for *voice*, but they can wipe out ultra-weak digital modes like FT8 and WSPR. SDRMe Spectrum automatically turns all filters and squelch **off** when you click **FT8/FT4** — and restores your exact previous settings when you close **FT8/FT4**!
+
+---
+
+## Radio Gain & Hardware Controls
+
+When connected to a real radio under **Signal Source > SDR Live**, you will see gain controls tailored to your hardware:
+
+- **Starting out (recommended):** Leave **IF AGC** and **LNA Auto** turned **On** (for SDRplay), or **Tuner AGC** **On** (for RTL-SDR). The app manages signal levels for you automatically.
+- **One-click Optimize:** Click **Optimize** in **RF Front-End Tools** and the app automatically measures your band and picks the cleanest gain setting with the best signal-to-noise ratio.
+- **Seeing an `OVERLOAD` warning?** That just means a very strong nearby transmitter (like a local FM tower) is pushing too much signal into the radio. Turn **LNA State** up a notch (more attenuation) on SDRplay, or lower **Tuner RF Gain** on RTL-SDR, and try turning on the **MW / FM** or **DAB Notch** filters.
+- **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
+- **Bias-T** — Sends DC power up the coax cable for an external active amplifier/LNA. Leave **Off** unless you specifically own a Bias-T powered amplifier (it always resets safely to Off when disconnecting or restarting).
+
+---
+
+## FT8, FT4, WSPR & Weak-Signal Modes
+
+**FT8**, **FT4**, and **WSPR** let you pick up amateur radio stations thousands of miles away — even when the signals are too weak for human ears to hear. SDRMe Spectrum is **receive-only** (it never transmits).
+
+![FT8 / FT4 Digital Modes panel pinned cleanly under the waterfall with live PSK Reporter and GridTracker status](guide/snap-ft8-panel.png)
+
+### Getting started in 1 click
+
+1. Click the **FT8/FT4** pill right underneath the Mode pills on the radio faceplate.
+   - The app automatically closes Voice Transcription and CW text, saves and disables all noise filters and squelch, switches to **USB** (`100–3100 Hz`), tunes to **FT8** on your current band (or **40m FT8 — 7.074 MHz** if you were on FM or AM), and opens the **FT8 / FT4 Digital Modes** panel pinned at the bottom.
+2. Pick any **Band** button (`160` through `70`) and **Mode** (`FT8`, `FT4`, `WSPR`, etc.).
+3. Watch the green progress bar at the bottom right: every 15 seconds (for FT8), newly decoded stations appear in **Band Activity** (green lines are stations calling `CQ`; red lines mention your callsign).
+4. **Check the clock indicator** in the status bar: FT8 needs your PC clock within about `±1 second` of UTC. If it turns amber, open Windows *Settings > Time & language > Sync now*.
+
+> **Built-in vs. extra modes:** **FT8** and **FT4** work right out of the box with nothing else installed. If you also have the free **WSJT-X** software installed on your PC, SDRMe Spectrum automatically finds it and unlocks **JT65, JT9, JT4, Q65, FST4, FST4W**, and **WSPR** too!
+
+### Sharing Live Spots (GridTracker 2, PSK Reporter & WSPRnet)
+
+Click **Settings** (gear icon) inside the FT8/FT4 panel to open its 4-column setup strip:
+
+![FT8 / FT4 Settings strip showing Decoder, GridTracker 2 UDP, Online Spot Reporting for PSK Reporter and WSPRnet, and Station & Clock](guide/snap-ft8-settings.png)
+
+- **GridTracker 2 (Live Map & Alerts)** — Enabled by default on UDP port `2237`. Just open GridTracker 2 with *Receive UDP Messages from WSJT-X* ticked, and GridTracker follows your band/mode and plots every decoded station on a world map.
+- **PSK Reporter (Opt-in)** — Enter your callsign (**My call**) and 4- or 6-character Maidenhead locator (**Grid**, e.g. `FN20`), optionally add your **Antenna** (e.g. `EFHW 40-10m`), and tick **PSK Reporter (all modes)**. Live spots batch up every ~5 minutes and appear on [pskreporter.info](https://pskreporter.info/pskmap.html) — the status bar shows `PSK N sent`.
+- **WSPRnet (Opt-in)** — Tick **WSPRnet (WSPR / FST4W)** to automatically upload live WSPR and FST4W beacon decodes to [wsprnet.org](https://www.wsprnet.org/).
+- **Off-air safety:** Playing back an I/Q WAV recording pauses online reporting automatically (`paused (off air)`) so recorded signals are never uploaded to live maps.
+
+---
+
+## Digital Voice, Pagers & Voice Transcription
+
+### Digital Voice & Pagers
+Click the **Digital** pill under the frequency display to reveal all built-in digital decoders:
+- **P25** (Public safety) — Leave modulation on **Auto** (handles both C4FM and LSM simulcast automatically) and leave **Auto-follow CC** on to automatically follow trunked voice calls across Phase 1 and Phase 2 channels.
+- **DMR, YSF (Yaesu Fusion), NXDN, D-STAR, M17, FreeDV** — Tune to a digital voice repeater, hotspot, or HF FreeDV channel and listen directly. Callsigns, talkgroups, and IDs appear in the status strip underneath the dial.
+- **POCSAG** — Decodes local pager traffic into the scrollable **POCSAG Pages** log.
+- **TETRA** — Decodes control channels and calls; to hear clear TETRA voice in the Windows desktop app, run **Help > Install TETRA codec...** once.
+
+### Live Voice Transcription & Offline Translation
+Want live closed-captions for voice channels (or offline translation from English, Spanish, French, German, Portuguese, and 20+ other languages)?
+1. Click **Transcribe** in the **Receivers** bar and switch on **RX1** (or any extra receiver).
+2. Runs **100 % offline** on your own PC using Whisper (requires one-time setup: `pip install faster-whisper` from source, or **Help > Install Voice Transcription...** in the desktop app).
+3. Highlights spoken amateur callsigns (like *"Kilo Delta Two Foxtrot Alpha Bravo"* → **`KD2FAB`**), splits long pauses into neat paragraphs, and saves transcripts as `.txt` or `.csv`.
+
+### Floating / Detachable Text Panels
+Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **POCSAG**, **M17 Log**) includes:
+- **`A-` / `A+`** (or **Ctrl + mouse wheel** over the text) to adjust text size from `10 px` to `32 px`.
+- **Detach** to pop the panel out into a movable, resizable floating window with an opacity slider (click **Dock** to snap it back).
+
+---
+
+## Listening to Multiple Channels & Recording
+
+### Up to 6 Receivers at Once
+In the **Receivers** strip above the spectrum, click **+ Add receiver** to listen to up to 6 different signals simultaneously inside your current span (great for monitoring multiple repeaters or weather/airband channels at once):
+- Click any **RX** button (`RX1`–`RX6`) to choose which receiver the big dial and knobs control.
+- Use **M** (Mute) and **S** (Solo) on each receiver to control what you hear.
+
+### Recording & Playback
+Open **Audio / Baseband Recorder** in the left column:
+- **Audio MP3** — Saves what you hear as a lightweight `.mp3` file (encodes in the background with no audio stutter).
+- **Screen MP4** — Captures the live waterfall, S-Meter, and sound together as a shareable `.mp4` video (choose Low 720p, Medium, or High 1080p).
+- **Baseband WAV (I/Q)** — Records the *entire* chunk of radio spectrum so you can replay it later as if you were back on the air, retuning to different stations and even decoding FT8 off-air! Load saved files under **Signal Source > I/Q WAV** and use Play, Pause, Skip (`5s / 15s / 30s`), Seek, and Loop.
+
+---
+
+## Making the App Yours (Settings & Themes)
+
+Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum looks and works:
+
+![Settings window showing the 6 color themes, UI fonts, and 3D S-Meter styles](guide/snap-settings-appearance.png)
+
+- **Appearance**:
+  - **6 Themes** — Dark, Black, Night (red, easy on night vision), Green, Light, and Sepia.
+  - **UI Fonts** — Pick the font easiest on your eyes.
+  - **6 S-Meter Styles** — Digital LED Bar, Analog Amber, Vintage FT-101, Horizontal Ivory, Horizontal Warm Glow, and Digital Slim Bar.
+  - **5 Frequency Display Styles** — Classic Dark, Amber LCD, Light Amber LCD, Teal VFD, and Green LCD.
+  - **Spectrum Bevel** — Toggle the recessed radio bezel around the waterfall on or off.
+- **What the app remembers** — Almost everything! Your last frequency, mode, per-band memories, frequency history, bookmarks, color palettes, theme, S-Meter, Noise Filter, gains, and FT8 settings come right back next time you open the app. *(Bias-T and Mute always reset safely off.)*
+- **Export / Import Settings** — Copy your entire setup (bookmarks, palettes, preferences) between the browser version, the desktop app, or another PC in one `.json` file.
+- **CAT Control & DRM** — Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to **Dream** for DRM shortwave radio.
+- **Roadmap** — Open **Settings > Roadmap** to explore an interactive map of every feature in SDRMe Spectrum and what is planned next.
+
+---
+
+## Quick Keyboard & Mouse Shortcuts
+
+| Action | Shortcut |
+|---|---|
+| Open this User Manual | **F1** |
+| Show / hide the Left Control Rack | **Ctrl+B** |
+| Go back to previous station & mode (Undo tune) | **Ctrl+Z** |
+| Go forward in station history | **Ctrl+Y** or **Ctrl+Shift+Z** |
+| Type a frequency directly | **F** (then type e.g. `14.074` + **Enter**) |
+| Mute / Unmute audio | **M** (or double-click **AF** knob) |
+| Step frequency down / up by current Step | **Left** / **Right** arrow keys |
+| Zoom spectrum in / out | **Ctrl + mouse wheel** over spectrum |
+| Pan zoomed spectrum left / right | **Shift + drag** (or drag frequency scale) |
+| Round frequency cleanly to a digit | **Right-click** that digit on the display |
+| Adjust text size in any decoder panel | **Ctrl + mouse wheel** over the text |
+
+---
+
+## Quick Glossary (Radio Terms in Plain English)
+
+- **AGC (Automatic Gain Control)** — Automatically turns down loud stations and boosts quiet ones so your volume stays comfortable.
+- **Band** — A slice of radio frequencies grouped by use (e.g., `FM-BC` for music, `Air` for planes, `40m` / `20m` for worldwide ham radio).
+- **dB / dBFS** — Decibels, a measurement of signal strength. Closer to `0 dBFS` means stronger (`-40 dBFS` is much stronger than `-95 dBFS`).
+- **Grid Square (Maidenhead Locator)** — A 4- or 6-character shorthand for your general area on Earth (like `FN20` or `EM73`), used by hams on FT8, WSPR, and PSK Reporter without sharing your street address.
+- **I/Q Recording** — A raw recording of a whole chunk of radio spectrum, allowing you to tune around inside the recording later as if it were live.
+- **LSB / USB (Single Sideband)** — Efficient voice modes used on shortwave ham radio (`LSB` below 10 MHz, `USB` at 10 MHz and above).
+- **Passband (Filter Width)** — The shaded window around your tuned frequency. Narrower cuts out nearby interference; wider sounds fuller and richer.
+- **S-Meter** — The classic radio signal-strength gauge (`S1` = barely audible, `S9` = strong, `+20` / `+40` = booming local station).
+- **Squelch** — An automatic mute switch that stays silent on empty static and opens only when a real signal breaks through.
+- **VFO** — Short for *Variable Frequency Oscillator* — simply your main tuning dial!
+- **Waterfall** — The colorful scrolling history below the spectrum graph where signals leave bright vertical trails.
+
+---
+
+## Troubleshooting — When Something Isn't Working
+
+- **No sound at all**
+  1. Make sure the top-right button says **Stop Audio** (red), meaning audio is running.
+  2. Check that the **AF** volume knob is turned up and not showing **MUTE**.
+  3. Under **Demodulator**, slide **Squelch** all the way left to **Off** (`-120 dB`) to make sure it is not muting a weak station.
+  4. Under **Audio Output**, verify your headphones or speakers are selected.
+- **Radio will not connect (`SDR Live`)**
+  1. Unplug the radio, wait 3 seconds, and plug it directly into a PC USB port.
+  2. Make sure no other SDR app (SDRuno, SDR-Console, SDR#, WSJT-X direct) is currently using the radio.
+  3. On Windows, check that the **SDRplay API** (for RSP1A/RSPdx) or **Zadig WinUSB** driver (for RTL-SDR) is installed.
+  4. Check **Settings > Technical Log** (desktop app: **Help > Technical Log...**) for plain-language details you can copy if you ask for help.
+- **Voices sound muffled, robotic, or garbled**
+  - Double-check you picked the right mode (**LSB** vs **USB** vs **AM** vs **NFM**).
+  - On SSB voice, nudge the frequency by `100 Hz` steps until the voice sounds natural.
+- **FT8 / FT4 decodes show nothing**
+  1. Confirm the receiver is in **USB** (`100–3100 Hz`) and **Monitor** is green.
+  2. Check the **Clock** indicator in the FT8 status bar — sync your Windows clock if it is off by more than `1 second`.
+  3. Make sure **Noise Filter (`NR`)**, **Auto Notch**, and **Squelch** are off (clicking the **FT8/FT4** pill does this automatically).
+
+---
+
+## Licence & Getting Help
+
+**SDRMe Spectrum (`SDRME_SDR`)** is free, open-source software released under the **GNU General Public License v3.0 or later**. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
+
+Questions, ideas, or bug reports? Visit the project on GitHub at [github.com/luisnjusa/SDRME_SDR](https://github.com/luisnjusa/SDRME_SDR).
