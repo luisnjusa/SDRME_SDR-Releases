@@ -1,4 +1,10 @@
 <p align="center">
+  <a href="https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amp;amount=15&amp;no_recurring=0&amp;item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&amp;currency_code=USD">
+    <img src="https://img.shields.io/badge/Support%20SDRMe%20Spectrum-Donate%20via%20PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate via PayPal" />
+  </a>
+</p>
+
+<p align="center">
   <img src="docs/guide/hero-banner.svg" alt="SDRMe Spectrum — Real-Time Software Defined Radio Receiver" width="100%" />
 </p>
 
