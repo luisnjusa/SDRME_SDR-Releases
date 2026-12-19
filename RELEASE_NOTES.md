@@ -126,8 +126,15 @@ Changelog (UTC):
 - 2026-12-18T18:55:00Z: Added v0.2.85-alpha notes (branch fix/wsjtx-fixed-bottom-layout): FT8/FT4 and all docked panels stay fixed inside the monitor canvas with zero main-page scrolling
 - 2026-12-18T19:55:00Z: Added v0.2.86-alpha notes (branch feature/pskreporter-wsprnet + merged feature/linux-appimage-build): opt-in PSK Reporter & WSPRnet spot reporting, auto filter disengage/restore, Beginner's Illustrated User Manual, and Linux AppImage / .deb CI release build
 - 2026-12-19T03:15:00Z: Added v0.2.87-alpha notes: PayPal Donate button in top header bar, Settings > About, desktop Help menu, and User Manual
+- 2026-12-19T03:55:00Z: Added v0.2.88-alpha notes: dark hardware buttons & AF knob on Light/Sepia themes, and S-Meter aligned flush with Frequency Display top with telemetry readout below meter
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.88-alpha (2026-12-19) — Light & Sepia Hardware Contrast + S-Meter Alignment
+
+- **Dark hardware controls on Light & Sepia themes**: faceplate keycaps (Mode & FT8/FT4 pills, RF Band presets, Step tray, Direct/Bookmark/History buttons, Settings) and the AF volume knob now use dark anodized charcoal styling matching the Tune dial, with crisp high-contrast labels and backlit amber/cyan active states.
+- **S-Meter top alignment**: aligned the top edge of the S-Meter bezel flush with the top edge of the Frequency Display window, and moved the `S-level · dBFS · SNR · SQL` telemetry readout cleanly below the meter across all 6 S-Meter styles.
+- **Desktop builds**: fresh Windows (`x64`) and 64-bit Linux (`AppImage` + `.deb`) installers built via GitHub Actions.
 
 ## v0.2.87-alpha (2026-12-19) — Support / Donate Button
 

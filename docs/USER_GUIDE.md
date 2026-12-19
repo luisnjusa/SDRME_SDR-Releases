@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.87-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.88-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -325,6 +325,6 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 
 **SDRMe Spectrum (`SDRME_SDR`)** is free, open-source software released under the **GNU General Public License v3.0 or later**. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
 
-Questions, ideas, or bug reports? Visit the project on GitHub at [github.com/luisnjusa/SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases).
+Questions, ideas, or bug reports? Visit the project on GitHub at [github.com/luisnjusa/SDRME_SDR](https://github.com/luisnjusa/SDRME_SDR).
 
 If **SDRMe Spectrum** is useful at your station, you can support ongoing development with a [PayPal donation](https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amount=15&no_recurring=0&item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&currency_code=USD). Thank you!
