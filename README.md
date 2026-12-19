@@ -1,41 +1,105 @@
-# SDRMe Spectrum (`SDRME_SDR`) — Public Releases
+<p align="center">
+  <img src="docs/guide/hero-banner.svg" alt="SDRMe Spectrum — Real-Time Software Defined Radio Receiver" width="100%" />
+</p>
 
-Welcome to the public download & documentation repository for **SDRMe Spectrum (`SDRME_SDR`)** — a real-time Software Defined Radio (SDR) receiver for **SDRplay RSP1A / RSPdx / RSPdx-R2** and **RTL-SDR Blog V3 / V4** radios.
+<p align="center">
+  <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.86--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+  </a>
+  <a href="docs/USER_GUIDE.md">
+    <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
+  </a>
+  <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/issues">
+    <img src="https://img.shields.io/badge/Feedback-Report%20a%20Bug-d97706?style=for-the-badge&logo=github" alt="Report a Bug" />
+  </a>
+</p>
 
-![SDRMe Spectrum main screen](docs/guide/snap-main-overview.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Linux-AppImage%20%26%20.deb%20(amd64)-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux AppImage and deb" />
+  <img src="https://img.shields.io/badge/SDRplay-RSP1A%20%7C%20RSPdx-1e40af?style=flat-square" alt="SDRplay RSP1A and RSPdx" />
+  <img src="https://img.shields.io/badge/RTL--SDR-Blog%20V3%20%7C%20V4-047857?style=flat-square" alt="RTL-SDR Blog V3 and V4" />
+</p>
 
-## Download Latest Release
+---
 
-👉 **[Download the latest Windows & Linux installers from the Releases page](https://github.com/luisnjusa/SDRME_SDR-Releases/releases)**
+**SDRMe Spectrum (`SDRME_SDR`)** turns your **SDRplay RSP1A / RSPdx** or **RTL-SDR Blog V3 / V4** into a full-featured tabletop communications receiver — with a 60 FPS GPU waterfall, 20 one-click RF bands, `Ctrl+Z` frequency history, built-in **FT8 / FT4 / WSPR** (+ GridTracker 2, PSK Reporter & WSPRnet), **HD Radio**, **P25 / DMR / YSF / M17 / FreeDV** digital voice, AI noise filters, and offline Whisper voice transcription.
 
-### Windows 10 / 11 (64-bit)
-1. Install your radio's USB driver once:
-   - **SDRplay RSP1A / RSPdx**: install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer).
-   - **RTL-SDR Blog V3 / V4**: install the **WinUSB** driver on `Bulk-In, Interface (Interface 0)` using [Zadig](https://zadig.akeo.ie/).
-2. Download and run `SDRME_SDR-Setup-<version>-x64.exe` from the [Releases page](https://github.com/luisnjusa/SDRME_SDR-Releases/releases).
-3. Launch **SDRME_SDR**, choose **SDR Live**, click **Connect**, then press **Start Audio**.
+<p align="center">
+  <img src="docs/guide/snap-main-overview.png" alt="SDRMe Spectrum Main Screen" width="96%" />
+</p>
 
-### Linux (64-bit PC, `x86_64` / `amd64`)
-- **Ubuntu, Debian & Mint**: download `SDRME_SDR-<version>-linux-amd64.deb` and install with:
-  ```bash
-  sudo apt install ./SDRME_SDR-<version>-linux-amd64.deb
-  ```
-- **Other Linux distributions**: download `SDRME_SDR-<version>-linux-x86_64.AppImage`, make it executable (`chmod +x`), and launch it.
+---
+
+## Download & Quick Install
+
+Grab the latest standalone desktop installer from the **[Releases page](https://github.com/luisnjusa/SDRME_SDR-Releases/releases)** (no Python or Node.js required):
+
+| Platform | Download | How to Install |
+|---|---|---|
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.86-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Ubuntu / Debian / Mint (64-bit)** | `SDRME_SDR-0.2.86-alpha-linux-amd64.deb` | `sudo apt install ./SDRME_SDR-0.2.86-alpha-linux-amd64.deb` |
+| **Other Linux Distros (64-bit)** | `SDRME_SDR-0.2.86-alpha-linux-x86_64.AppImage` | `chmod +x SDRME_SDR-*.AppImage` then double-click or run it. |
+
+<details>
+<summary><strong>One-time radio USB driver checklist (click to expand)</strong></summary>
+
+- **Windows — SDRplay RSP1A / RSPdx**: Install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
+- **Windows — RTL-SDR Blog V3 / V4**: Install the **WinUSB** driver on `Bulk-In, Interface (Interface 0)` using [Zadig](https://zadig.akeo.ie/).
+- **Linux — SDRplay**: Install the SDRplay API for Linux from [sdrplay.com/api](https://www.sdrplay.com/api/).
+- **Linux — RTL-SDR Blog V3 / V4**: The driver is built in (no Zadig needed); install the standard RTL-SDR udev rule once so you can open the dongle without `sudo`.
+
+</details>
+
+---
+
+## Visual Tour
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/guide/snap-vfo-faceplate.png" alt="Radio Faceplate" width="100%" />
+      <p align="center"><strong>Tabletop Radio Faceplate</strong><br/>Big frequency digits, <code>Ctrl+Z</code> history, Mode &amp; FT8 pills, Tune/AF knobs, 3D S-Meter, and 20 RF Band presets with per-band memory.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/guide/snap-ft8-panel.png" alt="FT8 / FT4 Digital Modes" width="100%" />
+      <p align="center"><strong>Built-In FT8 / FT4 / WSPR (Receive Only)</strong><br/>One-click engage clears filters &amp; tunes the band, plots live in GridTracker 2, and optionally reports spots to PSK Reporter &amp; WSPRnet.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/guide/snap-freq-manager.png" alt="Frequency Manager" width="100%" />
+      <p align="center"><strong>Frequency Manager &amp; Banks 1–9</strong><br/>Floating, resizable station manager with spectrum markers and full SDR-Console XML import/export.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/guide/snap-settings-appearance.png" alt="Themes and S-Meters" width="100%" />
+      <p align="center"><strong>6 Themes, 6 S-Meters &amp; 5 VFO Styles</strong><br/>Dark, Black, Night (red), Green, Light &amp; Sepia themes, realistic 3D analog/LED S-meters, and Amber/Teal/Green VFO styles.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Highlights at a Glance
+
+- **Spectrum & Waterfall** — 60 FPS WebGL2 GPU waterfall, **3D Spectrum** view, deep zoom down to `500 Hz`, Peak Hold, custom palettes, and UTC/Local time stamps.
+- **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS + **HD Radio HD1–HD8**), LSB, USB, **Viterbi CW Morse**, **FreeDV**, **M17**, **P25 Phase 1 & 2** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
+- **FT8 / FT4 / WSPR** — Built-in FT8/FT4 decoder (+ JT65, JT9, JT4, Q65, FST4, FST4W & WSPR with WSJT-X installed), **GridTracker 2** UDP, opt-in **PSK Reporter** & **WSPRnet**, and automatic filter bypass/restore.
+- **Audio Cleanup & AI** — Adaptive Noise Filter, **Smart (RNNoise)** & **Super (DeepFilterNet 3)** AI voice filters, Impulse & Wideband Noise Blankers, Auto/I-Q Notch, and offline Whisper **Voice Transcription & Translation**.
+- **Station Tools** — Up to **6 simultaneous receivers**, **EiBi Shortwave Schedule** (names stations live on screen), Audio MP3, Screen MP4, I/Q WAV recording/playback, and **CAT Control** (Kenwood TS-2000 & Hamlib `rigctld`).
 
 ---
 
 ## Documentation & Feedback
 
-- 📖 **[Beginner's Illustrated User Manual](docs/USER_GUIDE.md)** — plain-language guide with diagrams, live screen snapshots, shortcuts, glossary, and troubleshooting (also built into the app under **Settings > Help** or **F1**, with **Print / Save PDF**).
-- 📝 **[Release Notes](RELEASE_NOTES.md)** — full version history and latest improvements.
-- 💬 **[Report a Bug or Share Feedback (Issues)](https://github.com/luisnjusa/SDRME_SDR-Releases/issues)** — let us know how your test build works!
+- 📖 **[Beginner's Illustrated User Manual](docs/USER_GUIDE.md)** — plain-language guide with custom SVG diagrams, screenshots, keyboard shortcuts, glossary, and troubleshooting *(also built into the app under **Settings > Help** or **F1**, with **Print / Save PDF**)*.
+- 📝 **[Release Notes](RELEASE_NOTES.md)** — full changelog for every version.
+- 🐛 **[Report a Bug](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=bug_report.md)** or 💡 **[Request a Feature](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=feature_request.md)** — feedback from testing is always welcome!
 
 ---
 
-## Key Highlights
-- **Wideband Live Spectrum & 60 FPS GPU Waterfall** (2D + 3D spectrum, deep zoom down to 500 Hz, custom palettes, Peak Hold, UTC/Local time stamps).
-- **20 RF Band Presets** (`LW` through `7/800`) with per-band memory and **`Ctrl+Z` / `Ctrl+Y` frequency history**.
-- **All-Mode Reception**: AM, NFM, WFM (Stereo + RDS + **HD Radio**), LSB, USB, CW (**Viterbi Morse decoder**), **FreeDV**, **M17**, **P25 Phase 1 & 2** (with auto C4FM/LSM & trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
-- **Built-in FT8 / FT4 & Weak-Signal Modes (Receive Only)** with **GridTracker 2** UDP, opt-in **PSK Reporter** and **WSPRnet** spot reporting, and automatic noise-filter bypass/restore.
-- **Voice Cleaning & Offline Transcription**: adaptive Noise Filter, **Smart (RNNoise)** & **Super (DeepFilterNet 3)** AI voice filters, Noise Blankers, Auto/I-Q Notch, and local offline Whisper **Voice Transcription & Translation**.
-- **Multi-Receiver, Recording & Station Tools**: up to 6 simultaneous receivers, **EiBi Shortwave Schedule**, **Frequency Manager** (with SDR-Console import/export), Audio MP3, Screen MP4, I/Q WAV playback, and **CAT Control**.
+## Support the Project
+
+Enjoying **SDRMe Spectrum**? Your feedback, bug reports, and radio reception reports help make it better for everyone!
+
+*(Donation links — PayPal / Buy Me a Coffee — coming soon.)*
