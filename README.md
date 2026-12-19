@@ -18,6 +18,9 @@
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/issues">
     <img src="https://img.shields.io/badge/Feedback-Report%20a%20Bug-d97706?style=for-the-badge&logo=github" alt="Report a Bug" />
   </a>
+  <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/discussions">
+    <img src="https://img.shields.io/badge/Community-Discussions-7c3aed?style=for-the-badge&logo=github" alt="Community Discussions" />
+  </a>
   <a href="https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amp;amount=15&amp;no_recurring=0&amp;item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&amp;currency_code=USD">
     <img src="https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal" />
   </a>
@@ -98,6 +101,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 - 📖 **[Beginner's Illustrated User Manual](docs/USER_GUIDE.md)** — plain-language guide with custom SVG diagrams, screenshots, keyboard shortcuts, glossary, and troubleshooting *(also built into the app under **Settings > Help** or **F1**, with **Print / Save PDF**)*.
 - 📝 **[Release Notes](RELEASE_NOTES.md)** — full changelog for every version.
+- 💬 **[Community Discussions](https://github.com/luisnjusa/SDRME_SDR-Releases/discussions)** — general feedback, questions, setup tips, and reception reports.
 - 🐛 **[Report a Bug](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=bug_report.md)** or 💡 **[Request a Feature](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=feature_request.md)** — feedback from testing is always welcome!
 
 ---
