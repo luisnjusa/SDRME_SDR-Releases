@@ -125,8 +125,15 @@ Changelog (UTC):
 - 2026-12-18T05:05:00Z: Added v0.2.84-alpha notes (branch feature/rf-band-presets): 2-row RF band preset buttons (20 bands, LW .. 7/800) with per-band memory and frequency navigation history (Ctrl+Z / Ctrl+Y + VFO controls)
 - 2026-12-18T18:55:00Z: Added v0.2.85-alpha notes (branch fix/wsjtx-fixed-bottom-layout): FT8/FT4 and all docked panels stay fixed inside the monitor canvas with zero main-page scrolling
 - 2026-12-18T19:55:00Z: Added v0.2.86-alpha notes (branch feature/pskreporter-wsprnet + merged feature/linux-appimage-build): opt-in PSK Reporter & WSPRnet spot reporting, auto filter disengage/restore, Beginner's Illustrated User Manual, and Linux AppImage / .deb CI release build
+- 2026-12-19T03:15:00Z: Added v0.2.87-alpha notes: PayPal Donate button in top header bar, Settings > About, desktop Help menu, and User Manual
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.87-alpha (2026-12-19) — Support / Donate Button
+
+- **Top bar**: added a compact **♡ Donate** pill beside **Frequency Manager** and **SW Schedule** opening the PayPal donation page in the default browser.
+- **Settings & Help menu**: added a **Support SDRMe Spectrum** card with a **Donate via PayPal** button under **Settings → About**, a **Help → Support / Donate (PayPal)** item in the desktop app menu, and a support link in the in-app User Manual.
+- **Desktop builds**: fresh Windows (`x64`) and 64-bit Linux (`AppImage` + `.deb`) installers built via GitHub Actions.
 
 ## v0.2.86-alpha (2026-12-18) — PSK Reporter & WSPRnet, Auto Filter Bypass, Beginner's User Manual & Linux Desktop Build
 
