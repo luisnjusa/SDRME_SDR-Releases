@@ -19,7 +19,6 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64" />
-  <img src="https://img.shields.io/badge/Linux-AppImage%20%26%20.deb%20(amd64)-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux AppImage and deb" />
   <img src="https://img.shields.io/badge/SDRplay-RSP1A%20%7C%20RSPdx-1e40af?style=flat-square" alt="SDRplay RSP1A and RSPdx" />
   <img src="https://img.shields.io/badge/RTL--SDR-Blog%20V3%20%7C%20V4-047857?style=flat-square" alt="RTL-SDR Blog V3 and V4" />
 </p>
@@ -41,16 +40,12 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 | Platform | Download | How to Install |
 |---|---|---|
 | **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.88-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
-| **Ubuntu / Debian / Mint (64-bit)** | `SDRME_SDR-0.2.88-alpha-linux-amd64.deb` | `sudo apt install ./SDRME_SDR-0.2.88-alpha-linux-amd64.deb` |
-| **Other Linux Distros (64-bit)** | `SDRME_SDR-0.2.88-alpha-linux-x86_64.AppImage` | `chmod +x SDRME_SDR-*.AppImage` then double-click or run it. |
 
 <details>
 <summary><strong>One-time radio USB driver checklist (click to expand)</strong></summary>
 
 - **Windows — SDRplay RSP1A / RSPdx**: Install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
 - **Windows — RTL-SDR Blog V3 / V4**: Install the **WinUSB** driver on `Bulk-In, Interface (Interface 0)` using [Zadig](https://zadig.akeo.ie/).
-- **Linux — SDRplay**: Install the SDRplay API for Linux from [sdrplay.com/api](https://www.sdrplay.com/api/).
-- **Linux — RTL-SDR Blog V3 / V4**: The driver is built in (no Zadig needed); install the standard RTL-SDR udev rule once so you can open the dongle without `sudo`.
 
 </details>
 
