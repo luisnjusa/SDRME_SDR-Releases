@@ -325,4 +325,6 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 
 **SDRMe Spectrum (`SDRME_SDR`)** is free, open-source software released under the **GNU General Public License v3.0 or later**. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
 
-Questions, ideas, or bug reports? Visit the project on GitHub at [github.com/luisnjusa/SDRME_SDR](https://github.com/luisnjusa/SDRME_SDR).
+Questions, ideas, or bug reports? Visit the project on GitHub at [github.com/luisnjusa/SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases).
+
+If **SDRMe Spectrum** is useful at your station, you can support ongoing development with a [PayPal donation](https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amount=15&no_recurring=0&item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&currency_code=USD). Thank you!

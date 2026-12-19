@@ -12,6 +12,9 @@
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/issues">
     <img src="https://img.shields.io/badge/Feedback-Report%20a%20Bug-d97706?style=for-the-badge&logo=github" alt="Report a Bug" />
   </a>
+  <a href="https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amp;amount=15&amp;no_recurring=0&amp;item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&amp;currency_code=USD">
+    <img src="https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal" />
+  </a>
 </p>
 
 <p align="center">
@@ -100,6 +103,10 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 ## Support the Project
 
-Enjoying **SDRMe Spectrum**? Your feedback, bug reports, and radio reception reports help make it better for everyone!
+Independent IT professional with a love for radio and telecommunications. If **SDRMe Spectrum** is useful at your station, your contribution helps me continue building and improving it. Thank you!
 
-*(Donation links — PayPal / Buy Me a Coffee — coming soon.)*
+<p>
+  <a href="https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amp;amount=15&amp;no_recurring=0&amp;item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&amp;currency_code=USD">
+    <img src="https://img.shields.io/badge/Support%20SDRMe%20Spectrum-Donate%20via%20PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate via PayPal" />
+  </a>
+</p>
