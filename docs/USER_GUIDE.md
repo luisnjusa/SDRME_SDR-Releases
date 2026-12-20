@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.89-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.90-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -133,7 +133,7 @@ Use the illuminated **Mode pills** right underneath the frequency display:
 | **LSB** | Amateur radio voice on lower shortwave bands (`160m`, `80m`, `40m` — below `10 MHz`) | If voices sound like Donald Duck or Darth Vader, nudge the dial slowly by `100 Hz` or switch between **LSB** and **USB**. |
 | **USB** | Amateur radio voice on upper shortwave bands (`20m`–`10m` — `10 MHz` and above), maritime/utility, and digital modes | Also used for **FT8 / FT4 / WSPR** and **DRM** (Wide USB). |
 | **CW** | Morse code | Opens the live **CW Decoded Text** panel using the smart **Viterbi** decoder (copies weak and hand-sent Morse cleanly; switch to **Fast** for zero delay). |
-| **Digital** | Switches the pill row to digital voice & pager decoders | Includes **P25** (public safety, auto C4FM/LSM + trunk following), **DMR**, **YSF** (Yaesu Fusion), **NXDN**, **D-STAR**, **M17**, **FreeDV** (HF digital voice), **TETRA**, and **POCSAG** (pagers). Press **‹ Digital** to return. |
+| **Digital** | Switches the pill row to digital voice, text & maritime decoders | Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, and **POCSAG**. Press **‹ Digital** to return. |
 | **FT8/FT4** | Worldwide weak-signal amateur radio text modes | One click switches to USB, closes voice/CW panels, temporarily disables noise filters, and opens the **FT8 / FT4 Digital Modes** panel. |
 
 > **Not sure what a signal is?** Tune to it and click **Identify signal** in the left **Demodulator** drawer — the app listens briefly and suggests the matching digital mode with a one-click **Switch** button.
@@ -160,6 +160,7 @@ Shortwave radio carries international stations from around the world, and they c
 1. Click **SW Schedule** in the top bar and press **Download** (takes 2 seconds).
 2. Tune anywhere between `10 kHz` and `30 MHz`: a warm highlighted bar right below the frequency immediately names the **station, language, target area, and transmitter site**.
 3. Click the **SW** button in the spectrum toolbar to place live station labels right on top of the active carriers on the waterfall — click any label to tune straight to it!
+4. **Custom CSV schedules:** Click **Import file** to load custom EiBi-format CSVs (for example, the included `docs/maritime-dsc-navtex-schedule.csv` with all MF/HF DSC & NAVTEX channels). If a schedule is already loaded, the app prompts you to **Merge (Keep Existing)** or **Replace All** so your EiBi database is never accidentally overwritten.
 
 ---
 

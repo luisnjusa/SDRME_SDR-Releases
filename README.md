@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.89--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.90--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -48,7 +48,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.89-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.90-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
 
 ### Minimum & Recommended PC Requirements
 
@@ -101,7 +101,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 ## Highlights at a Glance
 
 - **Spectrum & Waterfall** — 60 FPS WebGL2 GPU waterfall, **3D Spectrum** view, deep zoom down to `500 Hz`, Peak Hold, custom palettes, and UTC/Local time stamps.
-- **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS + **HD Radio HD1–HD8**), LSB, USB, **Viterbi CW Morse**, **FreeDV**, **M17**, **P25 Phase 1 & 2** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
+- **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS + **HD Radio HD1–HD8**), LSB, USB, **Viterbi CW Morse**, **RTTY**, **NAVTEX**, **Maritime DSC (ITU-R M.493)**, **PSK31**, **FreeDV**, **M17**, **P25 Phase 1 & 2** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
 - **FT8 / FT4 / WSPR** — Built-in FT8/FT4 decoder (+ JT65, JT9, JT4, Q65, FST4, FST4W & WSPR with WSJT-X installed), **GridTracker 2** UDP, opt-in **PSK Reporter** & **WSPRnet**, and automatic filter bypass/restore.
 - **Audio Cleanup & AI** — Adaptive Noise Filter, **Smart (RNNoise)** & **Super (DeepFilterNet 3)** AI voice filters, Impulse & Wideband Noise Blankers, Auto/I-Q Notch, and offline Whisper **Voice Transcription & Translation**.
 - **Station Tools** — Up to **6 simultaneous receivers**, **EiBi Shortwave Schedule** (names stations live on screen), Audio MP3, Screen MP4, I/Q WAV recording/playback, and **CAT Control** (Kenwood TS-2000 & Hamlib `rigctld`).
