@@ -127,8 +127,24 @@ Changelog (UTC):
 - 2026-12-18T19:55:00Z: Added v0.2.86-alpha notes (branch feature/pskreporter-wsprnet + merged feature/linux-appimage-build): opt-in PSK Reporter & WSPRnet spot reporting, auto filter disengage/restore, Beginner's Illustrated User Manual, and Linux AppImage / .deb CI release build
 - 2026-12-19T03:15:00Z: Added v0.2.87-alpha notes: PayPal Donate button in top header bar, Settings > About, desktop Help menu, and User Manual
 - 2026-12-19T03:55:00Z: Added v0.2.88-alpha notes: dark hardware buttons & AF knob on Light/Sepia themes, and S-Meter aligned flush with Frequency Display top with telemetry readout below meter
+- 2026-12-19T23:55:00Z: Added v0.2.89-alpha notes: RTTY/NAVTEX/PSK31 decoders, Bench Instrument UI + 86 px Tune knob, top-bar Recording menu, Signal ID for FT8/FT4/RTTY/NAVTEX/PSK31/CW, in-app update checker, and minimum PC requirements
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.89-alpha (2026-12-19) — RTTY / NAVTEX / PSK31, Bench Instrument UI, Signal ID & In-App Update Checker
+
+- **New Narrowband Text Decoders (`RTTY`, `NAVTEX`, `PSK31`)**:
+  - **RTTY**: 2-FSK Baudot ITA2 decoder with selectable **45.45 / 50 / 75 baud**, **170 / 450 / 850 Hz shift**, Normal / REV polarity, Unshift-On-Space (UOS), Automatic Threshold Correction (ATC), gentle AFC, auto-adjusting passband width, and dashed Mark/Space tone guides on the FFT.
+  - **NAVTEX / SITOR-B**: 100 baud, 170 Hz shift ITU-R M.625 / CCIR 476-4 Mode B FEC decoder with automatic Normal/Inverted polarity detection, DX/RX time-diversity error correction, live text stream, and structured `ZCZC ... NNNN` bulletin logging (518 / 490 / 4209.5 kHz).
+  - **PSK31**: 31.25 baud BPSK31 Varicode decoder with Gardner symbol timing recovery, ±50 Hz differential AFC, and phase-coherence squelch.
+- **Identify Signal expanded to HF/MF**: now identifies **FT8**, **FT4**, **RTTY** (with exact baud/shift/polarity), **NAVTEX**, **PSK31**, and **CW** alongside VHF/UHF digital voice modes, with one-click switching.
+- **Bench Instrument UI & Hardware Controls**:
+  - Neutral matte gunmetal/charcoal default chassis, machined rack headers with amber indicators, tactile **`START RX` / `STOP RX`** power keycap, larger **86 px** mechanical Tune knob, silkscreened **`HD FM CH`** bezel around `HD1–HD4`, prominent full-width **Hardware** selector, **2 × 7 Digital mode pills** (with `FT8/FT4` inside the Digital group), and a new **Recording ▾** menu on the top bar (Audio MP3, I/Q WAV, Screen Video).
+- **Coherent Mode & Filter Behavior**:
+  - Switching into **CW**, **RTTY**, **NAVTEX**, or **PSK31** automatically saves and disengages noise filters / AI NR / NB / WNB / Notch / Squelch and restores them when returning to voice modes.
+  - Voice Transcription is now restricted to voice modes and automatically closes (along with FT8/FT4) when switching to non-voice text modes.
+- **In-App Update Checker**: checks public `SDRME_SDR-Releases` automatically every 12 hours (plus **Settings → About → Check for Updates** and **Help → Check for Updates…**) and shows a top-bar update badge when a newer version is available.
+- **Documentation**: added Minimum & Recommended PC Requirements to the Beginner's User Manual and Releases page.
 
 ## v0.2.88-alpha (2026-12-19) — Light & Sepia Hardware Contrast + S-Meter Alignment
 

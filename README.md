@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.88--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.89--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -48,7 +48,18 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.88-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.89-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+
+### Minimum & Recommended PC Requirements
+
+| Component | Minimum | Recommended |
+|---|---|---|
+| **OS** | Windows 10 / 11 (64-bit) | Windows 10 / 11 (64-bit) |
+| **CPU** | Dual-core 64-bit (Core i3 / Ryzen 3) | Quad-core 64-bit (Core i5 / Ryzen 5+) for wide spans, multi-RX, DeepFilter 3 & Whisper |
+| **RAM** | 4 GB | 8 GB+ |
+| **Graphics** | WebGL2-capable GPU / integrated graphics | Hardware-accelerated WebGL2 GPU (60 FPS waterfall & 3D spectrum) |
+| **Storage** | ~600 MB free | 1 GB+ free (for optional neural/Whisper models & recordings) |
+| **USB & Audio** | 1 USB 2.0/3.0 port + speakers/headphones | Direct motherboard USB port (avoid unpowered hubs) |
 
 <details>
 <summary><strong>One-time radio USB driver checklist (click to expand)</strong></summary>

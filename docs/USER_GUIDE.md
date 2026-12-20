@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.88-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.89-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -22,6 +22,17 @@ To listen to live radio signals, you need three simple things:
 3. **Speakers or headphones** connected to your computer.
 
 > **Tip:** Always attach your antenna to the radio *before* plugging the radio into USB, and plug directly into a USB port on your PC rather than an unpowered USB hub.
+
+### Minimum & Recommended PC Requirements
+
+| Component | Minimum | Recommended |
+|---|---|---|
+| **Operating System** | Windows 10 or Windows 11 (64-bit / x64) | Windows 10 / 11 (64-bit) |
+| **Processor (CPU)** | Dual-core 64-bit (Intel Core i3 / AMD Ryzen 3 or equivalent) — smooth for 250 kHz–2 MHz spans & single-receiver decoding | Quad-core 64-bit (Intel Core i5 / AMD Ryzen 5 or newer) — for 4–10 MHz spans, multiple receivers, **DeepFilter 3**, or offline **Whisper** transcription |
+| **Memory (RAM)** | 4 GB RAM | 8 GB RAM or more (recommended for Whisper transcription & 128k FFT) |
+| **Graphics (GPU)** | Any GPU / integrated graphics supporting **WebGL2** | Hardware-accelerated WebGL2 GPU (Intel UHD, AMD Radeon, NVIDIA GeForce) for 60 FPS waterfall & 3D spectrum |
+| **Storage** | ~600 MB free disk space | 1 GB+ free space (extra room for optional neural/Whisper models and MP3 / I/Q WAV / video recordings) |
+| **USB & Audio** | 1 available USB 2.0/3.0 port + speakers or headphones | Direct motherboard USB port (avoid unpowered hubs) |
 
 ### Using Linux (64-bit PC AppImage & `.deb`)
 SDRMe Spectrum is also available for 64-bit Linux PCs (`amd64` / `x86_64`) on the GitHub Releases page:
