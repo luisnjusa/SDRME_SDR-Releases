@@ -128,8 +128,24 @@ Changelog (UTC):
 - 2026-12-19T03:15:00Z: Added v0.2.87-alpha notes: PayPal Donate button in top header bar, Settings > About, desktop Help menu, and User Manual
 - 2026-12-19T03:55:00Z: Added v0.2.88-alpha notes: dark hardware buttons & AF knob on Light/Sepia themes, and S-Meter aligned flush with Frequency Display top with telemetry readout below meter
 - 2026-12-19T23:55:00Z: Added v0.2.89-alpha notes: RTTY/NAVTEX/PSK31 decoders, Bench Instrument UI + 86 px Tune knob, top-bar Recording menu, Signal ID for FT8/FT4/RTTY/NAVTEX/PSK31/CW, in-app update checker, and minimum PC requirements
+- 2026-12-20T14:30:00Z: Added v0.2.91-alpha notes (branch fix/installer-program-files-permission): Windows installer checks the chosen folder is writable (fixes "Error opening file for writing: ...\uninstallerIcon.ico")
+- 2026-12-20T15:00:00Z: Added v0.2.92-alpha notes (branch feature/rsp2-rspduo-antenna-select): antenna selection for the SDRplay RSP2 / RSP2pro (A / B / Hi-Z) and RSPduo (Tuner 1 / Tuner 2 / Hi-Z)
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.92-alpha (2026-12-20) — Antenna Ports for the SDRplay RSP2 / RSP2pro and RSPduo
+
+- **New: RSP2 / RSP2pro antenna A / B / Hi-Z.** Once connected, **Signal Source > SDR Live** shows an **Antenna** row with **A**, **B** and **Hi-Z**, in the same place as the RSPdx's A / B / C. A and B are the 50 ohm SMA inputs; **Hi-Z** is the high-impedance input for long-wire HF antennas (1 kHz to 30 MHz; the radio uses it below 60 MHz and a note appears if you tune above that). Before, the RSP2 always used antenna A and was handled as an RSP1A.
+- **New: RSPduo Tuner 1 / Tuner 2 / Hi-Z.** The RSPduo now opens in single-tuner mode (before, it was left in whatever mode the SDRplay service reported, so it might not open at all) and the **Antenna** row picks **Tuner 1** (50 ohm), **Tuner 2** (50 ohm) or **Hi-Z** (Tuner 1's high-impedance input). Changing between Tuner 1 and Tuner 2 swaps the active tuner while streaming (SDRplay's `SwapRspDuoActiveTuner`; if the service refuses, the radio is re-opened on the other tuner).
+- **Per-model front end.** LNA State, LNA Auto and Optimize gain use each model's own table from the SDRplay API specification (RSP2: 9 / 6 / 6 states by band; RSPduo: 7 / 10 / 10 / 9; Hi-Z: 5 states). **Bias-T** is labelled for the port it powers (**Ant B** on the RSP2, **Tuner 2** on the RSPduo). **MW/FM Notch** and **DAB Notch** go to the right registers; the RSP2 has no DAB notch, so that button is hidden, and on the RSPduo's Hi-Z input the MW/FM notch also switches on its AM notch.
+- The port choice is remembered with the session and in Settings Export / Import (RSP2: **A** by default, RSPduo: **Tuner 1**). The RSP1A, RSP1B and RSPdx are unchanged.
+- **Not yet tested on a real RSP2 or RSPduo**: checked against a simulated SDRplay API (`npm run test:rsp2-duo`). The RSPduo's dual-tuner (diversity) mode is still a future item.
+
+## v0.2.91-alpha (2026-12-20) — Windows Installer: No More "Error opening file for writing"
+
+- **Fixed**: installing with **Only for me** into a folder that needs administrator rights (for example `C:\Program Files\SDRME_SDR`) stopped half-way with *Error opening file for writing: ...\uninstallerIcon.ico*. Root cause: "Only for me" runs the installer without administrator rights, but the folder could still be changed to Program Files, and `uninstallerIcon.ico` is simply the first file the installer copies there.
+- **New**: right after the folder page the installer now tries to write a test file into the chosen folder. If Windows refuses, a page explains why with **Next** disabled: press **Back** and keep the default folder (`%LOCALAPPDATA%\Programs\SDRME_SDR`), pick another folder in your user profile, or go back to the first page and choose **Anyone who uses this computer** to install into Program Files with administrator rights. Nothing is copied until the folder works.
+- Installs that already worked (default folder, or **Anyone who uses this computer**) see no change; in-app updates skip the check.
 
 ## v0.2.89-alpha (2026-12-19) — RTTY / NAVTEX / PSK31, Bench Instrument UI, Signal ID & In-App Update Checker
 

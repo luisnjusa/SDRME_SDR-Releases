@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.90-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.92-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -13,7 +13,7 @@ Whether this is your very first Software Defined Radio (SDR) or you have been li
 To listen to live radio signals, you need three simple things:
 
 1. **A supported USB radio receiver + antenna**:
-   - **SDRplay RSP1A**, **RSPdx**, or **RSPdx-R2** — covers almost everything from longwave AM up through shortwave, FM, aircraft, and UHF (`1 kHz – 2 GHz`).
+   - **SDRplay RSP1A**, **RSP1B**, **RSPdx / RSPdx-R2**, **RSP2 / RSP2pro**, or **RSPduo** — covers almost everything from longwave AM up through shortwave, FM, aircraft, and UHF (`1 kHz – 2 GHz`).
    - **RTL-SDR Blog V3 or V4** — compact, affordable USB dongle (`500 kHz – 1.766 GHz`; the V4 tunes shortwave and AM natively, while the V3 switches to Direct Sampling automatically below `24 MHz`).
    - *(No radio plugged in yet? You can still explore the whole app right now using the built-in **RF Simulator** under **Settings > RF Simulator**, or by playing back an **I/Q WAV** recording.)*
 2. **One-time driver setup** (Windows):
@@ -190,6 +190,18 @@ When connected to a real radio under **Signal Source > SDR Live**, you will see 
 - **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
 - **Bias-T** — Sends DC power up the coax cable for an external active amplifier/LNA. Leave **Off** unless you specifically own a Bias-T powered amplifier (it always resets safely to Off when disconnecting or restarting).
 
+### Choosing the Antenna Input (SDRplay radios with more than one)
+
+Some SDRplay radios have several antenna sockets. After you click **Connect**, an **Antenna** row appears under **Signal Source > SDR Live** (just above the IF AGC / Notch / Bias-T buttons). Click the socket your antenna is plugged into; the button that lights up is the one the radio is really using, and your choice is remembered next time.
+
+| Radio | Buttons | What they are |
+|---|---|---|
+| **RSPdx / RSPdx-R2** | **A**, **B**, **C** | A and B: SMA sockets, `1 kHz – 2 GHz`. C: BNC socket, `1 kHz – 200 MHz` (a note appears if you tune higher). **Bias-T** powers socket B. |
+| **RSP2 / RSP2pro** | **A**, **B**, **Hi-Z** | A and B: 50 ohm SMA sockets for the whole range. **Hi-Z**: the high-impedance input for long wires on HF (`1 kHz – 30 MHz`, used below `60 MHz`). **Bias-T** powers socket B. No DAB notch on this radio. |
+| **RSPduo** | **Tuner 1**, **Tuner 2**, **Hi-Z** | Tuner 1 and Tuner 2: the two 50 ohm SMA sockets (one tuner at a time). **Hi-Z**: Tuner 1's high-impedance input for long wires on HF (`1 kHz – 30 MHz`). **Bias-T** powers Tuner 2. |
+
+The RSP1A and RSP1B have one antenna socket, so no **Antenna** row is shown. Tip: if the band suddenly goes quiet after switching, check that the antenna really is in the socket you picked.
+
 ---
 
 ## FT8, FT4, WSPR & Weak-Signal Modes
@@ -318,10 +330,14 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   2. Check that the **AF** volume knob is turned up and not showing **MUTE**.
   3. Under **Demodulator**, slide **Squelch** all the way left to **Off** (`-120 dB`) to make sure it is not muting a weak station.
   4. Under **Audio Output**, verify your headphones or speakers are selected.
+- **Installer says "Error opening file for writing: ...\uninstallerIcon.ico"** (Windows, v0.2.90-alpha and older)
+  1. Press **Abort**. This happens when **Only for me** is picked but the folder is changed to one that needs administrator rights, such as `C:\Program Files`.
+  2. Run the installer again and either keep the default folder (`AppData\Local\Programs\SDRME_SDR`) or choose **Anyone who uses this computer** on the first page (Windows asks for administrator rights).
+  3. From v0.2.91-alpha the installer checks the folder first and shows a page asking you to go **Back** and pick another folder, before anything is copied.
 - **Radio will not connect (`SDR Live`)**
   1. Unplug the radio, wait 3 seconds, and plug it directly into a PC USB port.
   2. Make sure no other SDR app (SDRuno, SDR-Console, SDR#, WSJT-X direct) is currently using the radio.
-  3. On Windows, check that the **SDRplay API** (for RSP1A/RSPdx) or **Zadig WinUSB** driver (for RTL-SDR) is installed.
+  3. On Windows, check that the **SDRplay API** (for any SDRplay RSP) or **Zadig WinUSB** driver (for RTL-SDR) is installed.
   4. Check **Settings > Technical Log** (desktop app: **Help > Technical Log...**) for plain-language details you can copy if you ask for help.
 - **Voices sound muffled, robotic, or garbled**
   - Double-check you picked the right mode (**LSB** vs **USB** vs **AM** vs **NFM**).

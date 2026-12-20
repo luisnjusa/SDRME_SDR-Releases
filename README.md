@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.90--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.92--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -28,7 +28,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64" />
-  <img src="https://img.shields.io/badge/SDRplay-RSP1A%20%7C%20RSPdx-1e40af?style=flat-square" alt="SDRplay RSP1A and RSPdx" />
+  <img src="https://img.shields.io/badge/SDRplay-RSP1A%20%7C%20RSP2%20%7C%20RSPdx%20%7C%20RSPduo-1e40af?style=flat-square" alt="SDRplay RSP1A, RSP2, RSPdx and RSPduo" />
   <img src="https://img.shields.io/badge/RTL--SDR-Blog%20V3%20%7C%20V4-047857?style=flat-square" alt="RTL-SDR Blog V3 and V4" />
 </p>
 
@@ -48,7 +48,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.90-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.92-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
 
 ### Minimum & Recommended PC Requirements
 
@@ -64,8 +64,21 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 <details>
 <summary><strong>One-time radio USB driver checklist (click to expand)</strong></summary>
 
-- **Windows — SDRplay RSP1A / RSPdx**: Install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
+- **Windows — SDRplay RSP1A / RSP2 / RSPdx / RSPduo**: Install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
 - **Windows — RTL-SDR Blog V3 / V4**: Install the **WinUSB** driver on `Bulk-In, Interface (Interface 0)` using [Zadig](https://zadig.akeo.ie/).
+
+</details>
+
+<details>
+<summary><strong>Choosing the Antenna Input on multi-port SDRplay radios (RSP2 / RSP2pro, RSPdx / RSPdx-R2, RSPduo)</strong></summary>
+
+After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** row appears automatically above the IF AGC / Notch / Bias-T buttons (not shown on single-port RSP1A/RSP1B). Click the socket your antenna is plugged into — your choice is remembered:
+
+| Radio | Antenna Buttons | Notes |
+|---|---|---|
+| **RSPdx / RSPdx-R2** | **A**, **B**, **C** | `A`/`B`: SMA (`1 kHz – 2 GHz`), `C`: BNC (`1 kHz – 200 MHz`). Bias-T powers **B**. |
+| **RSP2 / RSP2pro** | **A**, **B**, **Hi-Z** | `A`/`B`: 50 Ω SMA, **Hi-Z**: high-impedance HF wire input (`1 kHz – 30 MHz`, below `60 MHz`). Bias-T powers **B**. |
+| **RSPduo** | **Tuner 1**, **Tuner 2**, **Hi-Z** | Two 50 Ω SMA tuners (one at a time) + Tuner 1 **Hi-Z** (`1 kHz – 30 MHz`). Bias-T powers **Tuner 2**. |
 
 </details>
 
