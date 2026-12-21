@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.93--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.94--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -48,7 +48,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.93-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.94-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
 
 ### Minimum & Recommended PC Requirements
 

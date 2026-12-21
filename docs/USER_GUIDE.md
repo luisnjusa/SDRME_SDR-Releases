@@ -91,11 +91,13 @@ You never have to fight with tiny buttons — SDRMe Spectrum gives you six natur
 - **Jump with the 20 Band buttons** — The **BAND** area gives you two tidy rows ordered from lowest to highest frequency (`LW`, `MW`, `160m`, `80m`, `60m`, `40m`, `30m`, `20m`, `17m`, `15m` on Row 1; `12m`, `11m`, `10m`, `6m`, `FM-BC`, `Air`, `2m`, `1.25m`, `70cm`, `7/800` on Row 2).
   - **Per-band memory:** Every band remembers the last station and mode you listened to there! Leave `20m` to check `FM-BC`, click `20m` again, and you return right where you left off.
   - **Reset a band:** Click the already-lit (amber) band button a second time to snap back to that band's default starting frequency.
+  - **Customize your Band buttons:** Click the small pencil icon right next to **Band** (or open **Settings > Band Buttons**) to edit button labels, frequency ranges, default modes, and steps — or load a regional starter plan (**US / ITU Region 2**, **UK / Europe Region 1** with 4m & 9 kHz MW, or **Asia-Pacific Region 3**) and **Reset to Default** anytime.
 - **Go back with `Ctrl+Z` (Frequency History)** — Just like undo in a word processor! Press **Ctrl+Z** (or click the small **Back** arrow above **Direct**) to jump back to your previous station, mode, and filter. Press **Ctrl+Y** (or **Ctrl+Shift+Z**) to go forward again, or click the small **Clock** button to pick from your last 50 stations.
 
-### Volume & Mute
+### Volume, +12 dB Linear Boost & Mute
 
-- Roll your mouse wheel or drag up/down on the small **AF** knob right next to the **TUNE** knob (hold **Shift** for 10 % jumps).
+- Roll your mouse wheel or drag up/down on the small **AF** knob right next to the **TUNE** knob (hold **Shift** for coarser jumps).
+- **0 dB unity & red boost zone (up to +12 dB):** The bold **0 dB** tick marks 100% unity gain. Turning past **0 dB** switches the arc, pointer line, and readout to **red** and applies up to **+12.0 dB (4×)** of pure linear gain (no compressor or limiter), making it safe and clean when feeding weak signals into external digital-mode apps like **FLDIGI** or **WSJT-X**.
 - Click the **AF** button underneath, **double-click** the knob, or press **M** on your keyboard to mute and unmute instantly.
 
 ---
@@ -282,8 +284,20 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   - **6 S-Meter Styles** — Digital LED Bar, Analog Amber, Vintage FT-101, Horizontal Ivory, Horizontal Warm Glow, and Digital Slim Bar.
   - **5 Frequency Display Styles** — Classic Dark, Amber LCD, Light Amber LCD, Teal VFD, and Green LCD.
   - **Spectrum Bevel** — Toggle the recessed radio bezel around the waterfall on or off.
-- **What the app remembers** — Almost everything! Your last frequency, mode, per-band memories, frequency history, bookmarks, color palettes, theme, S-Meter, Noise Filter, gains, and FT8 settings come right back next time you open the app. *(Bias-T and Mute always reset safely off.)*
-- **Export / Import Settings** — Copy your entire setup (bookmarks, palettes, preferences) between the browser version, the desktop app, or another PC in one `.json` file.
+- **Band Buttons (Band Plan Editor)** — Open **Settings > Band Buttons** (or click the small pencil icon beside **Band** on the faceplate) to customize every Band preset button:
+  - Edit each button's **Label**, **Description**, **Start / Default / End MHz**, **Mode**, and **Tuning Step**, reorder or sort by frequency, or add/remove buttons (up to 30).
+  - Switch quickly with built-in regional starter plans: **US / Americas (ITU Region 2 Default)**, **UK / Europe (ITU Region 1 — includes 4m 70 MHz, PMR 446, and 9 kHz MW)**, or **Asia-Pacific (ITU Region 3)**.
+  - Click **Reset to Default** anytime to restore the original factory band buttons if you ever want to start fresh. Your custom band plan is also included automatically in **Settings > Export / Import**.
+- **ShuttlePRO (Contour Design ShuttlePRO v2 / ShuttleXpress USB Wheel)** — Native direct USB WebHID support (works in the **SDRME_SDR Desktop app**, **Chrome**, and **Edge**; **disabled by default** so it uses zero resources unless you turn it on):
+  1. **Enable & Connect:** Plug your ShuttlePRO v2, ShuttlePRO v1, or ShuttleXpress into USB, open **Settings > ShuttlePRO**, toggle **Enable ShuttlePRO** on, and click **Connect USB Device** once to authorize it.
+  2. **Automatic Reconnect:** After pairing once, SDRMe Spectrum automatically reconnects every time you launch the app or plug the wheel back in. Toggle **Enable ShuttlePRO** off anytime to disable it completely.
+  3. **Controls:**
+     - **Inner Jog Wheel:** Crisp detent-by-detent tuning using your current VFO **Step** (adjustable `1×` / `2×` / `5×` / `10×` multiplier and optional reverse direction).
+     - **Outer Spring Shuttle Ring (`-7` to `+7`):** Twist and hold to scan smoothly up or down the band at 7 speeds (`Slow` / `Normal` / `Fast` curve); release to spring back to center and stop immediately.
+     - **15 Programmable Buttons:** Pre-mapped to Band ±, Mode ±, Step ±, AGC, NR, NB, AF Gain ±, History Back/Forward, Mute, and Identify Signal — customize every button in **Settings > ShuttlePRO** or click **Reset to Default**.
+  4. **Tip if Contour's driver utility is installed:** Contour's background tray app may send keyboard shortcuts at the same time SDRMe Spectrum reads the USB wheel directly. To prevent duplicate inputs, either **pause/quit Contour's tray app** while running SDRMe Spectrum, or create a blank/do-nothing application profile for `SDRME_SDR` inside Contour's utility.
+- **What the app remembers** — Almost everything! Your last frequency, mode, custom band buttons, per-band memories, frequency history, ShuttlePRO settings, bookmarks, color palettes, theme, S-Meter, Noise Filter, gains, and FT8 settings come right back next time you open the app. *(Bias-T and Mute always reset safely off.)*
+- **Export / Import Settings** — Copy your entire setup (bookmarks, palettes, custom bands, ShuttlePRO mappings, preferences) between the browser version, the desktop app, or another PC in one `.json` file.
 - **CAT Control & DRM** — Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to **Dream** for DRM shortwave radio.
 - **Roadmap** — Open **Settings > Roadmap** to explore an interactive map of every feature in SDRMe Spectrum and what is planned next.
 

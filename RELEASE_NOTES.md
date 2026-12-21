@@ -130,8 +130,31 @@ Changelog (UTC):
 - 2026-12-19T23:55:00Z: Added v0.2.89-alpha notes: RTTY/NAVTEX/PSK31 decoders, Bench Instrument UI + 86 px Tune knob, top-bar Recording menu, Signal ID for FT8/FT4/RTTY/NAVTEX/PSK31/CW, in-app update checker, and minimum PC requirements
 - 2026-12-20T14:30:00Z: Added v0.2.91-alpha notes (branch fix/installer-program-files-permission): Windows installer checks the chosen folder is writable (fixes "Error opening file for writing: ...\uninstallerIcon.ico")
 - 2026-12-20T15:00:00Z: Added v0.2.92-alpha notes (branch feature/rsp2-rspduo-antenna-select): antenna selection for the SDRplay RSP2 / RSP2pro (A / B / Hi-Z) and RSPduo (Tuner 1 / Tuner 2 / Hi-Z)
+- 2026-12-20T23:55:00Z: Added v0.2.93-alpha summary notes (high-visibility pulsing update pill, 1h cache, Maritime DSC & SW Schedule Merge) and v0.2.94-alpha notes (Signal Identifier accuracy + HF off-center 2-FSK auto-centering, Master AF Gain +12 dB pure linear boost with 0 dB / red zone, Band Plan / Preset Buttons Editor with regional starters & Reset to Default, and Contour Design ShuttlePRO v2 / ShuttleXpress native WebHID support)
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.94-alpha (2026-12-20) — Signal Identifier Accuracy, +12 dB Linear AF Gain, Band Buttons Editor & Contour ShuttlePRO v2
+
+- **Fixed: Signal Identifier Accuracy & Off-Center HF Auto-Centering (Issue #4):**
+  - Eliminated false digital locks (`RTTY`, `NAVTEX`, `FT8`, `CW`) on **Broadcast FM (WFM)**, **NFM**, **AM**, **USB/LSB voice**, unmodulated carriers, and empty band noise (including quiet FT8 dial frequencies).
+  - Added wideband WFM PSD measurement (~120–200 kHz), fine-PSD twin-tone & passband containment gating, Mode-B FEC/framing checks, mid-bulletin NAVTEX parity self-sync, CW sustained OOK depth gating, and grid-quantized FT8/FT4 tracking.
+  - Added **two-stage HF auto-centering** for signals tuned off-center inside a USB/LSB passband (+1.5 to +2.5 kHz): plaintext RTTY (including `75/850 REV` and `50/850`), NAVTEX, Maritime DSC, BPSK31, and CW now lock on the first scan and automatically retune the VFO on **Switch**, while encrypted/utility twin-tone FSK (120–1100 Hz shift, e.g. 850 Hz NATO/utility FSK) is classified as **HF 2-FSK** instead of Analog USB/LSB voice.
+- **New: Master AF Gain +12 dB Pure Linear Boost (Safe for FLDIGI / External Digital Apps):**
+  - Extended master AF volume past `0 dB` (100% unity) up to **+12.0 dB (4.0×)** using pure linear gain with **no compressor or limiter**, keeping external digital-mode decoders like **FLDIGI** and **WSJT-X** clean and distortion-free on weak signals.
+  - Both the faceplate **AF** knob (bold `0dB` tick at `+45°`) and the left-panel **AF Gain** slider clearly mark `0 dB` and turn **red** (arc, ticks, pointer line, and `+dB` readout in 0.5 dB steps) whenever operating in the overdrive boost zone; gain persists across restarts.
+- **New: Editable Band Preset Buttons + Regional Starter Plans & Reset to Default (Issue #2):**
+  - Open **Settings → Band Buttons** (or click the small **pencil icon** right beside **Band** on the faceplate) to edit every main-panel Band preset button (label, description, Start/Default/End MHz, default mode, and tuning step), reorder or sort by frequency, and add/remove up to 30 buttons.
+  - Includes one-click regional starter plans: **US / Americas (ITU Region 2 Default)**, **UK / Europe (ITU Region 1 — includes 4m 70 MHz, PMR 446, and 9 kHz MW)**, and **Asia-Pacific (ITU Region 3)**, plus an inline-confirmed **Reset to Default** button. Persists in `sdrme.bandPresets.v1` and is carried automatically by **Settings → Export / Import**.
+- **New: Contour Design ShuttlePRO v2 / ShuttlePRO v1 / ShuttleXpress USB Wheel (Issue #3):**
+  - Direct **WebHID** support (`VID 0x0B33`) in both the **SDRME_SDR Desktop app** (Electron main-process WebHID permissions scoped strictly to the local app origin and Contour VID) and **Chrome / Edge** — **disabled by default** so users without a wheel incur zero overhead.
+  - Open **Settings → ShuttlePRO** to enable, pair once (auto-reconnects on future launches/replugs), tune with the **inner Jog Wheel** (`1× / 2× / 5× / 10×` step multiplier, optional reverse) and spring-loaded **outer Shuttle Ring (`-7` to `+7`, Slow / Normal / Fast)**, watch the **Live Hardware Monitor**, remap all **15 buttons** (Band ±, Mode ±, Step ±, AGC, NR, NB, AF Gain ±, History Back/Forward, Mute, Identify Signal), or click **Reset to Default**. Includes built-in step-by-step setup instructions and Contour tray-app conflict guidance.
+
+## v0.2.93-alpha (2026-12-20) — High-Visibility Update Pill, Maritime DSC & SW Schedule Merge
+
+- **High-Visibility Update Notification Pill:** Larger top-bar update badge with a pulsing beacon dot and glowing amber halo, plus a faster **1-hour** update check cache against `SDRME_SDR-Releases`.
+- **Maritime DSC, NAVTEX & SW Schedule Merge:** ITU-R M.493 MF/HF DSC decoder + Identify Signal integration, NAVTEX `AUTO / NORM / REV` polarity control, and SW Schedule **Merge / Replace** CSV import (with bundled Maritime DSC/NAVTEX schedule).
+- **Includes** RSP2 / RSP2pro / RSPduo multi-port antenna selection (`v0.2.92-alpha`) and the Windows installer folder write-permission check (`v0.2.91-alpha`).
 
 ## v0.2.92-alpha (2026-12-20) — Antenna Ports for the SDRplay RSP2 / RSP2pro and RSPduo
 
