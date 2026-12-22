@@ -137,8 +137,16 @@ Changelog (UTC):
 - 2026-12-22T03:00:00Z: Not released yet (branch feature/network-sdr-reconnect): notes for the next release
 - 2026-12-22T04:10:00Z: Not released yet (branch feature/sstv-wefax): SSTV and WEFAX notes for the next release
 - 2026-12-22T06:10:00Z: v0.2.96-alpha notes completed from the two "next version" sections (SSTV / WEFAX, Network SDR fixes)
+- 2026-12-22T07:00:00Z: Not released yet (branch fix/wefax-erased-lines): WEFAX weak-signal detector keeps thin lines
+- 2026-12-22T07:06:00Z: v0.2.97-alpha release: the notes above got their version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.97-alpha (2026-12-22) — WEFAX Charts Keep Their Thin Lines
+
+- **Fixed: lines missing on WEFAX charts.** The weak-signal detector erased thin steep lines, such as country borders and isobars. The new one follows the lines of the drawing in every direction, so they stay, and the paper stays clean without the speckle of *Sharp*. Static crashes disturb the chart less.
+- **Known limits**: on very weak or strongly fading signals some thin lines still fade, and small text can be hard to read. Then compare with **Setup > Detector > Sharp**; the chart on screen is drawn again from the stored signal.
+- **Tested** with generated charts only; not yet with a chart off the air.
 
 ## v0.2.96-alpha (2026-12-22) — SSTV & WEFAX Pictures, Network SDR Fixes
 

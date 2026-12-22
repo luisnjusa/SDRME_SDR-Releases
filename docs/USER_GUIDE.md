@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.96-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.97-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -289,6 +289,8 @@ This is called *slant*. The app corrects it by itself while receiving. To do it 
 ### Choosing folders and other settings
 
 Click **Setup** in the window. SSTV and WEFAX each have their **own folder**: type a path, or click **Browse**. **Default** goes back to the Pictures folder. You can also turn off automatic saving, or set the **Detector** to **Weak signal** for faint stations (**Auto** does this when needed).
+
+On a noisy weather chart, **Weak signal** gives clean paper and keeps the thin lines; **Sharp** shows every detail, but with speckles. You can switch while you look at a chart: it is drawn again from the stored signal. Click **Save** if you want to keep the new version.
 
 If a WEFAX chart does not start by itself, click **Start now**. **Stop** ends a picture early.
 
