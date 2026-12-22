@@ -139,8 +139,16 @@ Changelog (UTC):
 - 2026-12-22T06:10:00Z: v0.2.96-alpha notes completed from the two "next version" sections (SSTV / WEFAX, Network SDR fixes)
 - 2026-12-22T07:00:00Z: Not released yet (branch fix/wefax-erased-lines): WEFAX weak-signal detector keeps thin lines
 - 2026-12-22T07:06:00Z: v0.2.97-alpha release: the notes above got their version
+- 2026-12-22T07:29:00Z: Not released yet (branch fix/public-repo-links): app links go to the public releases repository; added the missing v0.2.90-alpha notes
 -->
 # Release Notes — SDRME_SDR
+
+## Next version (not released yet)
+
+- **Fixed: links that opened a "404" page.** **GitHub**, **Release notes**, **Downloads** and **Report a problem** in **Settings > About** now open the public [SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases) page. So do the links in **Help**, **Licences** and **Roadmap**, and in the desktop **Help** menu.
+- **New in the desktop Help menu**: **Release Notes** and **Report a Problem**.
+- **About** now says that the app works with SDRplay, RTL-SDR and network radios, not only the RSP1A.
+- **User Guide**: new steps for *TETRA voice in the desktop app*.
 
 ## v0.2.97-alpha (2026-12-22) — WEFAX Charts Keep Their Thin Lines
 
@@ -196,7 +204,7 @@ Changelog (UTC):
 ## v0.2.93-alpha (2026-12-20) — High-Visibility Update Pill, Maritime DSC & SW Schedule Merge
 
 - **High-Visibility Update Notification Pill:** Larger top-bar update badge with a pulsing beacon dot and glowing amber halo, plus a faster **1-hour** update check cache against `SDRME_SDR-Releases`.
-- **Maritime DSC, NAVTEX & SW Schedule Merge:** ITU-R M.493 MF/HF DSC decoder + Identify Signal integration, NAVTEX `AUTO / NORM / REV` polarity control, and SW Schedule **Merge / Replace** CSV import (with bundled Maritime DSC/NAVTEX schedule).
+- **Maritime DSC, NAVTEX & SW Schedule Merge:** ITU-R M.493 MF/HF DSC decoder + Identify Signal integration, NAVTEX `AUTO / NORM / REV` polarity control, and SW Schedule **Merge / Replace** CSV import (with bundled Maritime DSC/NAVTEX schedule). First released in `v0.2.90-alpha`.
 - **Includes** RSP2 / RSP2pro / RSPduo multi-port antenna selection (`v0.2.92-alpha`) and the Windows installer folder write-permission check (`v0.2.91-alpha`).
 
 ## v0.2.92-alpha (2026-12-20) — Antenna Ports for the SDRplay RSP2 / RSP2pro and RSPduo
@@ -212,6 +220,12 @@ Changelog (UTC):
 - **Fixed**: installing with **Only for me** into a folder that needs administrator rights (for example `C:\Program Files\SDRME_SDR`) stopped half-way with *Error opening file for writing: ...\uninstallerIcon.ico*. Root cause: "Only for me" runs the installer without administrator rights, but the folder could still be changed to Program Files, and `uninstallerIcon.ico` is simply the first file the installer copies there.
 - **New**: right after the folder page the installer now tries to write a test file into the chosen folder. If Windows refuses, a page explains why with **Next** disabled: press **Back** and keep the default folder (`%LOCALAPPDATA%\Programs\SDRME_SDR`), pick another folder in your user profile, or go back to the first page and choose **Anyone who uses this computer** to install into Program Files with administrator rights. Nothing is copied until the folder works.
 - Installs that already worked (default folder, or **Anyone who uses this computer**) see no change; in-app updates skip the check.
+
+## v0.2.90-alpha (2026-12-20) — Maritime DSC, Better NAVTEX & SW Schedule Merge
+
+- **New: Maritime DSC decoder.** Pick **Digital > DSC** to read the digital calls ships and coast stations send on MF and HF (ITU-R M.493, 100 baud, 170 Hz shift). It shows the type of call, its priority and the MMSI numbers, and checks each message for errors. Channels: 2187.5, 4207.5, 6312, 8414.5, 12577 and 16804.5 kHz. **Identify signal** recognises DSC too.
+- **Better NAVTEX.** The decoder can start in the middle of a bulletin, follows small tuning errors (up to 45 Hz) and copes with weaker signals. **AUTO / NORM / REV** sets the polarity, also for DSC.
+- **SW Schedule: merge or replace.** When you import a CSV file and a schedule is already loaded, the app asks whether to **merge** it or **replace** the old one. A ready-made schedule with the maritime DSC and NAVTEX channels is in `docs/maritime-dsc-navtex-schedule.csv`.
 
 ## v0.2.89-alpha (2026-12-19) — RTTY / NAVTEX / PSK31, Bench Instrument UI, Signal ID & In-App Update Checker
 

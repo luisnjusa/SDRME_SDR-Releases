@@ -127,6 +127,8 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 
 - 📖 **[Beginner's Illustrated User Manual](docs/USER_GUIDE.md)** — plain-language guide with custom SVG diagrams, screenshots, keyboard shortcuts, glossary, and troubleshooting *(also built into the app under **Settings > Help** or **F1**, with **Print / Save PDF**)*.
 - 📝 **[Release Notes](RELEASE_NOTES.md)** — full changelog for every version.
+- 🗺️ **[Roadmap](docs/ROADMAP.md)** — what works today and what is planned.
+- ⚖️ **[Licence (GPL-3.0)](LICENSE)** and **[third-party notices](THIRD_PARTY_NOTICES.md)** — every part the app uses, with the [full licence texts](licenses/).
 - 💬 **[Community Discussions](https://github.com/luisnjusa/SDRME_SDR-Releases/discussions)** — general feedback, questions, setup tips, and reception reports.
 - 🐛 **[Report a Bug](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=bug_report.md)** or 💡 **[Request a Feature](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=feature_request.md)** — feedback from testing is always welcome!
 

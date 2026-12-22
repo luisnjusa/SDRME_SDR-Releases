@@ -311,7 +311,16 @@ Click the **Digital** pill under the frequency display to reveal all built-in di
 - **P25** (Public safety) — Leave modulation on **Auto** (handles both C4FM and LSM simulcast automatically) and leave **Auto-follow CC** on to automatically follow trunked voice calls across Phase 1 and Phase 2 channels.
 - **DMR, YSF (Yaesu Fusion), NXDN, D-STAR, M17, FreeDV** — Tune to a digital voice repeater, hotspot, or HF FreeDV channel and listen directly. Callsigns, talkgroups, and IDs appear in the status strip underneath the dial.
 - **POCSAG** — Decodes local pager traffic into the scrollable **POCSAG Pages** log.
-- **TETRA** — Decodes control channels and calls; to hear clear TETRA voice in the Windows desktop app, run **Help > Install TETRA codec...** once.
+- **TETRA** — Decodes control channels and calls; to hear clear TETRA voice in the Windows desktop app, run **Help > Install TETRA codec...** once (see below).
+
+### TETRA voice in the desktop app
+The TETRA speech codec cannot be included in the installer, so the app builds it on your PC, once:
+1. Install a free C compiler. In PowerShell, run `winget install BrechtSanders.WinLibs.POSIX.UCRT`, then close SDRMe Spectrum and start it again.
+2. Choose **Help > Install TETRA codec... > Start**. A window downloads and builds the codec and ends with `Self-test OK` and `Done`.
+3. If the download fails, open the link shown in the window in your browser, save the zip file to your **Downloads** folder and run step 2 again.
+4. Click **Disconnect**, then **Connect**. In TETRA mode the status strip shows `Codec ETSI ready`.
+
+Only calls that are not encrypted can be heard.
 
 ### Live Voice Transcription & Offline Translation
 Want live closed-captions for voice channels (or offline translation from English, Spanish, French, German, Portuguese, and 20+ other languages)?
@@ -368,6 +377,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 - **What the app remembers** — Almost everything! Your last frequency, mode, custom band buttons, per-band memories, frequency history, ShuttlePRO settings, bookmarks, color palettes, theme, S-Meter, Noise Filter, gains, and FT8 settings come right back next time you open the app. *(Bias-T and Mute always reset safely off.)*
 - **Export / Import Settings** — Copy your entire setup (bookmarks, palettes, custom bands, ShuttlePRO mappings, preferences) between the browser version, the desktop app, or another PC in one `.json` file.
 - **CAT Control & DRM** — Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to **Dream** for DRM shortwave radio.
+- **About** — Shows your version, checks for updates, and has buttons for the **Release notes** (what changed in each version), **Downloads** and **Report a problem**. In the desktop app they are also in the **Help** menu.
 - **Roadmap** — Open **Settings > Roadmap** to explore an interactive map of every feature in SDRMe Spectrum and what is planned next.
 
 ---
@@ -447,6 +457,6 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 
 **SDRMe Spectrum (`SDRME_SDR`)** is free, open-source software released under the **GNU General Public License v3.0 or later**. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
 
-Questions, ideas, or bug reports? Visit the project on GitHub at [github.com/luisnjusa/SDRME_SDR](https://github.com/luisnjusa/SDRME_SDR).
+Questions, ideas, or bug reports? Click **Report a problem** in **Settings > About**, or visit [github.com/luisnjusa/SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases). To see what changed in each version, read the [Release Notes](https://github.com/luisnjusa/SDRME_SDR-Releases/blob/main/RELEASE_NOTES.md).
 
 If **SDRMe Spectrum** is useful at your station, you can support ongoing development with a [PayPal donation](https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amount=15&no_recurring=0&item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&currency_code=USD). Thank you!
