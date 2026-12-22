@@ -39,7 +39,7 @@ To listen to live radio signals, you need three simple things:
 SDRMe Spectrum is also available for 64-bit Linux PCs (`amd64` / `x86_64`) on the GitHub Releases page:
 - **Ubuntu, Debian & Mint**: install with `sudo apt install ./SDRME_SDR-<version>-linux-amd64.deb` (adds a desktop menu entry).
 - **Other distributions**: download `SDRME_SDR-<version>-linux-x86_64.AppImage`, make it executable (`chmod +x`), and launch it *(on Ubuntu 24.04 it may need `libfuse2t64`; if it closes immediately, start with `--no-sandbox`)*.
-- **Drivers**: install the **SDRplay API for Linux** from [sdrplay.com/api](https://www.sdrplay.com/api/) for RSP1A/RSPdx, or add the one-time RTL-SDR udev rule (no Zadig needed on Linux). Settings and logs live in `~/.config/SDRME_SDR`.
+- **Drivers**: install the **SDRplay API for Linux** from [sdrplay.com/api](https://www.sdrplay.com/api/) for RSP1A/RSPdx, or add the one-time USB rule for an RTL-SDR or an Airspy (no Zadig needed on Linux; for an Airspy see *Using an Airspy* below). Settings and logs live in `~/.config/SDRME_SDR`.
 
 ---
 
@@ -47,11 +47,11 @@ SDRMe Spectrum is also available for 64-bit Linux PCs (`amd64` / `x86_64`) on th
 
 ![Four simple steps to hear your first signal in SDRMe Spectrum](guide/quick-start-flow.svg)
 
-Follow these four steps the first time you open the app:
+Follow these steps the first time you open the app:
 
 1. **Plug in your radio** (with its antenna attached).
 2. In the top-left **Signal Source** box, choose **SDR Live** (leave **Hardware** on **Auto**) and click **Connect**.
-3. Click the bright cyan **Start Audio** button in the top-right corner.
+3. Listen: the sound starts **by itself** as soon as the radio is connected, and stops when you click **Disconnect**. To silence it for a moment, press **M** (mute).
 4. Click the **FM-BC** button under **Band** on the radio faceplate to jump to local FM broadcast radio — then click any tall bright peak on the colorful graph to hear a station immediately!
 
 If you do not hear anything yet, check two quick things:
@@ -191,7 +191,7 @@ When connected to a real radio under **Signal Source > SDR Live**, you will see 
 - **Starting out (recommended):** Leave **IF AGC** and **LNA Auto** turned **On** (for SDRplay), or **Tuner AGC** **On** (for RTL-SDR). The app manages signal levels for you automatically.
 - **One-click Optimize:** Click **Optimize** in **RF Front-End Tools** and the app automatically measures your band and picks the cleanest gain setting with the best signal-to-noise ratio.
 - **Seeing an `OVERLOAD` warning?** That just means a very strong nearby transmitter (like a local FM tower) is pushing too much signal into the radio. Turn **LNA State** up a notch (more attenuation) on SDRplay, or lower **Tuner RF Gain** on RTL-SDR, and try turning on the **MW / FM** or **DAB Notch** filters.
-- **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
+- **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR; an Airspy or SpyServer shows its own list). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
 - **Bias-T** — Sends DC power up the coax cable for an external active amplifier/LNA. Leave **Off** unless you specifically own a Bias-T powered amplifier (it always resets safely to Off when disconnecting or restarting).
 
 ### Using a Radio on Another Device (Network SDR)
@@ -207,7 +207,7 @@ Your radio does not have to be plugged into this PC. It can sit next to the ante
 |---|---|---|---|
 | **rtl_tcp** | RTL-SDR dongles | `rtl_tcp -a 0.0.0.0 -p 1234` | `1234` |
 | **rsp_tcp** | SDRplay radios | `rsp_tcp -a 0.0.0.0 -p 1234` | `1234` |
-| **SpyServer** | Airspy One, Airspy HF+ and RTL-SDR | Airspy's SpyServer program | `5555` |
+| **SpyServer** | Airspy R2, Mini, HF+ and RTL-SDR | Airspy's SpyServer program | `5555` |
 | **Soapy** | Other radios, for advanced users | `SoapySDRServer --bind` | `55132` |
 
 - **After a restart, the app remembers the server type, address and port** and connects again by itself.
@@ -216,6 +216,44 @@ Your radio does not have to be plugged into this PC. It can sit next to the ante
 - **Choppy sound?** Use a network cable instead of Wi-Fi, or pick a smaller **Bandwidth**.
 - **Soapy works without installing anything else on this PC.** If the server has several radios, the app uses the first one.
 - **Stay safe:** the app connects to these servers without a password. Keep them on your home network and do not open their ports to the internet.
+
+### Using an Airspy (HF+, HF+ Discovery, R2, Mini)
+
+1. Close any other program that uses the radio, such as SDR# or SpyServer.
+2. Plug the Airspy into a USB port of this PC. No extra driver download is needed for the app.
+3. In **Signal Source > SDR Live**, click the refresh arrow next to **SDRplay API**. Pick your Airspy under **Hardware** and click **Connect**.
+
+| Radio | What it receives | Gain controls |
+|---|---|---|
+| **HF+ / HF+ Discovery** | Up to `31 MHz`, and `60` to `260 MHz` | **AGC** (leave it on to start). With AGC off, set the **Attenuator** yourself. **Preamp** helps weak signals. |
+| **R2 / Mini** | `24` to `1750 MHz` | **RF Gain** from 0 to 21. **Linearity** is best with strong stations nearby, **Sensitivity** for weak signals. |
+
+- **Bandwidth** shows the widths your radio has. They differ by model and firmware.
+- **Shortwave on an R2 or Mini needs a SpyVerter.** Connect it, switch **Upconverter offset** on, click **SpyVerter**, and switch **Bias-T** on. The SpyVerter gets its power from the radio through Bias-T.
+- **Bias-T is off each time the app starts**, to protect other antennas and equipment. Switch it on again when you use the SpyVerter.
+- **Using a SpyServer with a SpyVerter?** Set the offset in one place only: in the server's own settings or in the app, not both.
+- **Linux only, once:** copy these lines into a terminal, then unplug the radio and plug it in again.
+
+```
+echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="03eb", ATTR{idProduct}=="800c", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="60a1", MODE="0660", GROUP="plugdev", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/52-sdrme-airspy.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+### Using an Upconverter (Ham It Up, SpyVerter)
+
+An upconverter is a small box between the antenna and the radio. It moves shortwave up to a frequency that the radio can receive. The app can do the sum for you, so you always see the real frequency.
+
+1. Connect the antenna to the converter and the converter to the radio. Set the converter to **upconvert**, not passthrough.
+2. In **Signal Source > SDR Live**, below **Hardware**, switch **Upconverter offset** to **On**.
+3. Click **Ham It Up** (125 MHz) or **SpyVerter** (120 MHz). For another converter, type its offset in MHz and press **Enter**.
+4. Tune as usual. For `7.150 MHz` the panel says *Radio tuned to 132.150000 MHz*.
+
+- **CONV** next to the frequency reminds you that the offset is on.
+- **To receive VHF or UHF again**, set the converter to passthrough and switch the offset **Off**.
+- **Stations a little off?** Tune to a station you know, such as WWV on `10.000 MHz`. If it shows 850 Hz too high, make the offset 850 Hz larger: `125.00085`. If it shows too low, make it smaller.
+- **Use a positive number for an upconverter**, even if another program asks for a minus sign. Negative numbers are for downconverters.
+- **RTL-SDR**: leave **Direct Sampling** on **Auto** or **Off**.
 
 ### Choosing the Antenna Input (SDRplay radios with more than one)
 
@@ -269,9 +307,19 @@ Some signals carry pictures instead of sound. **SSTV** is how radio amateurs, an
 ### Receiving a picture
 
 1. Click **Digital**, then **SSTV** or **WEFAX**. A floating window opens. You can move it by its title bar and resize it at the edges.
-2. Pick a frequency in the **Tune** list. Good starting points: **20 m 14.230 USB** for SSTV and the station nearest to you for WEFAX.
+2. Pick a frequency in the **Tune** list. For SSTV it has the known HF, VHF and UHF frequencies, then the satellites. Good starting points: **20 m 14.230 USB** (or **11 m 27.700 USB**) for SSTV and the station nearest to you for WEFAX.
 3. Wait. When a picture starts, it appears **line by line**. The mode, speed and size are found for you, even if you tune in late.
 4. When it is finished it is **saved by itself** in your **Pictures** folder, under **SSTV** or **WEFAX**. **Folder** opens it.
+
+### When the signal fades
+
+Short-wave signals come and go. If the signal fades during an SSTV picture, just wait: the app shows **signal faded**, keeps going to the end of the picture and continues in the right place when the signal returns. The faded part looks like noise. To give up a picture earlier, click **Stop**.
+
+### Who sent the picture?
+
+Many SSTV stations send their call sign right after the picture, in Morse code (**CW ID**) or as a short data burst (**FSK ID**). The app listens for up to 30 seconds and fills in **Sender** below the picture. If nothing was sent, you can type it yourself and click **Save**.
+
+Saved SSTV pictures get a line at the bottom with the time, frequency, mode and sender, for example `2026-12-22 19:00:01 UTC - 27.7000 MHz - Robot 36 - 26CT154`. To save pictures without it, untick **Footer on saved pictures** in **Setup**.
 
 > **Good to know:** All noise filters, noise blankers, notches and squelch switch **off** in these modes, because they damage pictures. Your settings come back when you pick another mode. The **Passband** of USB, LSB and AM goes back to its default filter.
 
@@ -296,9 +344,13 @@ If a WEFAX chart does not start by itself, click **Start now**. **Stop** ends a 
 
 ### Pictures from satellites
 
-1. In the SSTV window, open the **Satellite** list (second row) and pick one, such as **ISS (ARISS) 145.800**. The radio tunes to it. Most send pictures only during announced events. For a satellite that is not listed, pick **Other**, type its name or NORAD number, and tune to its frequency.
-2. Type your **Location**: a grid square such as `FN20`, or latitude and longitude such as `40.5, -74.4`.
-3. The window shows the **next pass**. Keep **Auto Doppler** ticked: the app follows the frequency change as the satellite flies over, so you can leave the dial alone.
+1. In the SSTV window, open the **Tune** list and pick a satellite below the frequencies, such as **ISS (ARISS) 145.800**. The radio tunes to it, and **Auto Doppler** and **Location** switch on. Most satellites send pictures only during announced events.
+   - Not in the list? Pick **Other satellite**, type a part of its name or its **NORAD ID**, choose it from the suggestions, and tune to its frequency.
+2. Type your **Location** in one of three ways. The app remembers it.
+   - a grid square: `FN20` or `FN20sm`
+   - a major city: `Newark, NJ` or `Paris, France`
+   - GPS coordinates: `40.74, -74.17` or `40°44'N 74°10'W`
+3. The window shows the **next pass**. Keep **Auto Doppler** ticked: the app follows the frequency change as the satellite flies over, so you can leave the dial alone. Pick another frequency, or tune away, and the satellite is switched off again.
 
 The orbit data (**TLE**) is downloaded by itself when you pick a satellite, and kept, so it also works offline for some days. The row shows its date; **Update TLE** loads the newest.
 
@@ -420,7 +472,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 ## Troubleshooting — When Something Isn't Working
 
 - **No sound at all**
-  1. Make sure the top-right button says **Stop Audio** (red), meaning audio is running.
+  1. Make sure the radio is connected (**Signal Source** has a **Disconnect** button). Reception starts by itself with **Connect**. If you use the app in a web browser and see **Click anywhere for sound** at the top right, click once: browsers hold the sound back until then.
   2. Check that the **AF** volume knob is turned up and not showing **MUTE**.
   3. Under **Demodulator**, slide **Squelch** all the way left to **Off** (`-120 dB`) to make sure it is not muting a weak station.
   4. Under **Audio Output**, verify your headphones or speakers are selected.
@@ -431,10 +483,12 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 - **Radio will not connect (`SDR Live`)**
   1. Unplug the radio, wait 3 seconds, and plug it directly into a PC USB port.
   2. Make sure no other SDR app (SDRuno, SDR-Console, SDR#, WSJT-X direct) is currently using the radio.
-  3. On Windows, check that the **SDRplay API** (for any SDRplay RSP) or **Zadig WinUSB** driver (for RTL-SDR) is installed.
+  3. On Windows, check that the **SDRplay API** (for any SDRplay RSP) or **Zadig WinUSB** driver (for RTL-SDR) is installed. An Airspy needs neither.
   4. Check **Settings > Technical Log** (desktop app: **Help > Technical Log...**) for plain-language details you can copy if you ask for help.
 - **Hardware says "Select a signal source..." and Connect is grey**
   - The app could not reach your last radio when it opened, so it stopped trying. Plug the radio in or switch the server on, click the refresh arrow next to **SDRplay API**, pick your radio under **Hardware**, and click **Connect**.
+- **Every station is at the wrong frequency, or HF is empty**
+  - If **CONV** shows next to the frequency, the upconverter offset is on. Without a converter, or with it on passthrough, switch **Upconverter offset** to **Off** (**Signal Source > SDR Live**).
 - **Network SDR will not connect**
   1. Check that the server program is running on the other device and that both devices are on the same network.
   2. Check the address, the port and the server type.
@@ -443,7 +497,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   - Double-check you picked the right mode (**LSB** vs **USB** vs **AM** vs **NFM**).
   - On SSB voice, nudge the frequency by `100 Hz` steps until the voice sounds natural.
 - **SSTV or WEFAX window stays empty**
-  1. Make sure the receiver is running and the frequency comes from the **Tune** list. WEFAX must be tuned **1.9 kHz below** the published frequency; the list does this for you.
+  1. Make sure the radio is connected and the frequency comes from the **Tune** list. WEFAX must be tuned **1.9 kHz below** the published frequency; the list does this for you.
   2. Many stations send only at set times. SSTV is busiest on `14.230 MHz` in the daytime.
   3. If you hear a chart but nothing starts, click **Start now**.
 - **FT8 / FT4 decodes show nothing**

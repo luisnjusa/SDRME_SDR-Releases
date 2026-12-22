@@ -4,7 +4,7 @@ Changelog (UTC):
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.97-alpha` (2026-12-22) · **Progress:** **68 live** / **26 planned** (**72%** across 10 core subsystems)
+**Current version:** `v0.2.97-alpha` (2026-12-22) · **Progress:** **70 live** / **26 planned** (**73%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -25,7 +25,7 @@ flowchart TB
   classDef platNode fill:#151933,stroke:#818cf8,stroke-width:2px,color:#f1f5f9;
 
   subgraph S1["01 · RF FRONT-END"]
-    rf_source["<b>Signal Sources & SDR Hardware</b><br/>12 live · +3 planned"]
+    rf_source["<b>Signal Sources & SDR Hardware</b><br/>14 live · +3 planned"]
   end
 
   subgraph S2["02 · TUNING & SPECTRUM"]
@@ -77,7 +77,7 @@ flowchart TB
 
 ## Stage-by-Stage Capability & Roadmap Matrix
 
-### Stage 1 · RF Front-End (12/15 Live · 80%)
+### Stage 1 · RF Front-End (14/17 Live · 82%)
 *Hardware capture, simulator & baseband I/Q input*
 
 #### Signal Sources & SDR Hardware
@@ -87,6 +87,8 @@ flowchart TB
 | ✅ Live | **RSP1A Native Bridge** | `v0.1.1` | Left panel → Signal Source → SDR Live | Direct native sdrplay_api.dll / SDRplayAPIService connection with one-click Connect, stream watchdog, and dedicated waterfall FFT thread. |
 | ✅ Live | **RTL-SDR Blog V3 / V4** | `v0.2.62` | Left panel → Signal Source → SDR Live → Hardware | Native ctypes rtlsdr.dll / librtlsdr driver + rtl_tcp relay supporting RTL-SDR Blog V4 (built-in 28.8 MHz HF upconverter, 500 kHz – 1.76 GHz) and V3 (auto Q-branch Direct Sampling <24 MHz), exact hardware gain table, Tuner & RTL Digital AGC, PPM calibration, and 4.5 V Bias-T. |
 | ✅ Live | **Network SDR Sources (rtl_tcp, rsp_tcp, SpyServer, SoapyRemote)** | `v0.2.95` | Left panel → Signal Source → SDR Live → Hardware → Network SDR | Receive from a radio on another device, such as a Raspberry Pi, by host or IP address and port: rtl_tcp (RTL-SDR), rsp_tcp (SDRplay), SpyServer (Airspy One / HF+ / RTL-SDR) and SoapyRemote (in the installers since v0.2.96). The address is remembered. rtl_tcp confirmed live; the others checked with simulated radios. |
+| ✅ Live | **Airspy HF+ / R2 / Mini (USB)** | `next` | Left panel → Signal Source → SDR Live → Hardware | Airspy HF+, HF+ Discovery, R2 and Mini connected by USB, library included: AGC, attenuator and preamp (HF+), linearity / sensitivity gain and Bias-T (R2 / Mini), bandwidth list from the radio, SpyVerter for HF on an R2 / Mini. Checked with simulated radios. |
+| ✅ Live | **Upconverter Offset (Ham It Up, SpyVerter)** | `next` | Left panel → Signal Source → SDR Live → Upconverter offset | Frequency offset for a converter in the antenna line: 125 MHz (NooElec Ham It Up), 120 MHz (SpyVerter) or any value in MHz. The app shows the frequency on the air; only the radio is tuned to the converted one. Checked with a simulated radio. |
 | ✅ Live | **SDRplay RSPdx / RSPdx-R2** | `v0.2.77` | Left panel → Signal Source → SDR Live | Antenna A / B / C, HDR mode below 2 MHz (fixed HDR tuner frequency, spectrum kept on the app's axis), RSPdx LNA tables (19–28 states), Bias-T on port B, MW/FM & DAB notches, and opening the SDRplay radio picked under Hardware. |
 | ✅ Live | **SDRplay RSP2 / RSP2pro & RSPduo** | `v0.2.92` | Left panel → Signal Source → SDR Live → Antenna | Antenna A / B / Hi-Z on the RSP2 / RSP2pro, Tuner 1 / Tuner 2 / Hi-Z on the RSPduo (single-tuner mode, tuner swap while streaming), each model's LNA tables, Bias-T on its port and the right notches. |
 | ✅ Live | **250 kHz – 10 MHz Spans** | `v0.2.41` | Spectrum toolbar → BW selector | Selectable IF / ADC sample rates from 250 kHz up to 10 MHz (RSP1A) and 250 kHz – 3 MHz (RTL-SDR) with real-time Bridge DSP load and audio buffer monitoring. |
@@ -98,7 +100,7 @@ flowchart TB
 | ✅ Live | **RF Sensitivity & Selectivity Tools** | `v0.2.64` | Left panel → Signal Source → RF Front-End Tools | Optimize gain (measures every LNA / tuner gain step, keeps the least gain with the best SNR), wideband noise blanker on the full-rate stream (threshold down to 2.0x extreme since v0.2.70; in the Noise Filter section since v0.2.72), IF AGC setpoint, ADC bits readout, RTL-SDR narrow tuner filter; steep FIR channel filters for CW / NFM / digital, CW narrow decode filter and I/Q notch before demod. |
 | 🟡 Planned | **Combined 1 dB RF Gain Table** | — | Planned · Signal Source | Unified SDRuno / SDR-Console style RF Gain slider in 1 dB steps combining LNA state and IF gain reduction when IF AGC is off. |
 | 🟡 Planned | **Icom IC-R8600 (USB I/Q)** | — | Planned · Signal Source | Use the Icom IC-R8600 as a live source over its I/Q OUT USB port, up to 4.48 MHz wide. Researched only; needs a tester with the radio. |
-| 🟡 Planned | **Full RSP Family, Airspy, HackRF & Pluto** | — | Planned · RF Front-End | Remaining SDRplay controls (RSP1B LNA table, RSPduo dual-tuner / diversity mode), plus Airspy, HackRF and Pluto connected directly by USB. |
+| 🟡 Planned | **Full RSP Family, HackRF & Pluto** | — | Planned · RF Front-End | Remaining SDRplay controls (RSP1B LNA table, RSPduo dual-tuner / diversity mode), plus HackRF and Pluto connected directly by USB. |
 
 ### Stage 2 · Tuning & Spectrum (16/19 Live · 84%)
 *VFOs, multi-receiver slicing, FFT & 3D waterfall*
@@ -157,7 +159,7 @@ flowchart TB
 | ✅ Live | **D-Star DV, NXDN & ETSI TETRA** | `v0.2.22` | Demodulator → DSTAR / NXDN / TETRA | D-Star GMSK + slow-data callsigns, NXDN48/96 voice, and TETRA signalling/encryption detection + call following with user-built ETSI ACELP codec. |
 | ✅ Live | **CW Morse & POCSAG Pagers** | `v0.2.13` | Demodulator → CW / POCSAG → Message Log | Auto-WPM CW Morse decoder and 512/1200/2400 bit/s auto-polarity POCSAG pager decoder feeding the scrolling Message Log. |
 | ✅ Live | **Viterbi CW Decoder (Fast / Viterbi switch)** | `v0.2.82` | Demodulator → CW strip → Decoder: Fast / Viterbi | Probabilistic Morse decoder: a Viterbi search over the Morse code tree keeps every possible reading and prints the most likely letters about 16 dots later. Copies weak, fading and hand-sent CW far better (20 WPM at -3 dB: 1 % errors vs 16 %), learns the fist, re-times new stations, prints no junk in noise. Fast (threshold) decoder kept as an option. |
-| ✅ Live | **SSTV & WEFAX Pictures** | `v0.2.96` | Digital pills → SSTV / WEFAX | Pictures line by line in a floating window: 20 SSTV modes on HF and FM, and WEFAX weather charts with automatic start, speed, size and stop. Automatic slant with manual correction, weak-signal detector that keeps thin chart lines, auto save to Pictures or a folder per mode, and Doppler correction for FM satellites from orbit data. |
+| ✅ Live | **SSTV & WEFAX Pictures** | `v0.2.96` | Digital pills → SSTV / WEFAX | Pictures line by line in a floating window: 20 SSTV modes on HF and FM, and WEFAX weather charts with automatic start, speed, size and stop. Automatic slant with manual correction, weak-signal detector that keeps thin chart lines, auto save to Pictures or a folder per mode, and Doppler correction for FM satellites from orbit data. Next version: SSTV keeps receiving through deep fades, sender ID from CW ID or FSK ID, and a footer with time, frequency, mode and sender on saved pictures. |
 | ✅ Live | **Decoder Text: Bigger Text & Floating Windows** | `v0.2.79` | Message Log / Voice Transcription header → A- A+ · Detach | Every decoded-text box (CW, POCSAG, M17 Log, Voice Transcription, future decoder logs) has A- / A+ text size (10-32 px, Ctrl + wheel) and Detach / Dock into a movable, resizable, see-through floating window (opacity slider), remembered per panel; the docked box never changes height, so the spectrum never moves. |
 | ✅ Live | **FT8 / FT4, WSPR & Weak-Signal Modes + GridTracker / PSK Reporter / WSPRnet** | `v0.2.86` | VFO Mode pills → FT8/FT4 | Receive-only FT8 / FT4 panel pinned cleanly at the bottom (Band Activity, Rx Frequency, band / mode buttons, UTC clock, cycle bar). FT8 / FT4 built in (ft8_lib); JT65, JT9, JT4, Q65, FST4, FST4W, WSPR through an installed WSJT-X (jt9 / wsprd). Sends WSJT-X UDP to GridTracker 2 and optionally uploads live spots to PSK Reporter (IPFIX/UDP) and WSPRnet (HTTP); NTP clock check. |
 | ✅ Live | **FreeDV HF Digital Voice (RADE + Codec 2)** | `v0.2.65` | Demodulator → FreeDV mode | FreeDV RADE V1 / V2 and classic 700D / 700E / 1600 on HF: Auto runs RADE V1 + the classic modes side by side, plays the one in sync, shows SNR and the sent callsign. codec2 + rade_c run in their own low-priority process so the radio audio never glitches. |

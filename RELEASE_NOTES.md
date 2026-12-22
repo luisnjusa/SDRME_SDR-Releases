@@ -139,15 +139,50 @@ Changelog (UTC):
 - 2026-12-22T06:10:00Z: v0.2.96-alpha notes completed from the two "next version" sections (SSTV / WEFAX, Network SDR fixes)
 - 2026-12-22T07:00:00Z: Not released yet (branch fix/wefax-erased-lines): WEFAX weak-signal detector keeps thin lines
 - 2026-12-22T07:06:00Z: v0.2.97-alpha release: the notes above got their version
+- 2026-12-22T20:45:00Z: Not released yet (branch feature/upconverter-offset): upconverter offset (NooElec Ham It Up, SpyVerter)
 - 2026-12-22T07:29:00Z: Not released yet (branch fix/public-repo-links): app links go to the public releases repository; added the missing v0.2.90-alpha notes
+- 2026-12-22T21:45:00Z: Not released yet (branch feature/combined-test-build): the notes for Airspy, upconverter offset and public links are one section
+- 2026-12-22T22:40:00Z: Not released yet (branch feature/combined-test-build): reception without a start button, SSTV sender ID, footer, Tune list and location
+- 2026-12-22T23:10:00Z: Not released yet (branch feature/combined-test-build): SSTV pictures survive deep fades; new check `npm run test:sstv-fading`
 -->
 # Release Notes — SDRME_SDR
 
-## Next version (not released yet)
+## Next version (not released yet) — Airspy, Upconverter Offset, SSTV Sender ID and Fading, No More Start Button
+
+### Reception and SSTV
+
+- **Changed: reception starts by itself.** The **START RX / STOP RX** button is gone. Sound starts when the radio connects and stops with **Disconnect**. Use **Mute** (M) for silence.
+- **Fixed: SSTV pictures no longer stop when the signal fades.** A fade could end the picture and start a second one from the middle. Now a picture that began with its start signal runs to its full length, and goes on in the right place when the signal comes back. The faded part shows as noise.
+- **Fixed: noise strip** at the bottom of pictures that were cut short.
+- **New: SSTV sender ID.** After a picture the app reads the station's CW ID (Morse) or FSK ID and shows it as **Sender**. You can also type it.
+- **New: footer on saved SSTV pictures**: time - frequency - mode - sender ID. It can be switched off under **Setup**.
+- **Changed: one Tune list for SSTV**, with HF, VHF and UHF frequencies (27.700 USB on 11 m is new) and then the satellites. **Other satellite** takes a name or a NORAD ID.
+- **Changed: Auto Doppler and Location work only when a satellite is selected.** The location can be a grid, a major city or GPS coordinates, and is remembered.
+- **Tested** with generated signals only, fades of up to 45 s included; not yet off the air.
+
+### Airspy receivers
+
+- **New: Airspy HF+, HF+ Discovery, R2 and Mini on USB**, on Windows and Linux. The libraries are included. Pick the radio under **Signal Source > SDR Live > Hardware**. The bandwidth list comes from the radio.
+  - HF+: AGC with low / high threshold, attenuator, preamp. R2 / Mini: gain 0 to 21 for linearity or sensitivity, Bias-T.
+  - **SpyVerter** on an R2 / Mini: switch **Upconverter offset** on, click **SpyVerter**, and switch **Bias-T** on.
+- **Fixed: SpyServer** offered bandwidths the server does not have, and could set the wrong gain step. The bandwidth list now comes from the server.
+- **Fixed: noise skirts beside strong signals** on narrow bandwidths, when the radio's data blocks did not divide evenly.
+- **Fixed: Bias-T really goes off on Disconnect** (Airspy and RTL-SDR). The bridge could be stopped before it switched the power off.
+- **Tested** with simulated Airspy radios only. If you have one, please tell us how it works.
+
+### Upconverter offset
+
+- **New: offset for upconverters** such as the NooElec Ham It Up (125 MHz) and SpyVerter (120 MHz), under **Signal Source > SDR Live**, below **Hardware**. The app keeps showing the frequency on the air and tunes the radio to the converted one. Bookmarks, bands, extra receivers, recordings and CAT need no change.
+- Any offset in MHz with up to 6 decimals, so the converter's oscillator error can be corrected. Negative values are for downconverters.
+- **CONV** in the frequency display shows that the offset is on. Off by default; saved with the session.
+- **Known limits**: tuning stays between 1 kHz and 2 GHz; converters that invert the spectrum are not supported.
+- **Tested** with a simulated radio only; not yet with a real converter.
+
+### Public links
 
 - **Fixed: links that opened a "404" page.** **GitHub**, **Release notes**, **Downloads** and **Report a problem** in **Settings > About** now open the public [SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases) page. So do the links in **Help**, **Licences** and **Roadmap**, and in the desktop **Help** menu.
 - **New in the desktop Help menu**: **Release Notes** and **Report a Problem**.
-- **About** now says that the app works with SDRplay, RTL-SDR and network radios, not only the RSP1A.
+- **About** now says that the app works with SDRplay, RTL-SDR, Airspy and network radios, not only the RSP1A.
 - **User Guide**: new steps for *TETRA voice in the desktop app*.
 
 ## v0.2.97-alpha (2026-12-22) — WEFAX Charts Keep Their Thin Lines

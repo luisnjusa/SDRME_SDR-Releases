@@ -37,6 +37,7 @@ This page states facts about the licences. It is not legal advice.
 | React, React DOM, scheduler | User interface | MIT | `npm-bundled-notices.txt` |
 | Lucide icons (lucide-react) | Icons | ISC | `npm-bundled-notices.txt` |
 | satellite.js | Satellite orbits (SGP4) for the SSTV Doppler correction | MIT | `npm-bundled-notices.txt` |
+| GeoNames city list | City names and positions for the location in the SSTV window; shortened from the full list (https://www.geonames.org, through the npm package all-the-cities, MIT) | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | |
 | marked | Shows the User Guide in Settings > Help | MIT | `npm-bundled-notices.txt` |
 | LAME MP3 encoder (lamejs) | MP3 recording | LGPL-3.0 | `LGPL-3.0.txt`, `GPL-3.0.txt` |
 | RNNoise (@shiguredo/rnnoise-wasm) | Smart AI filter | BSD-3-Clause (RNNoise), Apache-2.0 (WebAssembly build) | `RNNoise-BSD-3-Clause.txt`, `Apache-2.0.txt` |
@@ -71,24 +72,27 @@ Notes:
 | RADE text decoder (rade_text.py port) | RADE callsigns | BSD-2-Clause | freedv-gui `src/rade_text.cpp` |
 | ft8_lib (libftx.dll) | FT8 / FT4 panel: built-in FT8 / FT4 decoder | MIT | https://github.com/kgoba/ft8_lib commit `9fec6ca3`; wrapper `bridge/wsjtx/ftx_wrapper.c`, rebuild with `bridge/wsjtx/build_ftx_lib.sh` |
 | SoapySDR and SoapyRemote (libsoapyremote.dll) | Network SDR: SoapyRemote client | BSL-1.0 | https://github.com/pothosware/SoapySDR commit `1cf5a539` and https://github.com/pothosware/SoapyRemote commit `bd10a2e4`; changes in `bridge/soapysdr/src/`, rebuild with `bridge/soapysdr/build_soapy_remote.sh` |
+| libairspyhf 1.8.1 (airspyhf.dll) | Airspy HF+ / HF+ Discovery | BSD-3-Clause | https://github.com/airspy/airspyhf commit `eebf116c`; rebuild with `bridge/airspy/build_airspy.sh` |
+| libairspy 1.0.12 (airspy.dll) | Airspy R2 / Mini | BSD-3-Clause, MIT | https://github.com/airspy/airspyone_host commit `bd15be38` (before the 2025-06-11 licence change of later versions); same script |
+| inside airspyhf.dll and airspy.dll: libusb 1.0.27 | USB | LGPL-2.1 | https://github.com/libusb/libusb/releases/tag/v1.0.27; the same script relinks the DLLs |
 | RTL-SDR Blog driver (rtlsdr.dll) | RTL-SDR Blog V3 / V4 | GPL-2.0-or-later | https://github.com/rtlsdrblog/rtl-sdr-blog, the release the installer build downloaded |
 
 **Linux AppImage / .deb (v0.2.83-alpha)** ("Linux build: system libraries from Ubuntu 22.04" in Settings > Licences) ship the same parts built for Linux (`libnrsc5.so`, `libcodec2.so`,
-`librade.so`, `libftx.so`, `libsoapyremote.so`, from the same commits) plus:
+`librade.so`, `libftx.so`, `libsoapyremote.so`, `libairspyhf.so`, `libairspy.so`, from the same commits) plus:
 
 | Part | Used for | Licence | Source |
 |---|---|---|---|
 | RTL-SDR Blog driver (librtlsdr.so, commit 81c394d) | RTL-SDR Blog V3 / V4 | GPL-2.0-or-later | https://github.com/rtlsdrblog/rtl-sdr-blog at `81c394da3c97542734d16899d8b34c2fb62d76ba`; `bridge/rtlsdr/build_rtlsdr_linux.sh` rebuilds it |
 | FFTW 3 (libfftw3f.so.3, Ubuntu 22.04) | FFT for libnrsc5.so | GPL-2.0-or-later | Ubuntu `fftw3` source package |
 | rtl-sdr (librtlsdr.so.2, osmocom, Ubuntu 22.04) | linked by libnrsc5.so (its own RTL input, not used) | GPL-2.0-or-later | Ubuntu `rtl-sdr` source package |
-| libusb 1.0 (Ubuntu 22.04) | USB for the RTL-SDR drivers | LGPL-2.1-or-later | Ubuntu `libusb-1.0` source package |
+| libusb 1.0 (Ubuntu 22.04) | USB for the RTL-SDR and Airspy drivers | LGPL-2.1-or-later | Ubuntu `libusb-1.0` source package |
 | libudev (Ubuntu 22.04) | used by libusb | LGPL-2.1-or-later | Ubuntu `systemd` source package |
 | libcap (Ubuntu 22.04) | used by libudev | BSD-3-Clause | Ubuntu `libcap2` source package |
 | libgcc_s, libstdc++ (Ubuntu 22.04) | C / C++ runtime | GPL-3.0 with GCC Runtime Library Exception | Ubuntu `gcc-12` source package |
 
 Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apache-2.0.txt`, `RADE-BSD-2-Clause.txt`,
-`Opus-BSD-3-Clause.txt`, `RADE-text-BSD-2-Clause.txt`, `ft8_lib-MIT.txt`, `BSL-1.0.txt` in [licenses/](licenses/). The bridge folder also keeps
-`nrsc5\LICENSE-nrsc5.txt` + `GPL-3.0.txt` and `freedv\LICENSE-*.txt` and `wsjtx\LICENSE-ft8_lib.txt` and `soapysdr\LICENSE-soapysdr.txt` next to the libraries.
+`Opus-BSD-3-Clause.txt`, `RADE-text-BSD-2-Clause.txt`, `ft8_lib-MIT.txt`, `BSL-1.0.txt`, `libairspyhf-BSD-3-Clause.txt`, `libairspy-BSD-MIT.txt` in [licenses/](licenses/). The bridge folder also keeps
+`nrsc5\LICENSE-nrsc5.txt` + `GPL-3.0.txt` and `freedv\LICENSE-*.txt` and `wsjtx\LICENSE-ft8_lib.txt` and `soapysdr\LICENSE-soapysdr.txt` and `airspy\LICENSE-*.txt` next to the libraries.
 
 ## Installed, downloaded or built by you (not shipped)
 
