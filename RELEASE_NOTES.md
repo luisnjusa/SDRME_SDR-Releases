@@ -144,10 +144,15 @@ Changelog (UTC):
 - 2026-12-22T21:45:00Z: Not released yet (branch feature/combined-test-build): the notes for Airspy, upconverter offset and public links are one section
 - 2026-12-22T22:40:00Z: Not released yet (branch feature/combined-test-build): reception without a start button, SSTV sender ID, footer, Tune list and location
 - 2026-12-22T23:10:00Z: Not released yet (branch feature/combined-test-build): SSTV pictures survive deep fades; new check `npm run test:sstv-fading`
+- 2026-12-22T23:15:00Z: Not released yet (branch feature/combined-test-build): draggable line between spectrum and waterfall
 -->
 # Release Notes — SDRME_SDR
 
-## Next version (not released yet) — Airspy, Upconverter Offset, SSTV Sender ID and Fading, No More Start Button
+## Next version (not released yet) — Airspy, Upconverter Offset, SSTV Sender ID and Fading, Resizable Waterfall, No More Start Button
+
+### Display
+
+- **New: resize the spectrum and waterfall.** Drag the line between them. Double-click it for the default size. The size is remembered. (Idea from podpadstudios, issue #7.)
 
 ### Reception and SSTV
 

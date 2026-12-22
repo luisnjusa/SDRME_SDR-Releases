@@ -126,7 +126,7 @@ flowchart TB
 | Status | Feature | Since | Where in SDRME | Summary |
 |---|---|---|---|---|
 | ✅ Live | **WebGL2 Waterfall (64k/128k)** | `v0.1.3` | Main display → FFT selector | GPU-accelerated scrolling waterfall with per-row RG32F frequency projection and rolling-overlap 64k/128k FFT slices for razor-sharp zoomed signals. |
-| ✅ Live | **Deep Zoom (to 500 Hz) & Auto Floor/Range** | `v0.2.25` | Right vertical display rail | Smooth log-scale zoom slider down to a 500 Hz wide view (v0.2.78; was 64× / 10 kHz), a zoom FFT that gives the zoomed view its own ~2 Hz bins, Ctrl+Wheel gliding zoom, Shift+drag panning, and automatic Floor/Range band tracking on the right vertical rail. |
+| ✅ Live | **Deep Zoom (to 500 Hz) & Auto Floor/Range** | `v0.2.25` | Right vertical display rail | Smooth log-scale zoom slider down to a 500 Hz wide view (v0.2.78; was 64× / 10 kHz), a zoom FFT that gives the zoomed view its own ~2 Hz bins, Ctrl+Wheel gliding zoom, Shift+drag panning, and automatic Floor/Range band tracking on the right vertical rail. Next version: drag the line between spectrum and waterfall to resize them. |
 | ✅ Live | **3D Spectrum Surface (WebGL2)** | `v0.2.58` | Spectrum toolbar → 3D toggle + tilt | Toggle 3D mode with adjustable tilt slider to view carriers as colour-mapped ridges receding in time while keeping full click-to-tune and audio safety. |
 | ✅ Live | **Signal-Aware Peak Hold** | `v0.2.61` | Spectrum toolbar → Peak / Clr | Tracks the displayed smoothed trace, holds real signals (> 7.5 dB above floor) firmly at their true dB level while relaxing noise-floor jitter, and resets on gain/retune. |
 | ✅ Live | **Custom Palettes & XML Import** | `v0.2.24` | Spectrum toolbar → Palette / Edit | Built-in palettes plus a live Palette Editor supporting SDR-Console XML import/export, automatically tinting the FFT trace and AF scopes. |
@@ -168,7 +168,7 @@ flowchart TB
 | 🟡 Planned | **RadioID Lookup & DMR Talker Alias** | — | Planned · Digital Voice | Offline RadioID.net database callsign lookup for DMR/P25/NXDN numeric IDs plus over-the-air DMR Talker Alias decoding. |
 | 🟡 Planned | **Built-in DRM30 (xHE-AAC)** | — | Planned · Planned Modes | Native bridge integration of Dream / drm-receiver with user-installed FDK-AAC for direct HF DRM30 audio, station labels, and Journaline text. |
 | 🟡 Planned | **ACARS, VDL2, HFDL, FLEX & ADS-B** | — | Planned · Planned Modes | VHF/HF aircraft data decoders (ACARS, VDL Mode 2, HFDL), US 929–932 MHz FLEX pagers, and 1090 MHz ADS-B / Mode S aircraft table & map. |
-| 🟡 Planned | **RTTY, PSK31 & MSK144** | — | Planned · Planned Modes | Built-in HF text decoders (RTTY, PSK31) and MSK144 meteor scatter (FT8/FT4, WSPR and the other WSJT-X modes are live since v0.2.81). |
+| 🟡 Planned | **RTTY, PSK31 & MSK144** | — | Planned · Planned Modes | Built-in HF text decoders (RTTY, PSK31) and, as a future enhancement, MSK144 meteor scatter (FT8/FT4, WSPR and the other WSJT-X modes are live since v0.2.81). |
 | 🟡 Planned | **mbelib-neo Bad-Frame & DVSI Dongle** | — | Planned · Vocoders & Codecs | TIA-spec adaptive bad-frame smoothing, BER muting, AMBE tone frames, optional USB-3000/3003 hardware dongle support, and neural MBE enhancement. |
 
 #### Noise Filter, Squelch & Audio Out
@@ -251,7 +251,7 @@ Roughly from easiest to hardest:
 | 5 | **FLEX Pagers** | 929–932 MHz | Medium | 1600 / 3200 / 6400 bit/s 2- and 4-FSK US paging; shares POCSAG Message Log. |
 | 6 | **RTTY / PSK31** | HF Amateur | Medium | Text modes with AFC, reverse, shift/baud into Message Log. |
 | 7 | **ADS-B / Mode S** | 1090 MHz | Medium | 2 Mbit/s PPM bridge decoder with live aircraft table and map. |
-| 8 | **MSK144 & deeper FT8** | 6 m / 2 m meteor scatter, HF | Hard | MSK144 pings (no WSJT-X file decoder) and FT8 signal subtraction in the built-in decoder (FT8/FT4/WSPR live since v0.2.81). |
+| 8 | **MSK144 & deeper FT8** | 6 m / 2 m meteor scatter, HF | Hard | Future enhancement: MSK144 pings (no WSJT-X file decoder; open-source decoders to try) and FT8 signal subtraction in the built-in decoder (FT8/FT4/WSPR live since v0.2.81). |
 | 9 | **VDL Mode 2 & HFDL** | 136 MHz / HF Air | Hard | D8PSK 10.5 ksym/s Reed-Solomon & HF PSK 1800 Bd adaptive equalizer. |
 | 10 | **Built-in DRM30 (xHE-AAC)** | HF Shortwave | Hard | Bridge-hosted Dream / drm-receiver + user-installed FDK-AAC (today via Wide USB). |
 | 11 | **Satellites (TLE, Doppler, LRPT)** | VHF / UHF / L-Band | Very Hard | Pass lists, sky/world map, APRS & Meteor-M LRPT (orbits, Doppler and SSTV are done). |

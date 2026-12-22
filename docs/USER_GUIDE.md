@@ -112,6 +112,7 @@ If you have never seen a waterfall display before, it is actually super intuitiv
 - **Top half (Spectrum)** — A live graph of radio strength from left (lower frequency) to right (higher frequency). Tall spikes are strong signals; the flat bumpy line along the bottom is background radio noise.
 - **Bottom half (Waterfall)** — The exact same signals recorded over time, scrolling downward like a waterfall. Bright warm colors (yellow, orange, red) mean strong energy; dark blue means quiet air.
 - **Yellow line & shaded box (VFO & Filter Passband)** — Shows exactly where you are tuned and how wide your listening "ear" is. **Drag the shaded edges left or right** directly on the spectrum to squeeze out an annoying neighboring station!
+- **Line between spectrum and waterfall** — Drag it up or down to make one bigger and the other smaller. Double-click it for the default size. The app remembers your choice.
 - **Right-edge sliders (`Zoom`, `Floor`, `Range`, `Auto`)**:
   - **Auto** — Click this anytime the colors look too dark or too washed out; it adjusts **Floor** and **Range** automatically.
   - **Zoom** (or hold **Ctrl + mouse wheel** over the spectrum) — Magnifies a narrow slice of the band all the way down to `500 Hz` wide so you can separate closely packed Morse or FT8 signals.
