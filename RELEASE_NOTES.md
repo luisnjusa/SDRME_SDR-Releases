@@ -146,6 +146,7 @@ Changelog (UTC):
 - 2026-12-22T23:10:00Z: Not released yet (branch feature/combined-test-build): SSTV pictures survive deep fades; new check `npm run test:sstv-fading`
 - 2026-12-22T23:15:00Z: Not released yet (branch feature/combined-test-build): draggable line between spectrum and waterfall
 - 2026-12-22T23:50:00Z: Not released yet (branch feature/combined-test-build): Pop out opens panels in their own windows for other monitors; resizable left panel
+- 2026-12-23T00:10:00Z: Not released yet (branch feature/combined-test-build): band buttons no longer bring back SSTV / WEFAX by themselves; S-meter text stays in place
 -->
 # Release Notes — SDRME_SDR
 
@@ -155,6 +156,8 @@ Changelog (UTC):
 
 - **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription, FT8 / FT4, SSTV and WEFAX pictures, the Frequency Manager and the SW Schedule. **Back** returns the panel. The place and size are remembered.
 - **New: resizable left panel.** Drag its right edge. Double-click it for the default width.
+- **Fixed: a band button could switch to SSTV by itself.** A band remembered SSTV or WEFAX after one short use. It now keeps the mode from before, and old entries are removed.
+- **Fixed: the text under the S-meter moved.** S level, dBFS, SNR and squelch now stay in place.
 - **New: resize the spectrum and waterfall.** Drag the line between them. Double-click it for the default size. The size is remembered. (Idea from podpadstudios, issue #7.)
 
 ### Reception and SSTV
