@@ -131,8 +131,43 @@ Changelog (UTC):
 - 2026-12-20T14:30:00Z: Added v0.2.91-alpha notes (branch fix/installer-program-files-permission): Windows installer checks the chosen folder is writable (fixes "Error opening file for writing: ...\uninstallerIcon.ico")
 - 2026-12-20T15:00:00Z: Added v0.2.92-alpha notes (branch feature/rsp2-rspduo-antenna-select): antenna selection for the SDRplay RSP2 / RSP2pro (A / B / Hi-Z) and RSPduo (Tuner 1 / Tuner 2 / Hi-Z)
 - 2026-12-20T23:55:00Z: Added v0.2.93-alpha summary notes (high-visibility pulsing update pill, 1h cache, Maritime DSC & SW Schedule Merge) and v0.2.94-alpha notes (Signal Identifier accuracy + HF off-center 2-FSK auto-centering, Master AF Gain +12 dB pure linear boost with 0 dB / red zone, Band Plan / Preset Buttons Editor with regional starters & Reset to Default, and Contour Design ShuttlePRO v2 / ShuttleXpress native WebHID support)
+- 2026-12-21T23:20:00Z: Docs only (no release, no code change): memory scanner added to the future ideas (OPEN-ITEMS.md, roadmap)
+- 2026-12-22T00:45:00Z: Docs only (no release, no code change): Icom IC-R8600 research added (docs/research/IC-R8600.md, OPEN-ITEMS.md, roadmap)
+- 2026-12-22T02:10:00Z: Added the missing v0.2.95-alpha notes (Network SDR sources); documentation only, no new release
+- 2026-12-22T03:00:00Z: Not released yet (branch feature/network-sdr-reconnect): notes for the next release
+- 2026-12-22T04:10:00Z: Not released yet (branch feature/sstv-wefax): SSTV and WEFAX notes for the next release
+- 2026-12-22T06:10:00Z: v0.2.96-alpha notes completed from the two "next version" sections (SSTV / WEFAX, Network SDR fixes)
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.96-alpha (2026-12-22) — SSTV & WEFAX Pictures, Network SDR Fixes
+
+- **New: SSTV pictures.** Pick **Digital > SSTV**. 20 modes are recognised by themselves, on HF and on FM. Pictures appear line by line in a floating window.
+- **New: WEFAX weather charts.** Pick **Digital > WEFAX** and a station in the **Tune** list. Speed, size, start and stop are automatic, and weak charts get their own detector.
+- **Noise filters, noise blankers, notches and squelch switch off** in both modes and come back afterwards. USB, LSB and AM then start with their default passband filter.
+- **Slant is corrected automatically**, with a slider, a number box and a two-click **Straighten** tool to do it by hand.
+- **Mode buttons have more room**: the digital modes are in three rows, with more space below the frequency display. The spectrum no longer moves when you switch between the two button groups.
+- **Pictures are saved automatically** in `Pictures\SSTV` and `Pictures\WEFAX`, or in a folder you choose for each mode.
+- **SSTV from FM satellites**: pick one in the satellite list; the Doppler shift is corrected from orbit data (**Update TLE** loads the newest), and the window shows the next pass for your location.
+- **Tested** with generated signals and by Luis; a real satellite pass is not confirmed yet.
+
+**Network SDR and start-up**
+
+- **Fixed: connection error coming back at every start.** When the last radio or network server cannot be reached as the app opens, the app now tries once, shows one message and goes back to **Select a signal source...**. It does not try that source again until you pick it and click **Connect**.
+- **Fixed: Network SDR address forgotten.** The server type, address and port now come back after a restart.
+- **New: SoapyRemote works in the installed app** on Windows and Linux. You do not need to install SoapySDR on the PC. Radios other than SDRplay get the gain, AGC and PPM controls.
+- **Fixed: wrong frequency scale with some network radios.** When a SpyServer or SoapyRemote radio cannot deliver the bandwidth you asked for, the spectrum now uses the rate it really delivers.
+- **Clearer message** when a network server does not answer: it names the server type, address and reason.
+
+## v0.2.95-alpha (2026-12-21) — Network SDR Sources
+
+- **New: receive from a radio on another device.** Under **Signal Source > SDR Live**, set **Hardware** to **Network SDR**, choose the protocol, type the host name or IP address and the port, and click **Connect**. Works with a radio on a Raspberry Pi, for example.
+  - **rtl_tcp** (RTL-SDR, port 1234) and **rsp_tcp** (SDRplay, port 1234): these were command-line options of the bridge before; now they are in the app.
+  - **SpyServer** (port 5555): new built-in client for Airspy One, Airspy HF+ and RTL-SDR servers.
+  - **SoapyRemote** (port 55132): only when running from source with SoapySDR installed; the installers do not include SoapySDR.
+- **Fixed:** the `rtl_tcp` and `rsp_tcp` streams no longer lose their place when a network read ends in the middle of a sample.
+- **Known limits:** the protocol, host and port are not remembered after a restart, and there is no automatic reconnect when the network drops. The app sends no password or encryption to these servers, so keep them on your home network.
+- **Tested** against a simulated SpyServer only (`python scripts/test_network_sdr_bridge.py`); a live check with real servers is still to do.
 
 ## v0.2.94-alpha (2026-12-20) — Signal Identifier Accuracy, +12 dB Linear AF Gain, Band Buttons Editor & Contour ShuttlePRO v2
 

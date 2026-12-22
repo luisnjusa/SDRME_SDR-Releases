@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.93-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.96-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -15,6 +15,7 @@ To listen to live radio signals, you need three simple things:
 1. **A supported USB radio receiver + antenna**:
    - **SDRplay RSP1A**, **RSP1B**, **RSPdx / RSPdx-R2**, **RSP2 / RSP2pro**, or **RSPduo** — covers almost everything from longwave AM up through shortwave, FM, aircraft, and UHF (`1 kHz – 2 GHz`).
    - **RTL-SDR Blog V3 or V4** — compact, affordable USB dongle (`500 kHz – 1.766 GHz`; the V4 tunes shortwave and AM natively, while the V3 switches to Direct Sampling automatically below `24 MHz`).
+   - **Icom IC-R8600** is not supported yet. It is being researched for a later version (see **Settings > Roadmap**).
    - *(No radio plugged in yet? You can still explore the whole app right now using the built-in **RF Simulator** under **Settings > RF Simulator**, or by playing back an **I/Q WAV** recording.)*
 2. **One-time driver setup** (Windows):
    - **SDRplay radios**: install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
@@ -81,7 +82,7 @@ Here is how the live screen looks in action:
 
 You never have to fight with tiny buttons — SDRMe Spectrum gives you six natural ways to move around the dial:
 
-![Close-up of the radio faceplate showing the frequency digits, history controls, mode pills, FT8/FT4 pill, knobs, S-Meter, Step bar, and 2-row Band presets](guide/snap-vfo-faceplate.png)
+![Close-up of the radio faceplate showing the frequency digits, history controls, mode buttons, knobs, S-Meter, Step bar, and 2-row Band presets](guide/snap-vfo-faceplate.png)
 
 - **Click on the spectrum or waterfall** — Point at any bright signal and click. The radio jumps right there.
 - **Scroll on any frequency digit** — Hover over any digit in the big frequency display and roll your mouse wheel up or down (or click the top half / bottom half of a digit) to step by that exact digit.
@@ -135,7 +136,7 @@ Use the illuminated **Mode pills** right underneath the frequency display:
 | **LSB** | Amateur radio voice on lower shortwave bands (`160m`, `80m`, `40m` — below `10 MHz`) | If voices sound like Donald Duck or Darth Vader, nudge the dial slowly by `100 Hz` or switch between **LSB** and **USB**. |
 | **USB** | Amateur radio voice on upper shortwave bands (`20m`–`10m` — `10 MHz` and above), maritime/utility, and digital modes | Also used for **FT8 / FT4 / WSPR** and **DRM** (Wide USB). |
 | **CW** | Morse code | Opens the live **CW Decoded Text** panel using the smart **Viterbi** decoder (copies weak and hand-sent Morse cleanly; switch to **Fast** for zero delay). |
-| **Digital** | Switches the pill row to digital voice, text & maritime decoders | Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, and **POCSAG**. Press **‹ Digital** to return. |
+| **Digital** | Switches the pill row to digital voice, text & maritime decoders | Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, **POCSAG**, and the picture modes **SSTV** and **WEFAX**. Press **‹ Digital** to return. |
 | **FT8/FT4** | Worldwide weak-signal amateur radio text modes | One click switches to USB, closes voice/CW panels, temporarily disables noise filters, and opens the **FT8 / FT4 Digital Modes** panel. |
 
 > **Not sure what a signal is?** Tune to it and click **Identify signal** in the left **Demodulator** drawer — the app listens briefly and suggests the matching digital mode with a one-click **Switch** button.
@@ -152,6 +153,7 @@ Whenever you find a station you want to visit again, click the small **Bookmark*
 - Every bookmark remembers the **frequency, mode, filter width, and notes**.
 - Organize entries across **Memory Banks 1–9**, sort by Frequency, Name, System, or Bank, and tick **Show on spectrum** (or press **Marks** above the spectrum) to pin magenta labels onto your live waterfall.
 - **Coming from SDR-Console?** Click **Import SDR-Console** / **Export SDR-Console** at the bottom of the Frequency Manager to bring over your existing `SDR-QuickMemory_*.xml` file with all banks intact.
+- **Coming later — memory scanner:** the app cannot scan your saved stations by itself yet. A scanner that steps through a list and stops on active signals is on the wish list (see **Settings > Roadmap**).
 
 ---
 
@@ -191,6 +193,29 @@ When connected to a real radio under **Signal Source > SDR Live**, you will see 
 - **Seeing an `OVERLOAD` warning?** That just means a very strong nearby transmitter (like a local FM tower) is pushing too much signal into the radio. Turn **LNA State** up a notch (more attenuation) on SDRplay, or lower **Tuner RF Gain** on RTL-SDR, and try turning on the **MW / FM** or **DAB Notch** filters.
 - **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
 - **Bias-T** — Sends DC power up the coax cable for an external active amplifier/LNA. Leave **Off** unless you specifically own a Bias-T powered amplifier (it always resets safely to Off when disconnecting or restarting).
+
+### Using a Radio on Another Device (Network SDR)
+
+Your radio does not have to be plugged into this PC. It can sit next to the antenna on another device, such as a Raspberry Pi, and send its signal over your home network.
+
+1. On the other device, start the server program for your radio (see the table). Note that device's IP address or name.
+2. In the app, open **Signal Source > SDR Live**. If a radio is connected, click **Disconnect** first.
+3. Set **Hardware** to **Network SDR** and click the button for your server type.
+4. Type the address (for example `192.168.1.50` or `raspberrypi.local`), check the port, and click **Connect**.
+
+| Button | Use it for | Start this on the other device | Usual port |
+|---|---|---|---|
+| **rtl_tcp** | RTL-SDR dongles | `rtl_tcp -a 0.0.0.0 -p 1234` | `1234` |
+| **rsp_tcp** | SDRplay radios | `rsp_tcp -a 0.0.0.0 -p 1234` | `1234` |
+| **SpyServer** | Airspy One, Airspy HF+ and RTL-SDR | Airspy's SpyServer program | `5555` |
+| **Soapy** | Other radios, for advanced users | `SoapySDRServer --bind` | `55132` |
+
+- **After a restart, the app remembers the server type, address and port** and connects again by itself.
+- **Server switched off?** If the app cannot reach your last radio or server when it opens, it shows one message and **Hardware** goes back to **Select a signal source...**. It does not keep trying. When the server is on again, pick **Network SDR** (the address is still there) and click **Connect**.
+- **If the network drops**, click **Disconnect** and then **Connect**. The app does not reconnect by itself.
+- **Choppy sound?** Use a network cable instead of Wi-Fi, or pick a smaller **Bandwidth**.
+- **Soapy works without installing anything else on this PC.** If the server has several radios, the app uses the first one.
+- **Stay safe:** the app connects to these servers without a password. Keep them on your home network and do not open their ports to the internet.
 
 ### Choosing the Antenna Input (SDRplay radios with more than one)
 
@@ -232,6 +257,48 @@ Click **Settings** (gear icon) inside the FT8/FT4 panel to open its 4-column set
 - **PSK Reporter (Opt-in)** — Enter your callsign (**My call**) and 4- or 6-character Maidenhead locator (**Grid**, e.g. `FN20`), optionally add your **Antenna** (e.g. `EFHW 40-10m`), and tick **PSK Reporter (all modes)**. Live spots batch up every ~5 minutes and appear on [pskreporter.info](https://pskreporter.info/pskmap.html) — the status bar shows `PSK N sent`.
 - **WSPRnet (Opt-in)** — Tick **WSPRnet (WSPR / FST4W)** to automatically upload live WSPR and FST4W beacon decodes to [wsprnet.org](https://www.wsprnet.org/).
 - **Off-air safety:** Playing back an I/Q WAV recording pauses online reporting automatically (`paused (off air)`) so recorded signals are never uploaded to live maps.
+
+---
+
+## Pictures From the Air (SSTV & WEFAX)
+
+Some signals carry pictures instead of sound. **SSTV** is how radio amateurs, and sometimes the space station, send photos. **WEFAX** is how weather offices send charts to ships.
+
+![SSTV window with a finished picture and the Setup row open](guide/snap-sstv-window.png)
+
+### Receiving a picture
+
+1. Click **Digital**, then **SSTV** or **WEFAX**. A floating window opens. You can move it by its title bar and resize it at the edges.
+2. Pick a frequency in the **Tune** list. Good starting points: **20 m 14.230 USB** for SSTV and the station nearest to you for WEFAX.
+3. Wait. When a picture starts, it appears **line by line**. The mode, speed and size are found for you, even if you tune in late.
+4. When it is finished it is **saved by itself** in your **Pictures** folder, under **SSTV** or **WEFAX**. **Folder** opens it.
+
+> **Good to know:** All noise filters, noise blankers, notches and squelch switch **off** in these modes, because they damage pictures. Your settings come back when you pick another mode. The **Passband** of USB, LSB and AM goes back to its default filter.
+
+![WEFAX window while a chart is being received](guide/snap-wefax-window.png)
+
+### If the picture leans to one side
+
+This is called *slant*. The app corrects it by itself while receiving. To do it by hand:
+
+- Move the **Slant** slider, or type a number next to it.
+- Or click **Straighten**, then click the **top** and the **bottom** of a line that should be vertical.
+- **Left edge**: click the place where the picture should begin.
+- **Auto** goes back to the automatic value. **Save** updates the saved file.
+
+### Choosing folders and other settings
+
+Click **Setup** in the window. SSTV and WEFAX each have their **own folder**: type a path, or click **Browse**. **Default** goes back to the Pictures folder. You can also turn off automatic saving, or set the **Detector** to **Weak signal** for faint stations (**Auto** does this when needed).
+
+If a WEFAX chart does not start by itself, click **Start now**. **Stop** ends a picture early.
+
+### Pictures from satellites
+
+1. In the SSTV window, open the **Satellite** list (second row) and pick one, such as **ISS (ARISS) 145.800**. The radio tunes to it. Most send pictures only during announced events. For a satellite that is not listed, pick **Other**, type its name or NORAD number, and tune to its frequency.
+2. Type your **Location**: a grid square such as `FN20`, or latitude and longitude such as `40.5, -74.4`.
+3. The window shows the **next pass**. Keep **Auto Doppler** ticked: the app follows the frequency change as the satellite flies over, so you can leave the dial alone.
+
+The orbit data (**TLE**) is downloaded by itself when you pick a satellite, and kept, so it also works offline for some days. The row shows its date; **Update TLE** loads the newest.
 
 ---
 
@@ -331,6 +398,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 - **LSB / USB (Single Sideband)** — Efficient voice modes used on shortwave ham radio (`LSB` below 10 MHz, `USB` at 10 MHz and above).
 - **Passband (Filter Width)** — The shaded window around your tuned frequency. Narrower cuts out nearby interference; wider sounds fuller and richer.
 - **S-Meter** — The classic radio signal-strength gauge (`S1` = barely audible, `S9` = strong, `+20` / `+40` = booming local station).
+- **Slant** — A picture that leans because the clocks of sender and receiver differ slightly. The app straightens it.
 - **Squelch** — An automatic mute switch that stays silent on empty static and opens only when a real signal breaks through.
 - **VFO** — Short for *Variable Frequency Oscillator* — simply your main tuning dial!
 - **Waterfall** — The colorful scrolling history below the spectrum graph where signals leave bright vertical trails.
@@ -353,9 +421,19 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   2. Make sure no other SDR app (SDRuno, SDR-Console, SDR#, WSJT-X direct) is currently using the radio.
   3. On Windows, check that the **SDRplay API** (for any SDRplay RSP) or **Zadig WinUSB** driver (for RTL-SDR) is installed.
   4. Check **Settings > Technical Log** (desktop app: **Help > Technical Log...**) for plain-language details you can copy if you ask for help.
+- **Hardware says "Select a signal source..." and Connect is grey**
+  - The app could not reach your last radio when it opened, so it stopped trying. Plug the radio in or switch the server on, click the refresh arrow next to **SDRplay API**, pick your radio under **Hardware**, and click **Connect**.
+- **Network SDR will not connect**
+  1. Check that the server program is running on the other device and that both devices are on the same network.
+  2. Check the address, the port and the server type.
+  3. Make sure a firewall on the other device is not blocking that port, and that no other program is using the server.
 - **Voices sound muffled, robotic, or garbled**
   - Double-check you picked the right mode (**LSB** vs **USB** vs **AM** vs **NFM**).
   - On SSB voice, nudge the frequency by `100 Hz` steps until the voice sounds natural.
+- **SSTV or WEFAX window stays empty**
+  1. Make sure the receiver is running and the frequency comes from the **Tune** list. WEFAX must be tuned **1.9 kHz below** the published frequency; the list does this for you.
+  2. Many stations send only at set times. SSTV is busiest on `14.230 MHz` in the daytime.
+  3. If you hear a chart but nothing starts, click **Start now**.
 - **FT8 / FT4 decodes show nothing**
   1. Confirm the receiver is in **USB** (`100–3100 Hz`) and **Monitor** is green.
   2. Check the **Clock** indicator in the FT8 status bar — sync your Windows clock if it is off by more than `1 second`.
