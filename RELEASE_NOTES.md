@@ -145,13 +145,16 @@ Changelog (UTC):
 - 2026-12-22T22:40:00Z: Not released yet (branch feature/combined-test-build): reception without a start button, SSTV sender ID, footer, Tune list and location
 - 2026-12-22T23:10:00Z: Not released yet (branch feature/combined-test-build): SSTV pictures survive deep fades; new check `npm run test:sstv-fading`
 - 2026-12-22T23:15:00Z: Not released yet (branch feature/combined-test-build): draggable line between spectrum and waterfall
+- 2026-12-22T23:50:00Z: Not released yet (branch feature/combined-test-build): Pop out opens panels in their own windows for other monitors; resizable left panel
 -->
 # Release Notes — SDRME_SDR
 
-## Next version (not released yet) — Airspy, Upconverter Offset, SSTV Sender ID and Fading, Resizable Waterfall, No More Start Button
+## Next version (not released yet) — Airspy, Upconverter Offset, SSTV Sender ID and Fading, Panels on Other Monitors, No More Start Button
 
 ### Display
 
+- **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription, FT8 / FT4, SSTV and WEFAX pictures, the Frequency Manager and the SW Schedule. **Back** returns the panel. The place and size are remembered.
+- **New: resizable left panel.** Drag its right edge. Double-click it for the default width.
 - **New: resize the spectrum and waterfall.** Drag the line between them. Double-click it for the default size. The size is remembered. (Idea from podpadstudios, issue #7.)
 
 ### Reception and SSTV

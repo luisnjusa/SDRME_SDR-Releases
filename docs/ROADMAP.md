@@ -4,7 +4,7 @@ Changelog (UTC):
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.97-alpha` (2026-12-22) · **Progress:** **70 live** / **26 planned** (**73%** across 10 core subsystems)
+**Current version:** `v0.2.97-alpha` (2026-12-22) · **Progress:** **71 live** / **25 planned** (**74%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -46,7 +46,7 @@ flowchart TB
   end
 
   subgraph S5["05 · PLATFORM & NEXT HORIZONS"]
-    platform_roadmap["<b>Platform, Settings & Satellites</b><br/>7 live · +6 planned"]
+    platform_roadmap["<b>Platform, Settings & Satellites</b><br/>8 live · +5 planned"]
   end
 
   rf_source --> tuning
@@ -217,7 +217,7 @@ flowchart TB
 | 🟡 Planned | **Scheduled Recordings & I/Q Seek** | — | Planned · Recorder | Timed audio/I/Q recording schedules with auto-stop plus an I/Q playback timeline navigator with ±15 s seek. |
 | 🟡 Planned | **CAT S-Meter, Passband & Offline CAT** | — | Planned · CAT Control | Report live S-meter and filter width over CAT, mute on PTT, and allow CAT bridge mode during offline I/Q file playback. |
 
-### Stage 5 · Platform & Next Milestones (7/13 Live · 54%)
+### Stage 5 · Platform & Next Milestones (8/13 Live · 62%)
 *Themes, desktop builds, satellites & Phase 2 native app*
 
 #### Platform, Settings & Satellites
@@ -231,7 +231,7 @@ flowchart TB
 | ✅ Live | **Windows Desktop App (Electron)** | `v0.2.62` | GitHub Releases → SDRME_SDR-Setup.exe | Standalone Windows installer bundling the RSP1A & RTL-SDR Blog V4/V3 bridge (`rtlsdr.dll`) and `nrsc5` HD Radio decoder, plus guided Help menu installers for TETRA codec and GPU Whisper STT. |
 | ✅ Live | **Friendly Error Pop-Up & Technical Log** | `v0.2.63` | Settings → Technical Log & Help menu | Translates raw USB/libusb/Python bridge tracebacks into a plain-language pop-up dialog with step-by-step recovery actions while routing full timestamped diagnostics to sdrme_technical.log (accessible in Settings → Technical Log, Help menu, or on disk). |
 | 🟡 Planned | **LAN & Remote Network Access** | — | Planned · Network & Remote Access | Opt-in LAN mode with passcode auth, single-port WebSocket & helper proxying (IQ bridge, Whisper STT, FreeDV, FT8/FT4), optional local HTTPS for AudioWorklet on other PCs/tablets, and multi-client tuner lock / viewer mode. |
-| 🟡 Planned | **Multi-Monitor Pop-Out Windows** | — | Planned · Multi-Monitor UI | Pop out detachable panels (FT8/FT4, Voice Transcription, CW/POCSAG/M17 logs) into true separate OS windows so they can be dragged onto a second monitor. |
+| ✅ Live | **Multi-Monitor Pop-Out Windows** | `next` | Panel header → Pop out | Pop out opens a panel in its own window for any monitor: decoded text, Voice Transcription, FT8/FT4, SSTV / WEFAX pictures, Frequency Manager and SW Schedule. Place and size are remembered. |
 | 🟡 Planned | **Satellites Tab (TLE, Doppler, LRPT)** | — | Planned · Major Feature | Dedicated Satellites tab with pass lists, polar sky/world map, APRS and Meteor-M LRPT. Orbit data, next pass, automatic Doppler and SSTV pictures already work in the SSTV window (v0.2.96). |
 | 🟡 Planned | **Saved Workspace Layouts** | — | Planned · UI & Workspace | One-click workspace presets (Default, DX / Contest, Digital Voice, Signal History, Satellites) restoring panel visibility and positions. |
 | ✅ Live | **Linux Desktop App (AppImage / .deb)** | `v0.2.83` | GitHub Releases · SDRME_SDR-<version>-linux-*.AppImage / .deb | Test build for 64-bit PC Linux (amd64 only, no Raspberry Pi / ARM64 yet): an AppImage for any distro and a .deb for Ubuntu / Debian / Mint, built by GitHub Actions on ubuntu-22.04 with the bridge, HD Radio, FreeDV / M17, FT8 / FT4 and RTL-SDR Blog V3 / V4 libraries inside. Next: Linux SDRplay check, TETRA and Voice Transcription set-up, udev rule in the .deb, arm64 for the Raspberry Pi. |

@@ -112,6 +112,7 @@ If you have never seen a waterfall display before, it is actually super intuitiv
 - **Top half (Spectrum)** — A live graph of radio strength from left (lower frequency) to right (higher frequency). Tall spikes are strong signals; the flat bumpy line along the bottom is background radio noise.
 - **Bottom half (Waterfall)** — The exact same signals recorded over time, scrolling downward like a waterfall. Bright warm colors (yellow, orange, red) mean strong energy; dark blue means quiet air.
 - **Yellow line & shaded box (VFO & Filter Passband)** — Shows exactly where you are tuned and how wide your listening "ear" is. **Drag the shaded edges left or right** directly on the spectrum to squeeze out an annoying neighboring station!
+- **Right edge of the left panel** — Drag it to make the left panel wider or narrower. Double-click it for the default width.
 - **Line between spectrum and waterfall** — Drag it up or down to make one bigger and the other smaller. Double-click it for the default size. The app remembers your choice.
 - **Right-edge sliders (`Zoom`, `Floor`, `Range`, `Auto`)**:
   - **Auto** — Click this anytime the colors look too dark or too washed out; it adjusts **Floor** and **Range** automatically.
@@ -385,6 +386,9 @@ Want live closed-captions for voice channels (or offline translation from Englis
 Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **POCSAG**, **M17 Log**) includes:
 - **`A-` / `A+`** (or **Ctrl + mouse wheel** over the text) to adjust text size from `10 px` to `32 px`.
 - **Detach** to pop the panel out into a movable, resizable floating window with an opacity slider (click **Dock** to snap it back).
+- **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
+
+**Pop out** is also in the **SSTV** and **WEFAX** picture window, the **Frequency Manager** and the **SW Schedule**. The app remembers which panels were popped out, and their place and size. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
 
 ---
 

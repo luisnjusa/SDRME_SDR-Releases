@@ -54,11 +54,11 @@
     <text x="1380" y="99" text-anchor="end" class="mono" font-size="11" fill="#64748b">github.com/luisnjusa/SDRME_SDR-Releases</text>
     <rect x="62" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(52,211,153,0.35)" stroke-width="1.2" />
     <text x="78" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">LIVE FEATURES</text>
-    <text x="78" y="164" class="mono" font-size="22" font-weight="800" fill="#34d399">70</text>
+    <text x="78" y="164" class="mono" font-size="22" font-weight="800" fill="#34d399">71</text>
     <text x="366.5" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">Shipped &amp; active on air</text>
     <rect x="394.5" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(251,191,36,0.35)" stroke-width="1.2" />
     <text x="410.5" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">PLANNED MILESTONES</text>
-    <text x="410.5" y="164" class="mono" font-size="22" font-weight="800" fill="#fbbf24">26</text>
+    <text x="410.5" y="164" class="mono" font-size="22" font-weight="800" fill="#fbbf24">25</text>
     <text x="699" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">Queued in roadmap</text>
     <rect x="727" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" />
     <text x="743" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">PIPELINE STAGES</text>
@@ -66,11 +66,11 @@
     <text x="1031.5" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">Stages · Core subsystems</text>
     <rect x="1059.5" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(34,211,238,0.35)" stroke-width="1.2" />
     <text x="1075.5" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">ROADMAP PROGRESS</text>
-    <text x="1075.5" y="164" class="mono" font-size="22" font-weight="800" fill="#22d3ee">73%</text>
-    <text x="1364" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">70 of 96 capabilities live</text>
+    <text x="1075.5" y="164" class="mono" font-size="22" font-weight="800" fill="#22d3ee">74%</text>
+    <text x="1364" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">71 of 96 capabilities live</text>
     <rect x="62" y="188" width="560" height="10" rx="5" fill="#172033" stroke="#24344d" />
-    <rect x="62" y="188" width="408" height="10" rx="5" fill="url(#progLive)" />
-    <text x="636" y="197" class="mono" font-size="11" font-weight="700" fill="#cbd5e1">73% LIVE</text>
+    <rect x="62" y="188" width="414" height="10" rx="5" fill="url(#progLive)" />
+    <text x="636" y="197" class="mono" font-size="11" font-weight="700" fill="#cbd5e1">74% LIVE</text>
     <circle cx="752" cy="193" r="4.5" fill="#34d399" />
     <text x="763" y="197" class="sans" font-size="11.5" fill="#cbd5e1">Live (with release)</text>
     <circle cx="902" cy="193" r="4.5" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.6" />
@@ -678,9 +678,9 @@
     <text x="66" y="2541" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#c7d2fe">05</text>
     <text x="88" y="2541" class="mono" font-size="12.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">PLATFORM &amp; NEXT HORIZONS</text>
     <text x="312.4" y="2541" class="sans" font-size="12" fill="#64748b">Themes, desktop builds, satellites &amp; Phase 2 native app</text>
-    <text x="1262" y="2541" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">7/13 LIVE · 54%</text>
+    <text x="1262" y="2541" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">8/13 LIVE · 62%</text>
     <rect x="1274" y="2533" width="110" height="8" rx="4" fill="#162033" />
-    <rect x="1274" y="2533" width="59" height="8" rx="4" fill="#818cf8" />
+    <rect x="1274" y="2533" width="68" height="8" rx="4" fill="#818cf8" />
     <g id="node-platform_roadmap">
       <rect x="56" y="2559" width="1328" height="310" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
       <rect x="57" y="2559" width="1326" height="3" rx="1.5" fill="#818cf8" opacity="0.85" />
@@ -688,9 +688,9 @@
       <g transform="translate(72,2579)" fill="none" stroke="#c7d2fe" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l1.6 4.4L14 7.5l-4.4 1.6L8 13.5l-1.6-4.4L2 7.5l4.4-1.6z" /></g>
       <text x="99" y="2591" class="sans" font-size="14" font-weight="700" fill="#f8fafc">Platform, Settings &amp; Satellites</text>
       <rect x="1324" y="2577" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
-      <text x="1349" y="2590.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+6 plan</text>
+      <text x="1349" y="2590.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+5 plan</text>
       <rect x="1273" y="2577" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
-      <text x="1296" y="2590.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">7 live</text>
+      <text x="1296" y="2590.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">8 live</text>
       <line x1="68" y1="2607" x2="1372" y2="2607" stroke="#19253b" stroke-width="1" />
       <rect x="68" y="2617" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
       <circle cx="80" cy="2631" r="3.6" fill="#34d399" />
@@ -727,11 +727,11 @@
       <text x="91" y="2740" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">LAN &amp; Remote Network Access</text>
       <rect x="651" y="2727" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
       <text x="680" y="2739.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
-      <rect x="725" y="2722" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
-      <circle cx="737" cy="2736" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
-      <text x="748" y="2740" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Multi-Monitor Pop-Out Windows</text>
-      <rect x="1308" y="2727" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
-      <text x="1337" y="2739.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="725" y="2722" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="2736" r="3.6" fill="#34d399" />
+      <text x="748" y="2740" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Multi-Monitor Pop-Out Windows</text>
+      <rect x="1314" y="2727" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2739.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">next</text>
       <rect x="68" y="2757" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
       <circle cx="80" cy="2771" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
       <text x="91" y="2775" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Satellites Tab (TLE, Doppler, LRPT)</text>
