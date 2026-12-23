@@ -154,15 +154,17 @@ Changelog (UTC):
 - 2026-12-23T02:00:00Z: Not released yet (branch feature/combined-test-build): the SSTV / WEFAX picture window is always a real window; it opens by itself on top of the app and has no Own window / Back button
 - 2026-12-23T02:20:00Z: Not released yet (branch feature/combined-test-build): the spectrum behind see-through panels is blurred again, the same in a browser and in the desktop app
 - 2026-12-23T02:50:00Z: Not released yet (branch feature/combined-test-build): every click on SSTV or WEFAX shows the picture window (in a browser it stayed hidden behind the app, or did not come back after it was closed); no pop-up blocked message at the start
+- 2026-12-23T03:40:00Z: Released as v0.2.98-alpha. Frequency Manager and SW Schedule always open as a window of their own; panel windows always open over the app and keep only their size (Luis's test list)
 -->
 # Release Notes — SDRME_SDR
 
-## Next version (not released yet) — Airspy, Upconverter Offset, SSTV Sender ID and Fading, Panels on Other Monitors, No More Start Button
+## v0.2.98-alpha (2026-12-23) — Panels on Other Monitors, Airspy, Upconverter Offset, SSTV Sender ID and Fading, No More Start Button
 
 ### Display
 
-- **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription, FT8 / FT4, the Frequency Manager and the SW Schedule. On windows that already float inside the app, the button is called **Own window**. **Back** returns the panel. The place and size are remembered. It replaces **Detach** and has the same controls. A slider makes it see-through: the live spectrum shows behind the panel, slightly blurred.
+- **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription and FT8 / FT4. **Back** returns the panel. A window always opens over the app and keeps its size. It replaces **Detach** and has the same controls. A slider makes it see-through: the live spectrum shows behind the panel, slightly blurred.
 - **Changed: SSTV and WEFAX pictures open in a real window by themselves.** It appears on top of the app. Drag it to any monitor. If it is closed or behind the app, click **SSTV** or **WEFAX** again.
+- **Changed: Frequency Manager and SW Schedule open in a real window too.** Click the button again to bring the window to the front. Close it with its **X**.
 - **New: resizable left panel.** Drag its right edge. Double-click it for the default width.
 - **Network SDR in the Hardware list shows the last address and port**, so you can pick it again after the server was switched off.
 - **Fixed: a band button could switch to SSTV by itself.** A band remembered SSTV or WEFAX after one short use. It now keeps the mode from before, and old entries are removed.

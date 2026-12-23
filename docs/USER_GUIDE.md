@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.97-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.98-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -151,7 +151,7 @@ Whenever you find a station you want to visit again, click the small **Bookmark*
 
 ![Frequency Manager floating window showing saved stations, search, sorting, and SDR-Console import/export](guide/snap-freq-manager.png)
 
-- Click **Frequency Manager ▾** in the top bar for a quick dropdown, or open the full floating window (drag its title bar to move it, drag the corner to resize it — you can still click the spectrum behind it!).
+- Click the arrow **▾** in the top bar for a quick dropdown, or **Frequency Manager** for the full window. It is a window of its own, so you can drag it to any monitor.
 - Every bookmark remembers the **frequency, mode, filter width, and notes**.
 - Organize entries across **Memory Banks 1–9**, sort by Frequency, Name, System, or Bank, and tick **Show on spectrum** (or press **Marks** above the spectrum) to pin magenta labels onto your live waterfall.
 - **Coming from SDR-Console?** Click **Import SDR-Console** / **Export SDR-Console** at the bottom of the Frequency Manager to bring over your existing `SDR-QuickMemory_*.xml` file with all banks intact.
@@ -308,7 +308,7 @@ Some signals carry pictures instead of sound. **SSTV** is how radio amateurs, an
 
 ### Receiving a picture
 
-1. Click **Digital**, then **SSTV** or **WEFAX**. A window opens on top of the app. Drag it to any place, also to another monitor. The app remembers the place. Close it with its **X**; pictures are still received and saved. If the window is closed or behind the app, click **SSTV** or **WEFAX** again. In a web browser, allow pop-ups for the page if it asks.
+1. Click **Digital**, then **SSTV** or **WEFAX**. A window opens on top of the app. Drag it to any place, also to another monitor. Close it with its **X**; pictures are still received and saved. If the window is closed or behind the app, click **SSTV** or **WEFAX** again. In a web browser, allow pop-ups for the page if it asks.
 2. Pick a frequency in the **Tune** list. For SSTV it has the known HF, VHF and UHF frequencies, then the satellites. Good starting points: **20 m 14.230 USB** (or **11 m 27.700 USB**) for SSTV and the station nearest to you for WEFAX.
 3. Wait. When a picture starts, it appears **line by line**. The mode, speed and size are found for you, even if you tune in late.
 4. When it is finished it is **saved by itself** in your **Pictures** folder, under **SSTV** or **WEFAX**. **Folder** opens it.
@@ -388,7 +388,9 @@ Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **P
 - **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
 - **% slider** (next to **Back**) to make the panel see-through, down to `55 %`. You see the live spectrum and waterfall behind the panel, slightly blurred.
 
-The **Frequency Manager** and the **SW Schedule** already float, but only inside the app. Click **Own window** to move them out of the app, to any monitor. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
+The **Frequency Manager**, the **SW Schedule** and the **SSTV / WEFAX** pictures always open in their own window. If the window is behind the app, click the same button again. Close it with its **X**.
+
+A window always opens over the app. Drag it to the monitor you want. The app remembers its size and transparency, and which panels were popped out. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks.
 
 ---
 
