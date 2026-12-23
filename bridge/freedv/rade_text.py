@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-RADE V1 callsign text (the End-of-Over "EOO" text channel), receive side plus the matching transmit encoder used by the
-tests. A Python port of freedv-backend's src/pipeline/rade_text.cpp + ldpc_decode.cpp + ldpc_encode.cpp + HRA_56_56.h
+RADE callsign text: the V1 End-of-Over "EOO" text channel and (since 2026-12-23) the V2 streamed text channel, receive
+side plus the matching transmit encoders used by the tests. A Python port of freedv-backend's src/pipeline/rade_text.cpp + ldpc_decode.cpp + ldpc_encode.cpp + HRA_56_56.h
 (BSD-2-Clause, Copyright (c) 2026 Mooneer Salem; see LICENSE-rade-text.txt), so FreeDV-GUI / FreeDV Reporter callsigns
 sent in RADE overs show up in SDRME_SDR.
 
@@ -13,7 +13,17 @@ Over-the-air format (one EOO frame at the end of every over):
 Receive: soft QPSK symbols -> de-interleave -> normalise (amplitude kept) -> max* log-MAP LLRs -> sum-product BP
   (30 iterations) -> converged and CRC ok -> callsign.
 
+RADE V2 (FreeDV 3.x) has no EOO text. It sends one BPSK symbol with every 40 ms modem frame (~25 bit/s) and repeats the
+text for the whole over, so the callsign appears about 5 to 10 s into an over:
+  8-bit CRC-8 (over framing + characters) + last-block flag + 2-bit block index + 8 characters as one base-38 number
+  (42 bits) + 3 reserved bits = 56 bits -> the same LDPC(112,56) -> bit interleaver (b = 37) -> 0 = +1, 1 = -1.
+  Characters: 0 = end, 1-10 = '0'-'9', 11-36 = 'A'-'Z', 37 = '/'. Up to 4 blocks (32 characters), sent in turn.
+Receive (class V2TextDecoder): a sliding 112-symbol window tried at every symbol, one search over all rotations of the
+  first full window, and the sum of repeated copies for weak signals. The original's slip tracking is left out:
+  freedv_libs.RadeDecoder counts samples and fills missing symbols with 0 (unknown), so the text keeps its place.
+
 Changelog (UTC):
+- 2026-12-23T19:17:00Z: RADE V2 text (V2TextDecoder, encode_v2_symbols), ported from freedv-backend 43761e3.
 - 2026-12-15T23:20:00Z: Created (v0.2.65-alpha, FreeDV decoder).
 """
 
@@ -260,3 +270,184 @@ def decode_eoo(eoo_bits):
         return None
     text = _from_ota(codes)
     return text or None
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# [2026-12-23T19:17:00Z] RADE V2 streamed text
+# ---------------------------------------------------------------------------------------------------------------------
+V2_ALPHABET = "\0" + "0123456789" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "/"
+V2_CHARS = 8                 # characters per block
+V2_MAX_BLOCKS = 4
+V2_MAX_ITER = 10             # a real codeword converges quickly; more iterations only add false decodes
+V2_DECAY = 0.7               # weight of the older copies when repeats are summed
+_V2_INTER = (INTERLEAVER_B * np.arange(TOTAL_BITS)) % TOTAL_BITS
+
+# The graph as padded index tables, so a whole batch of windows is decoded with array operations. Edge number
+# len(_EDGES) is a dummy: the entries that pad short rows point to it.
+_N_EDGES = len(_EDGES)
+
+
+def _pad(groups):
+    out = np.full((len(groups), max(len(g) for g in groups)), _N_EDGES)
+    for i, g in enumerate(groups):
+        out[i, :len(g)] = g
+    return out
+
+
+_CHECK_PAD = _pad(_CHECK_EDGES)
+_VAR_PAD = _pad(_VAR_EDGES)
+_EDGE_VAR = _EDGES[:, 1]
+
+
+def _phi_fast(x):
+    e = np.exp(-np.maximum(x, 1e-10))
+    return np.minimum(np.log((1.0 + e) / np.maximum(1.0 - e, 1e-300)), LLR_MAX)
+
+
+def _ldpc_decode_batch(llr):
+    """llr: (windows, 112). Returns (bits, converged) after at most V2_MAX_ITER sum-product iterations."""
+    n = len(llr)
+    m_vc = np.zeros((n, _N_EDGES + 1))
+    m_vc[:, :_N_EDGES] = llr[:, _EDGE_VAR]
+    m_cv = np.zeros((n, _N_EDGES + 1))
+    bits = np.zeros((n, TOTAL_BITS), dtype=np.uint8)
+    done = np.zeros(n, dtype=bool)
+    pad = _CHECK_PAD == _N_EDGES
+    has_info = np.any(llr != 0, axis=1)     # all-zero input would "converge" to the all-zero codeword
+    for _ in range(V2_MAX_ITER):
+        v = m_vc[:, _CHECK_PAD]
+        ph = _phi_fast(np.abs(v))
+        ph[:, pad] = 0.0
+        sgn = np.where((v >= 0) | pad, 1.0, -1.0)
+        out = sgn * np.prod(sgn, axis=2, keepdims=True) * _phi_fast(np.sum(ph, axis=2, keepdims=True) - ph)
+        m_cv[:, _CHECK_PAD] = np.clip(out, -LLR_MAX, LLR_MAX)
+        m_cv[:, _N_EDGES] = 0.0
+        tot = llr + np.sum(m_cv[:, _VAR_PAD], axis=2)
+        m_vc[:, :_N_EDGES] = np.clip(tot[:, _EDGE_VAR] - m_cv[:, :_N_EDGES], -LLR_MAX, LLR_MAX)
+        hard = tot < 0
+        ok = ~np.any(np.sum(hard[:, _EDGE_VAR][:, np.minimum(_CHECK_PAD, _N_EDGES - 1)] & ~pad, axis=2) % 2, axis=1)
+        new = ok & ~done & has_info
+        bits[new] = hard[new]
+        done |= new
+        if np.all(done | ~has_info):
+            break
+    return bits, done
+
+
+def _v2_crc(codes, index, last):
+    crc = 0
+    for v in [index | (4 if last else 0), *codes]:
+        crc ^= v
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1D) & 0xFF if crc & 0x80 else (crc << 1) & 0xFF
+    return crc
+
+
+def _v2_decode_windows(windows):
+    """windows: (n, 112) received symbols, oldest first. Returns [(row, block index, last block, characters)]."""
+    w = np.asarray(windows, dtype=np.float64)
+    amp = np.abs(w)
+    mean = np.maximum(np.mean(amp, axis=1, keepdims=True), 1e-12)
+    var = np.maximum(np.var(amp, axis=1, ddof=1, keepdims=True), 1e-6)
+    s = w[:, _V2_INTER]
+    llr = np.clip(2.0 * (s / mean) ** 2 * np.sign(s) / var, -LLR_MAX, LLR_MAX)
+    bits, done = _ldpc_decode_batch(llr)
+    found = []
+    for i in np.nonzero(done)[0]:
+        val = [int(b) for b in bits[i, :56]]
+        num = lambda start, n: sum(val[start + k] << k for k in range(n))  # noqa: E731
+        packed = num(11, 42)
+        codes = []
+        for _ in range(V2_CHARS):
+            codes.append(packed % 38)
+            packed //= 38
+        codes.reverse()
+        last, index = bool(val[8]), num(9, 2)
+        if num(0, 8) == _v2_crc(codes, index, last):
+            found.append((int(i), index, last, tuple(codes)))
+    return found
+
+
+def encode_v2_symbols(callsign):
+    """Transmit side (tests): one pass of the text cycle, +1 / -1 per modem frame, for rade_tx_set_data_symbol()."""
+    codes = [V2_ALPHABET.index(c) for c in callsign.upper() if c in V2_ALPHABET[1:]][:V2_CHARS * V2_MAX_BLOCKS]
+    n_blocks = max(1, -(-len(codes) // V2_CHARS))
+    codes += [0] * (n_blocks * V2_CHARS - len(codes))
+    out = []
+    for b in range(n_blocks):
+        part = codes[b * V2_CHARS:(b + 1) * V2_CHARS]
+        last = b == n_blocks - 1
+        packed = 0
+        for c in part:
+            packed = packed * 38 + c
+        value = _v2_crc(part, b, last) | (int(last) << 8) | (b << 9) | (packed << 11)
+        cw = ldpc_encode(np.array([(value >> k) & 1 for k in range(56)], dtype=np.uint8))
+        inter = np.zeros(TOTAL_BITS, dtype=np.uint8)
+        inter[_V2_INTER] = cw
+        out.append(1.0 - 2.0 * inter)
+    return np.concatenate(out)
+
+
+class V2TextDecoder:
+    """Feed the soft data symbol of every decoded RADE V2 modem frame; push() returns the text when one is complete."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        """After a gap too long to bridge: the place in the transmitter's text cycle is lost."""
+        self.win = np.zeros(TOTAL_BITS)
+        self.count = 0
+        self.acc = [np.zeros((b + 1) * TOTAL_BITS) for b in range(V2_MAX_BLOCKS)]
+        self.pending = {}        # block index -> (symbol count, block) of a block seen only in summed copies
+        self.blocks = {}
+        self.total = None
+        self.cycle = 0
+
+    def _ingest(self, block):
+        _, index, last, codes = block
+        if index == 0:
+            self.blocks, self.total = {}, None
+        self.blocks[index] = codes
+        if last:
+            self.total = self.cycle = index + 1
+        if self.total is None or any(b not in self.blocks for b in range(self.total)):
+            return None
+        text = "".join(V2_ALPHABET[c] for b in range(self.total) for c in self.blocks[b]).split("\0")[0]
+        self.blocks, self.total = {}, None
+        return text or None
+
+    def push(self, sym):
+        sym = float(sym)
+        if not np.isfinite(sym):
+            sym = 0.0
+        self.win = np.append(self.win[1:], sym)
+        for a in self.acc:
+            k = self.count % len(a)
+            a[k] = V2_DECAY * a[k] + sym
+        self.count += 1
+        if self.count < TOTAL_BITS:
+            return None
+        # The live window first, then the summed copies (cycle lengths of 1 to 4 blocks) that hold at least two copies.
+        windows = [self.win]
+        for b, a in enumerate(self.acc):
+            if self.count >= 2 * len(a) and (not self.cycle or (b + 1) % self.cycle == 0):
+                windows.append(a[(self.count + np.arange(-TOTAL_BITS, 0)) % len(a)])
+        found = _v2_decode_windows(windows)
+        if found:
+            block = found[0]
+            if block[0] == 0:
+                return self._ingest(block)
+            # Only in the sum: wait until the same block decodes again a whole number of codewords later.
+            old = self.pending.get(block[1])
+            self.pending[block[1]] = (self.count, block[1:])
+            if old and old[1] == block[1:] and (self.count - old[0]) % TOTAL_BITS == 0:
+                return self._ingest(block)
+            return None
+        if self.count == TOTAL_BITS:
+            # First full window: a one-block text is in it completely, only rotated. Accept a single match only.
+            rot = np.stack([np.roll(self.win, -r) for r in range(1, TOTAL_BITS)])
+            found = _v2_decode_windows(rot)
+            if len(found) == 1:
+                return self._ingest(found[0])
+        return None

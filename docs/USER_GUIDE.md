@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.98-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.99-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -364,6 +364,7 @@ The orbit data (**TLE**) is downloaded by itself when you pick a satellite, and 
 Click the **Digital** pill under the frequency display to reveal all built-in digital decoders:
 - **P25** (Public safety) — Leave modulation on **Auto** (handles both C4FM and LSM simulcast automatically) and leave **Auto-follow CC** on to automatically follow trunked voice calls across Phase 1 and Phase 2 channels.
 - **DMR, YSF (Yaesu Fusion), NXDN, D-STAR, M17, FreeDV** — Tune to a digital voice repeater, hotspot, or HF FreeDV channel and listen directly. Callsigns, talkgroups, and IDs appear in the status strip underneath the dial.
+- **FreeDV on HF** — Try **14.236 MHz** or **7.174 MHz**, always USB. Leave **FreeDV mode** on **Auto**: it finds RADE V2 (what FreeDV 3.0 stations send), RADE V1, 700D, 700E and 1600. The station's callsign appears in **Heard** after 5 to 10 seconds in RADE V2, or at the end of an over in RADE V1.
 - **POCSAG** — Decodes local pager traffic into the scrollable **POCSAG Pages** log.
 - **TETRA** — Decodes control channels and calls; to hear clear TETRA voice in the Windows desktop app, run **Help > Install TETRA codec...** once (see below).
 

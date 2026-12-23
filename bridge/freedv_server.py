@@ -4,6 +4,9 @@ SDRME_SDR FreeDV decoder (v0.2.65-alpha): classic FreeDV 700D / 700E / 1600 (cod
 Also the Codec 2 speech decoder for M17 voice (v0.2.76-alpha).
 
 Changelog (UTC):
+- 2026-12-23T19:17:00Z: RADE V2 is part of Auto (FreeDV 3.0 transmits nothing else). The RADE decoders do not lock on other
+  signals, but the classic ones do lock on RADE for seconds, so in Auto a synced RADE decoder always wins, and a classic
+  mode cannot start within RADE_HOLD_S of RADE sync. RADE V2 callsigns are decoded (rade_text.V2TextDecoder).
 - 2026-12-15T23:45:00Z: Created. Runs in its own process, next to the RSP1A bridge but never inside it (like the
   Whisper stt_server.py), so a RADE neural decode can never take the GIL or a core from the bridge's DSP thread and
   the receiver audio stays glitch-free. Below-normal process priority. The web app demodulates USB as usual, resamples
@@ -30,7 +33,7 @@ WebSocket protocol (ws://127.0.0.1:8767, one receiver per connection):
     client -> server  text   {"type":"codec2","mode":"3200"|"1600","rx":1}
     client -> server  binary Codec 2 frames (8 bytes each for 3200 and for 1600), any whole number of frames
     server -> client  binary uint32 LE 8000 + int16 LE mono speech (the same format as above)
-Auto runs RADE V1 + 700D + 700E + 1600 side by side and plays whichever is in sync (RADE V2 only when chosen).
+Auto runs RADE V2 + RADE V1 + 700D + 700E + 1600 side by side and plays whichever is in sync, RADE first.
 
 Requirements: numpy, websockets (bridge/requirements.txt) and the libraries in bridge/freedv/<platform>/.
 """
@@ -53,7 +56,7 @@ import numpy as np  # noqa: E402
 import freedv_libs  # noqa: E402
 
 MODEM_RATE = 8000
-AUTO_MODES = ("RADEV1", "700D", "700E", "1600")
+AUTO_MODES = ("RADEV2", "RADEV1", "700D", "700E", "1600")
 ALL_MODES = ("700D", "700E", "1600", "RADEV1", "RADEV2")
 STATUS_PERIOD_S = 0.25
 MAX_BACKLOG_S = 1.5      # queued modem audio beyond this is dropped (the decoder fell behind)
@@ -61,6 +64,8 @@ MAX_BACKLOG_S = 1.5      # queued modem audio beyond this is dropped (the decode
 # other OFDM signals, 700D / 700E sync briefly on noise or on the wrong waveform; RADE's own acquisition is strict.
 # The speech decoded while a decoder is being confirmed is kept and played once it is confirmed.
 CONFIRM = {"1600": (1.2, 1.0), "700D": (0.6, -1.0), "700E": (0.6, -1.0), "RADEV1": (0.0, -99.0), "RADEV2": (0.0, -99.0)}
+# After RADE was in sync, Auto does not start a classic mode for this long: they false-sync on RADE through a fade.
+RADE_HOLD_S = 3.0
 ALLOWED_ORIGIN_HOSTS = ("localhost", "127.0.0.1", "[::1]")
 
 
@@ -106,6 +111,7 @@ class Session:
         self.sync_since: float | None = None
         self.sync_run: dict[str, float] = {}       # seconds each decoder has been in sync without a break
         self.held: dict[str, list] = {}            # speech of a decoder still being confirmed
+        self.rade_quiet_s = RADE_HOLD_S            # seconds since a RADE decoder was in sync
 
     def configure(self, mode: str) -> None:
         mode = (mode or "auto").upper()
@@ -127,6 +133,7 @@ class Session:
         self.sync_since = None
         self.sync_run = {m: 0.0 for m in self.decoders}
         self.held = {m: [] for m in self.decoders}
+        self.rade_quiet_s = RADE_HOLD_S
 
     def confirmed(self, m: str) -> bool:
         d = self.decoders[m]
@@ -151,9 +158,14 @@ class Session:
                 self.callsign, self.callsign_mode, self.callsign_at = d.callsign, m, time.time()
                 self.new_callsigns.append({"callsign": d.callsign, "mode": m, "at": self.callsign_at})
         # Keep the decoder that is playing while it stays in sync; otherwise take the in-sync one with the best SNR.
+        # RADE in sync goes before any classic mode, also before one that is already playing.
+        rade_synced = any(m.startswith("RADE") and self.confirmed(m) for m in self.decoders)
+        self.rade_quiet_s = 0.0 if rade_synced else self.rade_quiet_s + block_s
+        classic_ok = self.rade_quiet_s >= RADE_HOLD_S
         cur = self.decoders.get(self.active) if self.active else None
-        if cur is None or not cur.sync:
-            synced = [(d.snr, m) for m, d in self.decoders.items() if self.confirmed(m)]
+        if cur is None or not cur.sync or (rade_synced and not self.active.startswith("RADE")):
+            synced = [(d.snr, m) for m, d in self.decoders.items()
+                      if self.confirmed(m) and (classic_ok or m.startswith("RADE"))]
             new_active = max(synced)[1] if synced else None
             if new_active != self.active:
                 self.sync_since = time.time() if new_active else None

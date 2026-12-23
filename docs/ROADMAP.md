@@ -1,10 +1,10 @@
 <!--
 Changelog (UTC):
-- 2026-12-23T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.98-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
+- 2026-12-23T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.99-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.98-alpha` (2026-12-23) · **Progress:** **71 live** / **25 planned** (**74%** across 10 core subsystems)
+**Current version:** `v0.2.99-alpha` (2026-12-23) · **Progress:** **71 live** / **25 planned** (**74%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -162,7 +162,7 @@ flowchart TB
 | ✅ Live | **SSTV & WEFAX Pictures** | `v0.2.96` | Digital pills → SSTV / WEFAX | Pictures line by line in their own window: 20 SSTV modes on HF and FM, and WEFAX weather charts with automatic start, speed, size and stop. Automatic slant with manual correction, weak-signal detector that keeps thin chart lines, auto save to Pictures or a folder per mode, and Doppler correction for FM satellites from orbit data. v0.2.98: SSTV keeps receiving through deep fades, sender ID from CW ID or FSK ID, and a footer with time, frequency, mode and sender on saved pictures. |
 | ✅ Live | **Decoder Text: Bigger Text & Own Windows** | `v0.2.79` | Message Log / Voice Transcription header → A- A+ · Pop out | Every decoded-text box (CW, POCSAG, M17 Log, Voice Transcription, future decoder logs) has A- / A+ text size (10-32 px, Ctrl + wheel) and Pop out into its own window, remembered per panel; the docked box never changes height, so the spectrum never moves. |
 | ✅ Live | **FT8 / FT4, WSPR & Weak-Signal Modes + GridTracker / PSK Reporter / WSPRnet** | `v0.2.86` | VFO Mode pills → FT8/FT4 | Receive-only FT8 / FT4 panel pinned cleanly at the bottom (Band Activity, Rx Frequency, band / mode buttons, UTC clock, cycle bar). FT8 / FT4 built in (ft8_lib); JT65, JT9, JT4, Q65, FST4, FST4W, WSPR through an installed WSJT-X (jt9 / wsprd). Sends WSJT-X UDP to GridTracker 2 and optionally uploads live spots to PSK Reporter (IPFIX/UDP) and WSPRnet (HTTP); NTP clock check. |
-| ✅ Live | **FreeDV HF Digital Voice (RADE + Codec 2)** | `v0.2.65` | Demodulator → FreeDV mode | FreeDV RADE V1 / V2 and classic 700D / 700E / 1600 on HF: Auto runs RADE V1 + the classic modes side by side, plays the one in sync, shows SNR and the sent callsign. codec2 + rade_c run in their own low-priority process so the radio audio never glitches. |
+| ✅ Live | **FreeDV HF Digital Voice (RADE + Codec 2)** | `v0.2.65` | Demodulator → FreeDV mode | FreeDV RADE V2 / V1 and classic 700D / 700E / 1600 on HF: Auto runs RADE V2, RADE V1 and the classic modes side by side, plays the one in sync, shows SNR and the sent callsign. codec2 + rade_c run in their own low-priority process so the radio audio never glitches. |
 | ✅ Live | **M17 Digital Voice (Codec 2)** | `v0.2.76` | Demodulator → M17 mode | M17 open ham digital voice (4FSK 4800 sym/s): SRC / DST callsigns, CAN, META text / GNSS, SMS packets in the M17 Log, late entry from the LICH; Codec 2 3200 / 1600 voice decoded in the FreeDV process so the bridge audio never glitches. |
 | ✅ Live | **Signal Identifier (Auto-ID + HF 2-FSK)** | `v0.2.94` | Demodulator → Identify signal | Analyzes wideband/fine PSD, modulation, and sync patterns for WFM/NFM/AM/SSB/CW, RTTY, NAVTEX, Maritime DSC, BPSK31, FT8/FT4, HF 2-FSK, and digital voice modes — with off-center HF auto-centering and one-click retune + switch. |
 | 🟡 Planned | **RadioID Lookup & DMR Talker Alias** | — | Planned · Digital Voice | Offline RadioID.net database callsign lookup for DMR/P25/NXDN numeric IDs plus over-the-air DMR Talker Alias decoding. |

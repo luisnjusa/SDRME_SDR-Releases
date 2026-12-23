@@ -10,6 +10,7 @@ Library search order: $SDRME_FREEDV_LIB_DIR, <PyInstaller bundle>/freedv, bridge
 
 Changelog (UTC):
 - 2026-12-15T23:30:00Z: Created (v0.2.65-alpha, FreeDV decoder).
+- 2026-12-23T19:17:00Z: RADE V2 callsign: the streamed data symbol of every V2 frame goes to rade_text.V2TextDecoder.
 - 2026-12-16T16:30:00Z: v0.2.76-alpha: Codec2Speech (codec2_create / codec2_decode / codec2_encode) for M17 voice,
   which carries plain Codec 2 3200 (or 1600) frames.
 """
@@ -168,6 +169,9 @@ def load_rade():
         lib.rade_tx_eoo.restype = ip
         lib.rade_tx_eoo.argtypes = [vp, cp]
         lib.rade_tx_set_eoo_bits.argtypes = [vp, flp]
+        lib.rade_rx_get_data_symbol.restype = fp
+        lib.rade_rx_get_data_symbol.argtypes = [vp]
+        lib.rade_tx_set_data_symbol.argtypes = [vp, fp]
         lib.rade_speech_dec_open.restype = vp
         lib.rade_speech_dec_close.argtypes = [vp]
         lib.rade_speech_dec_reset.argtypes = [vp]
@@ -281,6 +285,8 @@ class RadeDecoder:
 
     FEAT = 36       # RADE_SPEECH_NB_FEATURES
     FRAME = 160     # RADE_SPEECH_FRAME_SAMPLES (10 ms at 16 kHz)
+    V2_FRAME = 320  # samples of one V2 modem frame (40 ms at 8 kHz) = one data symbol
+    TEXT_GAP = 25   # V2 text survives up to this many missing frames (1 s); after more it starts again
 
     def __init__(self, v2=False):
         lib = load_rade()
@@ -308,7 +314,28 @@ class RadeDecoder:
         self.callsign = None
         self.new_callsign = False
         self.eoo_count = 0
+        self.text = rade_text.V2TextDecoder() if v2 else None
+        self.n_in = 0            # samples given to rade_rx so far
+        self.text_at = None      # n_in at the last V2 data symbol
         self._was_sync = False
+
+    def _on_v2_symbol(self, sym):
+        # A fade can drop sync for a moment. The missing symbols go in as 0 (unknown), so the text keeps its place.
+        missing = 0 if self.text_at is None else round((self.n_in - self.text_at) / self.V2_FRAME) - 1
+        self.text_at = self.n_in
+        if missing > self.TEXT_GAP:
+            self.text.reset()
+        else:
+            for _ in range(missing):
+                self._on_v2_text(self.text.push(0.0))
+        self._on_v2_text(self.text.push(sym))
+
+    def _on_v2_text(self, text):
+        # The text repeats all through the over, so a wrong decode now and then is likely: accept only what looks like a
+        # callsign (a letter and a digit, 3 characters or more). The alphabet holds letters, digits and "/" only.
+        if text and len(text) >= 3 and any(c.isdigit() for c in text) and any(c.isalpha() for c in text):
+            self.callsign = text
+            self.new_callsign = True
 
     def process(self, samples):
         lib = self.lib
@@ -328,6 +355,9 @@ class RadeDecoder:
             pos += nin
             nout = lib.rade_rx(self.r, _fptr(self.feat), ctypes.byref(has_eoo),
                                _fptr(self.eoo) if self.n_eoo else None, self.rx_in)
+            self.n_in += nin
+            if self.text and nout > 0:
+                self._on_v2_symbol(lib.rade_rx_get_data_symbol(self.r))
             for k in range(0, nout, self.FEAT):
                 lib.rade_speech_dec_frame(self.dec, _fptr(self.feat[k:k + self.FEAT]), _fptr(self.frame_out))
                 out.append(np.clip(np.round(self.frame_out * 32767.0), -32767, 32767).astype(np.int16))

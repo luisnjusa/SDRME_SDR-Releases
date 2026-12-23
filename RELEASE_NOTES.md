@@ -155,8 +155,20 @@ Changelog (UTC):
 - 2026-12-23T02:20:00Z: Not released yet (branch feature/combined-test-build): the spectrum behind see-through panels is blurred again, the same in a browser and in the desktop app
 - 2026-12-23T02:50:00Z: Not released yet (branch feature/combined-test-build): every click on SSTV or WEFAX shows the picture window (in a browser it stayed hidden behind the app, or did not come back after it was closed); no pop-up blocked message at the start
 - 2026-12-23T03:40:00Z: Released as v0.2.98-alpha. Frequency Manager and SW Schedule always open as a window of their own; panel windows always open over the app and keep only their size
+- 2026-12-23T02:57:00Z: Not released yet (branch fix/licence-source-notices): licence notices
+- 2026-12-23T19:17:00Z: Not released yet (branch fix/freedv-rade-v2-auto): FreeDV Auto decodes RADE V2, with callsigns
+- 2026-12-23T19:27:00Z: Released as v0.2.99-alpha: the notes above got their version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.99-alpha (2026-12-23) — FreeDV Decodes the New RADE V2 Stations
+
+- **Fixed: FreeDV on Auto stayed silent on new stations.** FreeDV 3.0 transmits only **RADE V2**, and Auto did not listen for it. Auto now listens for RADE V2, RADE V1, 700D, 700E and 1600.
+- **New: callsigns from RADE V2.** They appear in **Heard** about 5 to 10 seconds into an over, later on weak signals. Long callsigns such as VE3/W1AW/MM take longer.
+- **FreeDV RADE goes first**: the older modes could lock on a RADE signal for a few seconds. A RADE decoder in sync now always wins.
+- **FreeDV tested** with generated signals and with recordings of a live RADE V2 station.
+- **Licence notices corrected.** They linked to a page that users cannot open. They now say where to get the source code of the GPL and LGPL parts, such as the HD Radio decoder and the RTL-SDR driver.
+- **The bridge's source code is public.** The program that connects the app to your radio is now on [GitHub](https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge), with its build steps. **Settings > Licences** has a button for it. The rest of the app's source code is not published yet.
 
 ## v0.2.98-alpha (2026-12-23) — Panels on Other Monitors, Airspy, Upconverter Offset, SSTV Sender ID and Fading, No More Start Button
 

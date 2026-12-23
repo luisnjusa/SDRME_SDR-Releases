@@ -48,7 +48,7 @@
     <text x="130" y="73" class="sans" font-size="25" font-weight="800" fill="#f8fafc" letter-spacing="0.4">SDRME_SDR — System Architecture &amp; Roadmap</text>
     <text x="130" y="96" class="sans" font-size="13.5" fill="#94a3b8">SDRplay RSP1A &amp; RTL-SDR Blog V3 / V4 · Real-Time RF-to-Audio Signal Pipeline &amp; Milestones</text>
     <rect x="1132" y="52" width="124" height="30" rx="8" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.5)" />
-    <text x="1194" y="71" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#67e8f9">v0.2.98-alpha</text>
+    <text x="1194" y="71" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#67e8f9">v0.2.99-alpha</text>
     <rect x="1266" y="52" width="114" height="30" rx="8" fill="#0b1323" stroke="#23344f" />
     <text x="1323" y="71" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">2026-12-23</text>
     <text x="1380" y="99" text-anchor="end" class="mono" font-size="11" fill="#64748b">github.com/luisnjusa/SDRME_SDR-Releases</text>
@@ -818,6 +818,6 @@
   <g id="footer">
     <rect x="36" y="3079" width="1368" height="44" rx="10" fill="#070d19" stroke="#182438" />
     <text x="54" y="3105" class="mono" font-size="11" fill="#64748b">Source of truth: src/data/roadmapData.ts · Regenerate with: npm run gen:roadmap · Interactive view inside app: Settings → Roadmap</text>
-    <text x="1386" y="3105" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">SDRME_SDR v0.2.98-alpha · Updated 2026-12-23</text>
+    <text x="1386" y="3105" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">SDRME_SDR v0.2.99-alpha · Updated 2026-12-23</text>
   </g>
 </svg>
