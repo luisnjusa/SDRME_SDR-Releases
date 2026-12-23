@@ -386,7 +386,7 @@ Want live closed-captions for voice channels (or offline translation from Englis
 Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **POCSAG**, **M17 Log**) includes:
 - **`A-` / `A+`** (or **Ctrl + mouse wheel** over the text) to adjust text size from `10 px` to `32 px`.
 - **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
-- **% slider** (next to **Back**) to make the panel see-through, down to `55 %`. In the Windows desktop app you see what is behind the window. In a web browser and on Linux you see the live spectrum and waterfall behind the panel.
+- **% slider** (next to **Back**) to make the panel see-through, down to `55 %`. You see the live spectrum and waterfall behind the panel, slightly blurred.
 
 The **Frequency Manager** and the **SW Schedule** already float, but only inside the app. Click **Own window** to move them out of the app, to any monitor. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
 
