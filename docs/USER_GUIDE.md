@@ -213,7 +213,7 @@ Your radio does not have to be plugged into this PC. It can sit next to the ante
 | **Soapy** | Other radios, for advanced users | `SoapySDRServer --bind` | `55132` |
 
 - **After a restart, the app remembers the server type, address and port** and connects again by itself.
-- **Server switched off?** If the app cannot reach your last radio or server when it opens, it shows one message and **Hardware** goes back to **Select a signal source...**. It does not keep trying. When the server is on again, pick **Network SDR** (the address is still there) and click **Connect**.
+- **Server switched off?** If the app cannot reach your last radio or server when it opens, it shows one message and **Hardware** goes back to **Select a signal source...**. It does not keep trying. When the server is on again, pick **Network SDR** (the list shows the saved address and port) and click **Connect**.
 - **If the network drops**, click **Disconnect** and then **Connect**. The app does not reconnect by itself.
 - **Choppy sound?** Use a network cable instead of Wi-Fi, or pick a smaller **Bandwidth**.
 - **Soapy works without installing anything else on this PC.** If the server has several radios, the app uses the first one.
@@ -388,7 +388,7 @@ Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **P
 - **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
 - **% slider** (next to **Back**) to make the panel see-through, down to `55 %`. In the Windows desktop app you see what is behind the window. In a web browser and on Linux you see the live spectrum and waterfall behind the panel.
 
-**Pop out** is also in the **SSTV** and **WEFAX** picture window, the **Frequency Manager** and the **SW Schedule**. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
+The **SSTV** and **WEFAX** picture window, the **Frequency Manager** and the **SW Schedule** already float, but only inside the app. Click **Own window** to move them out of the app, to any monitor. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
 
 ---
 
