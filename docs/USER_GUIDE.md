@@ -516,7 +516,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 
 ## Licence & Getting Help
 
-**SDRMe Spectrum (`SDRME_SDR`)** is free, open-source software released under the **GNU General Public License v3.0 or later**. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
+**SDRMe Spectrum (`SDRME_SDR`)** is free software under the **GNU General Public License v3.0 or later**. The source code of its bridge, the program that connects to the radio, is on [GitHub](https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge); the rest is not published yet. **Third-party notices** in **Settings > Licences** says where to get the source code of the other GPL parts. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
 
 Questions, ideas, or bug reports? Click **Report a problem** in **Settings > About**, or visit [github.com/luisnjusa/SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases). To see what changed in each version, read the [Release Notes](https://github.com/luisnjusa/SDRME_SDR-Releases/blob/main/RELEASE_NOTES.md).
 
