@@ -50,7 +50,7 @@
     <rect x="1132" y="52" width="124" height="30" rx="8" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.5)" />
     <text x="1194" y="71" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#67e8f9">v0.2.97-alpha</text>
     <rect x="1266" y="52" width="114" height="30" rx="8" fill="#0b1323" stroke="#23344f" />
-    <text x="1323" y="71" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">2026-12-22</text>
+    <text x="1323" y="71" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">2026-12-23</text>
     <text x="1380" y="99" text-anchor="end" class="mono" font-size="11" fill="#64748b">github.com/luisnjusa/SDRME_SDR-Releases</text>
     <rect x="62" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(52,211,153,0.35)" stroke-width="1.2" />
     <text x="78" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">LIVE FEATURES</text>
@@ -435,7 +435,7 @@
       <text x="892" y="1623.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.96</text>
       <rect x="516" y="1641" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
       <circle cx="528" cy="1655" r="3.6" fill="#34d399" />
-      <text x="539" y="1659" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Decoder Text: Bigger Text &amp; Floating W…</text>
+      <text x="539" y="1659" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Decoder Text: Bigger Text &amp; Own Windows</text>
       <rect x="866" y="1646" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
       <text x="892" y="1658.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.79</text>
       <rect x="516" y="1676" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
@@ -565,7 +565,7 @@
       <text x="444" y="2251.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
       <rect x="68" y="2269" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
       <circle cx="80" cy="2283" r="3.6" fill="#34d399" />
-      <text x="91" y="2287" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Detachable Floating &amp; Resizable Overlay</text>
+      <text x="91" y="2287" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Transcription in Its Own Window</text>
       <rect x="418" y="2274" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
       <text x="444" y="2286.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
       <rect x="68" y="2304" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
@@ -818,6 +818,6 @@
   <g id="footer">
     <rect x="36" y="3079" width="1368" height="44" rx="10" fill="#070d19" stroke="#182438" />
     <text x="54" y="3105" class="mono" font-size="11" fill="#64748b">Source of truth: src/data/roadmapData.ts · Regenerate with: npm run gen:roadmap · Interactive view inside app: Settings → Roadmap</text>
-    <text x="1386" y="3105" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">SDRME_SDR v0.2.97-alpha · Updated 2026-12-22</text>
+    <text x="1386" y="3105" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">SDRME_SDR v0.2.97-alpha · Updated 2026-12-23</text>
   </g>
 </svg>

@@ -74,7 +74,7 @@ Here is how the live screen looks in action:
 2. **Left Control Rack** — Collapsible drawers for connecting your radio (**Signal Source**), picking modes and filters (**Demodulator**), cleaning up static (**Noise Filter**), selecting speakers (**Audio Output**), recording (**Audio / Baseband Recorder**), and connecting external ham apps (**CAT Control**). Click **Collapse all** / **Expand all** at the top to tidy up in one click.
 3. **Radio Faceplate** — The heart of everyday listening: giant frequency digits, Back/History/Forward (`Ctrl+Z`), **Direct** frequency entry, **Bookmark**, **Mode pills**, the **FT8/FT4** button, rotary **Tune** and **AF** volume knobs, live **S-Meter**, **Step** size bar, and 20 **Band** preset buttons.
 4. **Live Spectrum & Waterfall** — The live view of the airwaves, with **Zoom**, **Floor**, **Range**, and **Auto** sliders neatly tucked along the right edge.
-5. **Bottom Decoders & Scopes** — Live text panels (**FT8 / FT4**, **CW Morse**, **POCSAG Pagers**, **M17**, **Voice Transcription**) and **Audio Spectrum & Oscilloscope**. Everything stays pinned cleanly inside your monitor without main-page scrolling — and you can click **Detach** on any text panel to float and drag it anywhere over the screen.
+5. **Bottom Decoders & Scopes** — Live text panels (**FT8 / FT4**, **CW Morse**, **POCSAG Pagers**, **M17**, **Voice Transcription**) and **Audio Spectrum & Oscilloscope**. Everything stays pinned cleanly inside your monitor without main-page scrolling — and you can click **Pop out** on any text panel to open it in its own window and drag it to any monitor.
 
 ---
 
@@ -382,13 +382,13 @@ Want live closed-captions for voice channels (or offline translation from Englis
 2. Runs **100 % offline** on your own PC using Whisper (requires one-time setup: `pip install faster-whisper` from source, or **Help > Install Voice Transcription...** in the desktop app).
 3. Highlights spoken amateur callsigns (like *"Kilo Delta Two Foxtrot Alpha Bravo"* → **`KD2FAB`**), splits long pauses into neat paragraphs, and saves transcripts as `.txt` or `.csv`.
 
-### Floating / Detachable Text Panels
+### Text Panels in Their Own Windows
 Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **POCSAG**, **M17 Log**) includes:
 - **`A-` / `A+`** (or **Ctrl + mouse wheel** over the text) to adjust text size from `10 px` to `32 px`.
-- **Detach** to pop the panel out into a movable, resizable floating window with an opacity slider (click **Dock** to snap it back).
 - **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
+- **% slider** (next to **Back**) to make the window see-through, down to `55 %`. This works in the Windows desktop app. A web browser and Linux do not allow it.
 
-**Pop out** is also in the **SSTV** and **WEFAX** picture window, the **Frequency Manager** and the **SW Schedule**. The app remembers which panels were popped out, and their place and size. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
+**Pop out** is also in the **SSTV** and **WEFAX** picture window, the **Frequency Manager** and the **SW Schedule**. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
 
 ---
 
