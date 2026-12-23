@@ -6,6 +6,7 @@ Changelog (UTC):
 - 2026-12-16T15:45:00Z: DVSI patent status (Google Patents labels, found by Luis), M17 / Codec 2 note.
 - 2026-12-16T16:30:00Z: v0.2.76-alpha: codec2 also decodes M17 voice; M17 specification and libm17 listed as references.
 - 2026-12-17T01:05:00Z: v0.2.81-alpha: ft8_lib (libftx.dll) for the FT8 / FT4 panel; WSJT-X jt9 / wsprd as optional, user-installed.
+- 2026-12-23T02:57:00Z: The source section names the original project of each GPL / LGPL part and no longer links to the private repository.
 -->
 # Third-party notices and licences
 
@@ -19,9 +20,9 @@ This page states facts about the licences. It is not legal advice.
 ## In plain English
 
 - **You can give the app away for free.** Every part that ships with it allows that.
-- **Keep the source code public** (it is on GitHub) and **keep these licence files with the app.** The HD Radio decoder
-  (nrsc5) and the RTL-SDR driver are under the GPL, which asks that anyone who gets the app can also get their source
-  code. Their exact versions and where to get the source are listed below.
+- **Keep these licence files with the app.** The HD Radio decoder (nrsc5) and the RTL-SDR driver are under the GPL,
+  which asks that anyone who gets the app can also get the source code. Where to get it is listed under *Source code of
+  the GPL and LGPL parts*.
 - **Never ship the TETRA voice codec.** Each user downloads it from ETSI and builds it on their own PC, and that is how
   it must stay.
 - **Patents are a separate question from licences.** The digital voice codecs are DVSI's. Google Patents lists the IMBE
@@ -141,20 +142,23 @@ cross-checked against these projects. SDRME_SDR's own GPL-3.0 licence is compati
 - **TETRA codec**: ETSI's; see above.
 - **MP3**: the MP3 patents have expired.
 
-## GPL source code for the installer
+## Source code of the GPL and LGPL parts
 
-The installer contains GPL parts (nrsc5 with faad2 and FFTW, and the RTL-SDR Blog driver). Anyone who receives the
-installer can get their exact source code:
-- SDRME_SDR itself: https://github.com/luisnjusa/sdrme_sdr at the release tag.
-- nrsc5 and the libraries linked into `libnrsc5.dll`: the commit and versions above; `bridge/nrsc5/build_nrsc5.sh`
-  downloads and rebuilds them.
-- RTL-SDR Blog driver: the matching release on https://github.com/rtlsdrblog/rtl-sdr-blog/releases (Linux: the commit
-  above, rebuilt by `bridge/rtlsdr/build_rtlsdr_linux.sh`).
-- Linux system libraries: the Ubuntu 22.04 (jammy) source packages named above (`apt-get source <package>`).
-- codec2 (LGPL-2.1): commit above; `bridge/freedv/build_freedv_libs.sh` rebuilds it.
+These parts come from other projects, which publish their source code at no charge:
+- **nrsc5** (HD Radio): https://github.com/theori-io/nrsc5/tree/33f891201616a7c2d85a51c1beef651d475b5381. Its
+  `CMakeLists.txt` names the versions of the libraries linked into it, and the project includes its faad2 patch:
+  - faad2 2.11.2: https://github.com/knik0/faad2
+  - FFTW 3.3.10: https://www.fftw.org/
+  - libusb 1.0.27: https://github.com/libusb/libusb/releases/tag/v1.0.27
+  - rtl-sdr 2.0.2: https://gitea.osmocom.org/sdr/rtl-sdr
+- **RTL-SDR Blog driver**: https://github.com/rtlsdrblog/rtl-sdr-blog/releases (Linux: commit
+  `81c394da3c97542734d16899d8b34c2fb62d76ba`).
+- **codec2** (FreeDV, M17): https://github.com/drowe67/codec2, commit `06d4c11e`.
+- **lamejs** (MP3): https://github.com/zhuker/lamejs.
+- **Linux system libraries**: the Ubuntu 22.04 (jammy) source packages named above (`apt-get source <package>`).
 
-If one of these upstream pages ever goes away, the GPL still asks that the source stays available. Attaching a source
-archive of these parts to each GitHub release would cover that (see OPEN-ITEMS.md).
+The source code of SDRME_SDR itself, with the `bridge/` build scripts named on this page, is not published yet.
+Questions about licences or source code: https://github.com/luisnjusa/SDRME_SDR-Releases/issues.
 
 ## Keeping this list current
 
