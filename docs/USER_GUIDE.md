@@ -308,7 +308,7 @@ Some signals carry pictures instead of sound. **SSTV** is how radio amateurs, an
 
 ### Receiving a picture
 
-1. Click **Digital**, then **SSTV** or **WEFAX**. A window opens on top of the app. Drag it to any place, also to another monitor. The app remembers the place. Close it with its **X**; pictures are still received and saved. If the window is behind the app, click **Bring the picture window to the front** in the **Demodulator** section.
+1. Click **Digital**, then **SSTV** or **WEFAX**. A window opens on top of the app. Drag it to any place, also to another monitor. The app remembers the place. Close it with its **X**; pictures are still received and saved. If the window is closed or behind the app, click **SSTV** or **WEFAX** again. In a web browser, allow pop-ups for the page if it asks.
 2. Pick a frequency in the **Tune** list. For SSTV it has the known HF, VHF and UHF frequencies, then the satellites. Good starting points: **20 m 14.230 USB** (or **11 m 27.700 USB**) for SSTV and the station nearest to you for WEFAX.
 3. Wait. When a picture starts, it appears **line by line**. The mode, speed and size are found for you, even if you tune in late.
 4. When it is finished it is **saved by itself** in your **Pictures** folder, under **SSTV** or **WEFAX**. **Folder** opens it.
