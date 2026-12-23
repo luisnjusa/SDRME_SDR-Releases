@@ -139,8 +139,73 @@ Changelog (UTC):
 - 2026-12-22T06:10:00Z: v0.2.96-alpha notes completed from the two "next version" sections (SSTV / WEFAX, Network SDR fixes)
 - 2026-12-22T07:00:00Z: Not released yet (branch fix/wefax-erased-lines): WEFAX weak-signal detector keeps thin lines
 - 2026-12-22T07:06:00Z: v0.2.97-alpha release: the notes above got their version
+- 2026-12-22T20:45:00Z: Not released yet (branch feature/upconverter-offset): upconverter offset (NooElec Ham It Up, SpyVerter)
+- 2026-12-22T07:29:00Z: Not released yet (branch fix/public-repo-links): app links go to the public releases repository; added the missing v0.2.90-alpha notes
+- 2026-12-22T21:45:00Z: Not released yet (branch feature/combined-test-build): the notes for Airspy, upconverter offset and public links are one section
+- 2026-12-22T22:40:00Z: Not released yet (branch feature/combined-test-build): reception without a start button, SSTV sender ID, footer, Tune list and location
+- 2026-12-22T23:10:00Z: Not released yet (branch feature/combined-test-build): SSTV pictures survive deep fades; new check `npm run test:sstv-fading`
+- 2026-12-22T23:15:00Z: Not released yet (branch feature/combined-test-build): draggable line between spectrum and waterfall
+- 2026-12-22T23:50:00Z: Not released yet (branch feature/combined-test-build): Pop out opens panels in their own windows for other monitors; resizable left panel
+- 2026-12-23T00:10:00Z: Not released yet (branch feature/combined-test-build): band buttons no longer bring back SSTV / WEFAX by themselves; S-meter text stays in place
+- 2026-12-23T00:30:00Z: Not released yet (branch feature/combined-test-build): Detach / Dock removed, Pop out / Back is the one way to take a panel out; see-through slider on popped-out windows (desktop app)
+- 2026-12-23T00:45:00Z: Not released yet (branch feature/combined-test-build): `npm run desktop` runs the desktop app straight from the checkout
+- 2026-12-23T01:00:00Z: Not released yet (branch feature/combined-test-build): the transparency slider also works in a web browser and on Linux: the live spectrum and waterfall show behind the panel
+- 2026-12-23T01:20:00Z: Not released yet (branch feature/combined-test-build): the button on windows that already float (SSTV / WEFAX, Frequency Manager, SW Schedule) says Own window; the Hardware list shows the remembered Network SDR address
+- 2026-12-23T02:00:00Z: Not released yet (branch feature/combined-test-build): the SSTV / WEFAX picture window is always a real window; it opens by itself on top of the app and has no Own window / Back button
+- 2026-12-23T02:20:00Z: Not released yet (branch feature/combined-test-build): the spectrum behind see-through panels is blurred again, the same in a browser and in the desktop app
+- 2026-12-23T02:50:00Z: Not released yet (branch feature/combined-test-build): every click on SSTV or WEFAX shows the picture window (in a browser it stayed hidden behind the app, or did not come back after it was closed); no pop-up blocked message at the start
+- 2026-12-23T03:40:00Z: Released as v0.2.98-alpha. Frequency Manager and SW Schedule always open as a window of their own; panel windows always open over the app and keep only their size (Luis's test list)
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.98-alpha (2026-12-23) — Panels on Other Monitors, Airspy, Upconverter Offset, SSTV Sender ID and Fading, No More Start Button
+
+### Display
+
+- **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription and FT8 / FT4. **Back** returns the panel. A window always opens over the app and keeps its size. It replaces **Detach** and has the same controls. A slider makes it see-through: the live spectrum shows behind the panel, slightly blurred.
+- **Changed: SSTV and WEFAX pictures open in a real window by themselves.** It appears on top of the app. Drag it to any monitor. If it is closed or behind the app, click **SSTV** or **WEFAX** again.
+- **Changed: Frequency Manager and SW Schedule open in a real window too.** Click the button again to bring the window to the front. Close it with its **X**.
+- **New: resizable left panel.** Drag its right edge. Double-click it for the default width.
+- **Network SDR in the Hardware list shows the last address and port**, so you can pick it again after the server was switched off.
+- **Fixed: a band button could switch to SSTV by itself.** A band remembered SSTV or WEFAX after one short use. It now keeps the mode from before, and old entries are removed.
+- **Fixed: the text under the S-meter moved.** S level, dBFS, SNR and squelch now stay in place.
+- **New: resize the spectrum and waterfall.** Drag the line between them. Double-click it for the default size. The size is remembered. (Idea from podpadstudios, issue #7.)
+
+### Reception and SSTV
+
+- **Changed: reception starts by itself.** The **START RX / STOP RX** button is gone. Sound starts when the radio connects and stops with **Disconnect**. Use **Mute** (M) for silence.
+- **Fixed: SSTV pictures no longer stop when the signal fades.** A fade could end the picture and start a second one from the middle. Now a picture that began with its start signal runs to its full length, and goes on in the right place when the signal comes back. The faded part shows as noise.
+- **Fixed: noise strip** at the bottom of pictures that were cut short.
+- **New: SSTV sender ID.** After a picture the app reads the station's CW ID (Morse) or FSK ID and shows it as **Sender**. You can also type it.
+- **New: footer on saved SSTV pictures**: time - frequency - mode - sender ID. It can be switched off under **Setup**.
+- **Changed: one Tune list for SSTV**, with HF, VHF and UHF frequencies (27.700 USB on 11 m is new) and then the satellites. **Other satellite** takes a name or a NORAD ID.
+- **Changed: Auto Doppler and Location work only when a satellite is selected.** The location can be a grid, a major city or GPS coordinates, and is remembered.
+- **Tested** with generated signals only, fades of up to 45 s included; not yet off the air.
+
+### Airspy receivers
+
+- **New: Airspy HF+, HF+ Discovery, R2 and Mini on USB**, on Windows and Linux. The libraries are included. Pick the radio under **Signal Source > SDR Live > Hardware**. The bandwidth list comes from the radio.
+  - HF+: AGC with low / high threshold, attenuator, preamp. R2 / Mini: gain 0 to 21 for linearity or sensitivity, Bias-T.
+  - **SpyVerter** on an R2 / Mini: switch **Upconverter offset** on, click **SpyVerter**, and switch **Bias-T** on.
+- **Fixed: SpyServer** offered bandwidths the server does not have, and could set the wrong gain step. The bandwidth list now comes from the server.
+- **Fixed: noise skirts beside strong signals** on narrow bandwidths, when the radio's data blocks did not divide evenly.
+- **Fixed: Bias-T really goes off on Disconnect** (Airspy and RTL-SDR). The bridge could be stopped before it switched the power off.
+- **Tested** with simulated Airspy radios only. If you have one, please tell us how it works.
+
+### Upconverter offset
+
+- **New: offset for upconverters** such as the NooElec Ham It Up (125 MHz) and SpyVerter (120 MHz), under **Signal Source > SDR Live**, below **Hardware**. The app keeps showing the frequency on the air and tunes the radio to the converted one. Bookmarks, bands, extra receivers, recordings and CAT need no change.
+- Any offset in MHz with up to 6 decimals, so the converter's oscillator error can be corrected. Negative values are for downconverters.
+- **CONV** in the frequency display shows that the offset is on. Off by default; saved with the session.
+- **Known limits**: tuning stays between 1 kHz and 2 GHz; converters that invert the spectrum are not supported.
+- **Tested** with a simulated radio only; not yet with a real converter.
+
+### Public links
+
+- **Fixed: links that opened a "404" page.** **GitHub**, **Release notes**, **Downloads** and **Report a problem** in **Settings > About** now open the public [SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases) page. So do the links in **Help**, **Licences** and **Roadmap**, and in the desktop **Help** menu.
+- **New in the desktop Help menu**: **Release Notes** and **Report a Problem**.
+- **About** now says that the app works with SDRplay, RTL-SDR, Airspy and network radios, not only the RSP1A.
+- **User Guide**: new steps for *TETRA voice in the desktop app*.
 
 ## v0.2.97-alpha (2026-12-22) — WEFAX Charts Keep Their Thin Lines
 
@@ -196,7 +261,7 @@ Changelog (UTC):
 ## v0.2.93-alpha (2026-12-20) — High-Visibility Update Pill, Maritime DSC & SW Schedule Merge
 
 - **High-Visibility Update Notification Pill:** Larger top-bar update badge with a pulsing beacon dot and glowing amber halo, plus a faster **1-hour** update check cache against `SDRME_SDR-Releases`.
-- **Maritime DSC, NAVTEX & SW Schedule Merge:** ITU-R M.493 MF/HF DSC decoder + Identify Signal integration, NAVTEX `AUTO / NORM / REV` polarity control, and SW Schedule **Merge / Replace** CSV import (with bundled Maritime DSC/NAVTEX schedule).
+- **Maritime DSC, NAVTEX & SW Schedule Merge:** ITU-R M.493 MF/HF DSC decoder + Identify Signal integration, NAVTEX `AUTO / NORM / REV` polarity control, and SW Schedule **Merge / Replace** CSV import (with bundled Maritime DSC/NAVTEX schedule). First released in `v0.2.90-alpha`.
 - **Includes** RSP2 / RSP2pro / RSPduo multi-port antenna selection (`v0.2.92-alpha`) and the Windows installer folder write-permission check (`v0.2.91-alpha`).
 
 ## v0.2.92-alpha (2026-12-20) — Antenna Ports for the SDRplay RSP2 / RSP2pro and RSPduo
@@ -212,6 +277,12 @@ Changelog (UTC):
 - **Fixed**: installing with **Only for me** into a folder that needs administrator rights (for example `C:\Program Files\SDRME_SDR`) stopped half-way with *Error opening file for writing: ...\uninstallerIcon.ico*. Root cause: "Only for me" runs the installer without administrator rights, but the folder could still be changed to Program Files, and `uninstallerIcon.ico` is simply the first file the installer copies there.
 - **New**: right after the folder page the installer now tries to write a test file into the chosen folder. If Windows refuses, a page explains why with **Next** disabled: press **Back** and keep the default folder (`%LOCALAPPDATA%\Programs\SDRME_SDR`), pick another folder in your user profile, or go back to the first page and choose **Anyone who uses this computer** to install into Program Files with administrator rights. Nothing is copied until the folder works.
 - Installs that already worked (default folder, or **Anyone who uses this computer**) see no change; in-app updates skip the check.
+
+## v0.2.90-alpha (2026-12-20) — Maritime DSC, Better NAVTEX & SW Schedule Merge
+
+- **New: Maritime DSC decoder.** Pick **Digital > DSC** to read the digital calls ships and coast stations send on MF and HF (ITU-R M.493, 100 baud, 170 Hz shift). It shows the type of call, its priority and the MMSI numbers, and checks each message for errors. Channels: 2187.5, 4207.5, 6312, 8414.5, 12577 and 16804.5 kHz. **Identify signal** recognises DSC too.
+- **Better NAVTEX.** The decoder can start in the middle of a bulletin, follows small tuning errors (up to 45 Hz) and copes with weaker signals. **AUTO / NORM / REV** sets the polarity, also for DSC.
+- **SW Schedule: merge or replace.** When you import a CSV file and a schedule is already loaded, the app asks whether to **merge** it or **replace** the old one. A ready-made schedule with the maritime DSC and NAVTEX channels is in `docs/maritime-dsc-navtex-schedule.csv`.
 
 ## v0.2.89-alpha (2026-12-19) — RTTY / NAVTEX / PSK31, Bench Instrument UI, Signal ID & In-App Update Checker
 

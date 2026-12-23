@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.97--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.98--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -34,7 +34,7 @@
 
 ---
 
-**SDRMe Spectrum (`SDRME_SDR`)** turns your **SDRplay RSP1A / RSPdx** or **RTL-SDR Blog V3 / V4** into a full-featured tabletop communications receiver — with a 60 FPS GPU waterfall, 20 one-click RF bands, `Ctrl+Z` frequency history, built-in **FT8 / FT4 / WSPR** (+ GridTracker 2, PSK Reporter & WSPRnet), **HD Radio**, **P25 / DMR / YSF / M17 / FreeDV** digital voice, AI noise filters, and offline Whisper voice transcription.
+**SDRMe Spectrum (`SDRME_SDR`)** turns your **SDRplay RSP1A / RSPdx**, **RTL-SDR Blog V3 / V4** or **Airspy HF+ / R2 / Mini** into a full-featured tabletop communications receiver — with a 60 FPS GPU waterfall, 20 one-click RF bands, `Ctrl+Z` frequency history, built-in **FT8 / FT4 / WSPR** (+ GridTracker 2, PSK Reporter & WSPRnet), **HD Radio**, **P25 / DMR / YSF / M17 / FreeDV** digital voice, AI noise filters, and offline Whisper voice transcription.
 
 <p align="center">
   <img src="docs/guide/snap-main-overview.png" alt="SDRMe Spectrum Main Screen" width="96%" />
@@ -48,7 +48,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.97-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.98-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
 
 ### Minimum & Recommended PC Requirements
 
@@ -100,7 +100,7 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
   <tr>
     <td width="50%" valign="top">
       <img src="docs/guide/snap-freq-manager.png" alt="Frequency Manager" width="100%" />
-      <p align="center"><strong>Frequency Manager &amp; Banks 1–9</strong><br/>Floating, resizable station manager with spectrum markers and full SDR-Console XML import/export.</p>
+      <p align="center"><strong>Frequency Manager &amp; Banks 1–9</strong><br/>Station manager in its own window with spectrum markers and full SDR-Console XML import/export.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/guide/snap-settings-appearance.png" alt="Themes and S-Meters" width="100%" />
@@ -116,6 +116,8 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 - **Spectrum & Waterfall** — 60 FPS WebGL2 GPU waterfall, **3D Spectrum** view, deep zoom down to `500 Hz`, Peak Hold, custom palettes, and UTC/Local time stamps.
 - **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS + **HD Radio HD1–HD8**), LSB, USB, **Viterbi CW Morse**, **RTTY**, **NAVTEX**, **Maritime DSC (ITU-R M.493)**, **PSK31**, **FreeDV**, **M17**, **P25 Phase 1 & 2** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
 - **Pictures: SSTV & WEFAX** — 20 SSTV modes and HF weather charts, drawn line by line, straightened and saved automatically, with a weak-signal detector that keeps thin chart lines, and Doppler correction for FM satellites.
+- **Multi-Monitor** — Open decoded text, FT8/FT4, transcription, pictures, the Frequency Manager and the shortwave schedule in their own windows, on any monitor, with a see-through slider.
+- **Airspy & Upconverters** — Airspy HF+ / R2 / Mini on USB, and a frequency offset for the Ham It Up and SpyVerter. *(Airspy is tested with simulated radios only so far; reports are welcome.)*
 - **Network SDR** — Use a radio on another device, such as a Raspberry Pi, through `rtl_tcp`, `rsp_tcp`, SpyServer or SoapyRemote.
 - **FT8 / FT4 / WSPR** — Built-in FT8/FT4 decoder (+ JT65, JT9, JT4, Q65, FST4, FST4W & WSPR with WSJT-X installed), **GridTracker 2** UDP, opt-in **PSK Reporter** & **WSPRnet**, and automatic filter bypass/restore.
 - **Audio Cleanup & AI** — Adaptive Noise Filter, **Smart (RNNoise)** & **Super (DeepFilterNet 3)** AI voice filters, Impulse & Wideband Noise Blankers, Auto/I-Q Notch, and offline Whisper **Voice Transcription & Translation**.
@@ -127,6 +129,8 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 
 - 📖 **[Beginner's Illustrated User Manual](docs/USER_GUIDE.md)** — plain-language guide with custom SVG diagrams, screenshots, keyboard shortcuts, glossary, and troubleshooting *(also built into the app under **Settings > Help** or **F1**, with **Print / Save PDF**)*.
 - 📝 **[Release Notes](RELEASE_NOTES.md)** — full changelog for every version.
+- 🗺️ **[Roadmap](docs/ROADMAP.md)** — what works today and what is planned.
+- ⚖️ **[Licence (GPL-3.0)](LICENSE)** and **[third-party notices](THIRD_PARTY_NOTICES.md)** — every part the app uses, with the [full licence texts](licenses/).
 - 💬 **[Community Discussions](https://github.com/luisnjusa/SDRME_SDR-Releases/discussions)** — general feedback, questions, setup tips, and reception reports.
 - 🐛 **[Report a Bug](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=bug_report.md)** or 💡 **[Request a Feature](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=feature_request.md)** — feedback from testing is always welcome!
 
