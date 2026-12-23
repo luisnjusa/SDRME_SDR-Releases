@@ -214,7 +214,7 @@ flowchart TB
 |---|---|---|---|---|
 | ✅ Live | **Audio MP3, Baseband WAV & Screen MP4** | `v0.2.32` | Left panel → Recorder | Non-blocking Web Worker 192 kbps MP3 audio recording, 16-bit stereo I/Q WAV capture for later replay, and HD Screen MP4 capture with live audio. |
 | ✅ Live | **CAT Control (TS-2000 & rigctld)** | `v0.2.31` | Left panel → CAT Control | Emulates Kenwood TS-2000 over virtual COM pairs (com0com / VSPE) and Hamlib rigctld TCP so N1MM, FLDigi, and WSJT-X track and tune SDRME. |
-| 🟡 Planned | **Scheduled Recordings & I/Q Seek** | — | Planned · Recorder | Timed audio/I/Q recording schedules with auto-stop plus an I/Q playback timeline navigator with ±15 s seek. |
+| 🟡 Planned | **Scheduled Recordings** | — | Planned · Recorder | Future enhancement: record a station at a set time, once or repeated, as MP3 audio or baseband I/Q WAV written to disk (I/Q playback with seek is live since v0.2.69). |
 | 🟡 Planned | **CAT S-Meter, Passband & Offline CAT** | — | Planned · CAT Control | Report live S-meter and filter width over CAT, mute on PTT, and allow CAT bridge mode during offline I/Q file playback. |
 
 ### Stage 5 · Platform & Next Milestones (8/13 Live · 62%)
