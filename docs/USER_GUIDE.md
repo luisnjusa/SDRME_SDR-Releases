@@ -308,7 +308,7 @@ Some signals carry pictures instead of sound. **SSTV** is how radio amateurs, an
 
 ### Receiving a picture
 
-1. Click **Digital**, then **SSTV** or **WEFAX**. A floating window opens. You can move it by its title bar and resize it at the edges.
+1. Click **Digital**, then **SSTV** or **WEFAX**. A window opens on top of the app. Drag it to any place, also to another monitor. The app remembers the place. Close it with its **X**; pictures are still received and saved. If the window is behind the app, click **Bring the picture window to the front** in the **Demodulator** section.
 2. Pick a frequency in the **Tune** list. For SSTV it has the known HF, VHF and UHF frequencies, then the satellites. Good starting points: **20 m 14.230 USB** (or **11 m 27.700 USB**) for SSTV and the station nearest to you for WEFAX.
 3. Wait. When a picture starts, it appears **line by line**. The mode, speed and size are found for you, even if you tune in late.
 4. When it is finished it is **saved by itself** in your **Pictures** folder, under **SSTV** or **WEFAX**. **Folder** opens it.
@@ -388,7 +388,7 @@ Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **P
 - **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
 - **% slider** (next to **Back**) to make the panel see-through, down to `55 %`. In the Windows desktop app you see what is behind the window. In a web browser and on Linux you see the live spectrum and waterfall behind the panel.
 
-The **SSTV** and **WEFAX** picture window, the **Frequency Manager** and the **SW Schedule** already float, but only inside the app. Click **Own window** to move them out of the app, to any monitor. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
+The **Frequency Manager** and the **SW Schedule** already float, but only inside the app. Click **Own window** to move them out of the app, to any monitor. The app remembers which panels were popped out, and their place, size and transparency. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks; the browser may put a window back on the main monitor.
 
 ---
 

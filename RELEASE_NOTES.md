@@ -151,6 +151,7 @@ Changelog (UTC):
 - 2026-12-23T00:45:00Z: Not released yet (branch feature/combined-test-build): `npm run desktop` runs the desktop app straight from the checkout
 - 2026-12-23T01:00:00Z: Not released yet (branch feature/combined-test-build): the transparency slider also works in a web browser and on Linux: the live spectrum and waterfall show behind the panel
 - 2026-12-23T01:20:00Z: Not released yet (branch feature/combined-test-build): the button on windows that already float (SSTV / WEFAX, Frequency Manager, SW Schedule) says Own window; the Hardware list shows the remembered Network SDR address
+- 2026-12-23T02:00:00Z: Not released yet (branch feature/combined-test-build): the SSTV / WEFAX picture window is always a real window; it opens by itself on top of the app and has no Own window / Back button
 -->
 # Release Notes — SDRME_SDR
 
@@ -158,7 +159,8 @@ Changelog (UTC):
 
 ### Display
 
-- **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription, FT8 / FT4, SSTV and WEFAX pictures, the Frequency Manager and the SW Schedule. On windows that already float inside the app, the button is called **Own window**. **Back** returns the panel. The place and size are remembered. It replaces **Detach** and has the same controls. A slider makes it see-through: the window itself in the Windows app, the live spectrum behind the panel in a web browser.
+- **New: panels on other monitors.** Click **Pop out** to open a panel in its own window and drag it to any monitor. It works for decoded text, Voice Transcription, FT8 / FT4, the Frequency Manager and the SW Schedule. On windows that already float inside the app, the button is called **Own window**. **Back** returns the panel. The place and size are remembered. It replaces **Detach** and has the same controls. A slider makes it see-through: the window itself in the Windows app, the live spectrum behind the panel in a web browser.
+- **Changed: SSTV and WEFAX pictures open in a real window by themselves.** It appears on top of the app. Drag it to any monitor.
 - **New: resizable left panel.** Drag its right edge. Double-click it for the default width.
 - **Network SDR in the Hardware list shows the last address and port**, so you can pick it again after the server was switched off.
 - **Fixed: a band button could switch to SSTV by itself.** A band remembered SSTV or WEFAX after one short use. It now keeps the mode from before, and old entries are removed.
