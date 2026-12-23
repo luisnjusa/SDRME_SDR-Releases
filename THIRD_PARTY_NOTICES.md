@@ -7,6 +7,7 @@ Changelog (UTC):
 - 2026-12-16T16:30:00Z: v0.2.76-alpha: codec2 also decodes M17 voice; M17 specification and libm17 listed as references.
 - 2026-12-17T01:05:00Z: v0.2.81-alpha: ft8_lib (libftx.dll) for the FT8 / FT4 panel; WSJT-X jt9 / wsprd as optional, user-installed.
 - 2026-12-23T02:57:00Z: The source section names the original project of each GPL / LGPL part and no longer links to the private repository.
+- 2026-12-23T03:05:00Z: The bridge's own source code is published on SDRME_SDR-Releases
 -->
 # Third-party notices and licences
 
@@ -157,7 +158,10 @@ These parts come from other projects, which publish their source code at no char
 - **lamejs** (MP3): https://github.com/zhuker/lamejs.
 - **Linux system libraries**: the Ubuntu 22.04 (jammy) source packages named above (`apt-get source <package>`).
 
-The source code of SDRME_SDR itself, with the `bridge/` build scripts named on this page, is not published yet.
+**SDRME_SDR's bridge**, the program that loads these libraries (all except lamejs), is published with every build script
+named on this page: https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge. Each release tag there, from v0.2.98-alpha on, has the source of that version.
+
+The rest of SDRME_SDR, the app's screens and browser decoders, is a separate program. Its source code is not published yet.
 Questions about licences or source code: https://github.com/luisnjusa/SDRME_SDR-Releases/issues.
 
 ## Keeping this list current

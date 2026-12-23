@@ -1,0 +1,3 @@
+# SDRME_SDR: lets a normal user open Airspy HF+ / HF+ Discovery (03eb:800c) and Airspy R2 / Mini (1d50:60a1)
+SUBSYSTEM=="usb", ATTR{idVendor}=="03eb", ATTR{idProduct}=="800c", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="60a1", MODE="0660", GROUP="plugdev", TAG+="uaccess"

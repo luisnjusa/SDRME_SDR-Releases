@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""
+Entry point of the frozen (PyInstaller) RSP1A bridge that ships inside the SDRME_SDR desktop app.
+
+Changelog (UTC):
+- 2026-12-10T20:30:00Z: Created (v0.2.36-alpha). One executable, sdrme-bridge(.exe), does two jobs:
+    sdrme-bridge [bridge options]                 -> runs rsp1a_ws_bridge.py (same options: --probe, --port, ...)
+    sdrme-bridge build-tetra-codec [options]      -> runs tetra_codec/build_tetra_codec.py (--out, --work, --pause)
+    sdrme-bridge self-test                        -> checks numpy / websockets / pyserial are bundled (build check)
+  The desktop app's server starts the first form when you click Connect; Help > Install TETRA codec starts the
+  second in its own console window. `npm run dev` keeps running the .py files with your own Python as before.
+- 2026-12-11T07:00:00Z: One BLAS thread by default, set before anything imports numpy (issue #11, see rsp1a_ws_bridge.py).
+- 2026-12-11T06:00:00Z: self-test also loads the bundled HD Radio library (nrsc5) and reports its version; on Windows
+  a missing library fails the test (v0.2.42-alpha).
+- 2026-12-14T21:10:00Z: RTL-SDR V3/V4 support (branch rtl-sdr-support): self-test imports rtlsdr_driver and reports
+  whether the bundled rtlsdr library loaded.
+- 2026-12-14T22:48:00Z: Fix self-test AttributeError in Windows installer build: call rtlsdr_driver.find_rtlsdr_library()
+  (returns (lib, path)) instead of load_rtlsdr_library().
+- 2026-12-16T00:20:00Z: v0.2.65-alpha: `sdrme-bridge freedv-server [--port 8767]` runs the FreeDV decoder
+  (freedv_server.py, its own process: the server starts it when a receiver selects FREEDV). self-test loads the
+  bundled libcodec2 / librade; on Windows a missing library fails the test.
+- 2026-12-17T00:40:00Z: v0.2.81-alpha: `sdrme-bridge wsjtx-server [--port 8768]` runs the WSJT-X digital modes decoder
+  (wsjtx_server.py, its own process). self-test loads the bundled libftx (FT8 / FT4); on Windows a missing library
+  fails the test.
+- 2026-12-16T21:30:00Z: v0.2.83-alpha (Linux desktop build): with SDRME_REQUIRE_NATIVE_LIBS=1 (set by the Linux CI job)
+  a missing HD Radio, FreeDV, FT8/FT4 or RTL-SDR library fails the self-test on Linux / macOS too.
+- 2026-12-22T03:00:00Z: self-test also loads the bundled SoapyRemote library (libsoapyremote); same strict rule.
+- 2026-12-22T21:30:00Z: self-test also loads both bundled Airspy libraries; same strict rule.
+"""
+
+import os
+import sys
+
+for _blas_var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_blas_var, "1")
+
+
+def self_test():
+    """Used by desktop/build_bridge.py: every module the bridge needs must be inside the frozen build."""
+    import json
+
+    import numpy
+    import serial
+    import websockets
+
+    import airspy_driver
+    import build_tetra_codec  # noqa: F401
+    import cat_control  # noqa: F401
+    import hd_radio
+    import rsp1a_ws_bridge
+    import rtlsdr_driver
+    import freedv_libs
+    import freedv_server  # noqa: F401
+    import ftx_lib
+    import soapy_lib
+    import wsjtx_server  # noqa: F401
+
+    _, hd = hd_radio.load_nrsc5()
+    # [2026-12-14T22:48:00Z] Original: _, rtlsdr_err = rtlsdr_driver.load_rtlsdr_library()
+    rtlsdr_lib, rtlsdr_path = rtlsdr_driver.find_rtlsdr_library()
+    fdv = freedv_libs.library_status()
+    ftx = ftx_lib.library_status()
+    soapy = soapy_lib.library_status()
+    airspy = {kind: airspy_driver.library_status(kind) for kind in (airspy_driver.HF, airspy_driver.R2)}
+    airspy_probe = airspy_driver.probe_airspy()  # runs libusb, not just the load
+    # A connection nobody answers must come back as an error: runs the library's sockets and C++ exceptions, not just the load
+    soapy_error = None
+    if soapy["available"]:
+        try:
+            soapy_lib.SoapyRemoteDevice("127.0.0.1", 9, timeout_us=200_000)
+        except RuntimeError as exc:
+            soapy_error = str(exc)
+
+    print(json.dumps({
+        "numpy": numpy.__version__,
+        "websockets": websockets.__version__,
+        "pyserial": serial.__version__,
+        "cat": rsp1a_ws_bridge.HAS_CAT,
+        "nrsc5": hd["version"] if hd["available"] else None,
+        # [2026-12-14T22:48:00Z] Original: "rtlsdr": rtlsdr_err is None,
+        # [2026-12-14T22:48:00Z] Original: "rtlsdrError": rtlsdr_err,
+        "rtlsdr": rtlsdr_lib is not None,
+        "rtlsdrPath": rtlsdr_path,
+        "freedvCodec2": fdv["codec2"],
+        "freedvRade": fdv["rade"],
+        "ftx": ftx["ftxVersion"],
+        "soapyRemote": soapy["version"],
+        "soapyRemoteNoServer": soapy_error,
+        "airspy": {kind: st["version"] for kind, st in airspy.items()},
+        "airspyProbeError": airspy_probe["error"],
+        "python": sys.version.split()[0],
+    }))
+    # [2026-12-16T21:30:00Z] Original: Windows only (sys.platform == "win32"); CI on Linux sets SDRME_REQUIRE_NATIVE_LIBS=1
+    strict = sys.platform == "win32" or os.environ.get("SDRME_REQUIRE_NATIVE_LIBS") == "1"
+    if not hd["available"] and strict:
+        print("HD Radio library missing: " + hd["error"], file=sys.stderr)
+        sys.exit(1)
+    if strict and not (fdv["codec2"] and fdv["rade"]):
+        print(f"FreeDV libraries missing: {fdv['codec2Error'] or ''} {fdv['radeError'] or ''}", file=sys.stderr)
+        sys.exit(1)
+    # [2026-12-18] Original (v0.2.81): sys.platform == "win32" only; strict also covers the Linux CI build
+    if strict and not ftx["ftx"]:
+        print(f"FT8/FT4 library missing: {ftx['ftxError']}", file=sys.stderr)
+        sys.exit(1)
+    if strict and not soapy_error:
+        print(f"SoapyRemote library missing or not working: {soapy['error']}", file=sys.stderr)
+        sys.exit(1)
+    airspy_errors = [st["error"] for st in airspy.values() if not st["available"]]
+    if strict and (airspy_errors or airspy_probe["error"]):
+        print(f"Airspy library missing or not working: {airspy_errors or airspy_probe['error']}", file=sys.stderr)
+        sys.exit(1)
+    # The bundled RTL-SDR Blog library must be the one loaded (a system osmocom librtlsdr does not drive the V4's HF)
+    bundle = getattr(sys, "_MEIPASS", "")
+    rtl_bundled = rtlsdr_lib is not None and bool(bundle) and str(rtlsdr_path or "").startswith(bundle)
+    if os.environ.get("SDRME_REQUIRE_NATIVE_LIBS") == "1" and not rtl_bundled:
+        print(f"Bundled RTL-SDR Blog library missing (loaded: {rtlsdr_path}); run bash bridge/rtlsdr/build_rtlsdr_linux.sh",
+              file=sys.stderr)
+        sys.exit(1)
+
+
+def run():
+    if len(sys.argv) > 1 and sys.argv[1] == "self-test":
+        self_test()
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "freedv-server":
+        import freedv_server  # bridge/freedv_server.py; bridge/freedv is on PyInstaller's search path
+
+        freedv_server.main(sys.argv[2:])
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "wsjtx-server":
+        import wsjtx_server  # bridge/wsjtx_server.py; bridge/wsjtx is on PyInstaller's search path
+
+        wsjtx_server.main(sys.argv[2:])
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "build-tetra-codec":
+        import build_tetra_codec  # bridge/tetra_codec is on PyInstaller's search path (desktop/build_bridge.py)
+
+        build_tetra_codec.main(sys.argv[2:])
+        return
+    import rsp1a_ws_bridge
+
+    rsp1a_ws_bridge.main()
+
+
+if __name__ == "__main__":
+    run()

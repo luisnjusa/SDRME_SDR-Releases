@@ -131,6 +131,7 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 - 📝 **[Release Notes](RELEASE_NOTES.md)** — full changelog for every version.
 - 🗺️ **[Roadmap](docs/ROADMAP.md)** — what works today and what is planned.
 - ⚖️ **[Licence (GPL-3.0)](LICENSE)** and **[third-party notices](THIRD_PARTY_NOTICES.md)** — every part the app uses, with the [full licence texts](licenses/).
+- 🔧 **[Bridge source code](bridge/README.md)** — the program that connects the app to your radio, with its build steps (GPL-3.0).
 - 💬 **[Community Discussions](https://github.com/luisnjusa/SDRME_SDR-Releases/discussions)** — general feedback, questions, setup tips, and reception reports.
 - 🐛 **[Report a Bug](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=bug_report.md)** or 💡 **[Request a Feature](https://github.com/luisnjusa/SDRME_SDR-Releases/issues/new?template=feature_request.md)** — feedback from testing is always welcome!
 
