@@ -3,7 +3,7 @@ Changelog (UTC):
 - 2026-12-16T15:40:00Z: Created (v0.2.75-alpha): audit of every third-party part, with licences, patent notes and
   what sharing the app requires. Mirrors src/data/thirdPartyCredits.ts (Settings > Licences); `npm run test:credits`
   checks that the two match.
-- 2026-12-16T15:45:00Z: DVSI patent status (Google Patents labels, found by Luis), M17 / Codec 2 note.
+- 2026-12-16T15:45:00Z: DVSI patent status (Google Patents labels), M17 / Codec 2 note.
 - 2026-12-16T16:30:00Z: v0.2.76-alpha: codec2 also decodes M17 voice; M17 specification and libm17 listed as references.
 - 2026-12-17T01:05:00Z: v0.2.81-alpha: ft8_lib (libftx.dll) for the FT8 / FT4 panel; WSJT-X jt9 / wsprd as optional, user-installed.
 - 2026-12-23T02:57:00Z: The source section names the original project of each GPL / LGPL part and no longer links to the private repository.
@@ -123,7 +123,7 @@ cross-checked against these projects. SDRME_SDR's own GPL-3.0 licence is compati
 ## Patents and trademarks
 
 - **AMBE, AMBE+2, IMBE**: voice coding methods of Digital Voice Systems, Inc. (DVSI). The decoder code (mbelib) is free;
-  the patents are a separate matter. Status as listed on Google Patents (checked 2026-12-16, found by Luis):
+  the patents are a separate matter. Status as listed on Google Patents (checked 2026-12-16):
 
   | Codec | Used by | Patent | Status (Google Patents label) |
   |---|---|---|---|

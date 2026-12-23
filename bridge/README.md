@@ -1,6 +1,6 @@
 <!--
 Changelog (UTC):
-- 2026-12-23T03:05:00Z: Created: the bridge is published on SDRME_SDR-Releases as source code (Luis)
+- 2026-12-23T03:05:00Z: Created: the bridge is published on SDRME_SDR-Releases as source code
 -->
 # SDRME_SDR bridge: source code
 

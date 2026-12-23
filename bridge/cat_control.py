@@ -16,9 +16,9 @@ The module only needs the Python standard library. Serial ports need pyserial (p
 the rigctld server works without it.
 - 2026-12-10T06:00:00Z: python_info() (the interpreter running the bridge, so the UI can show the exact pip command)
   and install_pyserial(): runs "<this python> -m pip install pyserial" and loads it without a bridge restart.
-  Luis had pyserial in one Python, while the app started the bridge with another (v0.2.30-alpha).
-- 2026-12-10T06:40:00Z: Ports open in their own thread (state "opening"), so a slow port (Luis's COM5 is a Bluetooth
-  serial port that took seconds to fail with "semaphore timeout") never holds up the bridge. list_serial_ports()
+  Before, pip could install pyserial in one Python, while the app started the bridge with another (v0.2.30-alpha).
+- 2026-12-10T06:40:00Z: Ports open in their own thread (state "opening"), so a slow port (for example a Bluetooth
+  serial port that takes seconds to fail with "semaphore timeout") never holds up the bridge. list_serial_ports()
   tags each port with a kind: virtual (com0com / VSPE / other emulators), bluetooth, usb or other (v0.2.31-alpha).
 - 2026-12-10T20:30:00Z: install_pyserial() does not try pip inside the frozen desktop bridge, where pyserial is
   bundled (v0.2.36-alpha).

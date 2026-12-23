@@ -79,7 +79,7 @@ ARGOS_INDEX_URL = "https://raw.githubusercontent.com/argosopentech/argospm-index
 ARGOS_INDEX_TTL_S = 7 * 24 * 3600
 
 # A prompt in the style of an amateur-radio contact. Whisper continues the prompt's style, which fixes "Tiki contest"
-# into "CQ contest" and phonetics into the NATO spellings (tested on Luis's 28.324 MHz USB recording).
+# into "CQ contest" and phonetics into the NATO spellings (tested on a user's 28.324 MHz USB recording).
 HAM_PROMPT = (
     "Amateur radio. CQ contest, CQ CQ, this is. Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo "
     "Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu. "

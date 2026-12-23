@@ -63,12 +63,12 @@ Changelog (UTC):
   it skips to the newest samples (counted, logged). Per-client send backlog limit (waterfall frames dropped first). A
   stream watchdog re-initialises the SDRplay stream after 2 s without samples. GIL switch interval 1 ms. Status messages
   carry dsp_load_pct, dsp_dropped_ms, stream_restarts and frames_skipped.
-- 2026-12-11T06:20:00Z: After Luis's first test (short gaps, DSP 74..94 %, 444 ms skipped): spectrum FFT on its own thread
+- 2026-12-11T06:20:00Z: After a user's first test (short gaps, DSP 74..94 %, 444 ms skipped): spectrum FFT on its own thread
   (rsp1a-fft, latest-job slot), 25 fps waterfall while the DSP thread is above 60 %; PolyphaseDecimator as block-matrix
   products (~40 % cheaper); int16 conversion + DC removal + I/Q correction fused; SampleRing 2^24, resync at 1.2 s.
 - 2026-12-11T07:00:00Z: OPENBLAS_NUM_THREADS / OMP_NUM_THREADS / MKL_NUM_THREADS default to 1 (set before numpy loads).
 - 2026-12-11T07:20:00Z: "dsp_profile" in status messages: DSP thread wall vs CPU time, DDC / spectrum ms per second,
-  callbacks per second, process CPU, BLAS threads (diagnosing 56..99 % Bridge DSP on an 8-core i7-9700K).
+  callbacks per second, process CPU, BLAS threads (diagnosing 56..99 % Bridge DSP on an 8-core PC).
 - 2026-12-11T07:40:00Z: Windows: bridge process at ABOVE_NORMAL priority (starved while Windows opened a window).
 - 2026-12-11T06:00:00Z: HD Radio (v0.2.42-alpha, bridge/hd_radio.py). {"cmd":"hd_config","enabled":bool,"program":0..7}
   starts the nrsc5 decoder on the ~400 kHz around the main VFO (taken from the wideband block, before the IQDC DDC).
@@ -147,7 +147,7 @@ import threading
 import time
 
 # [2026-12-11T07:00:00Z] One BLAS thread (issue #11): the channel filter is many small matrix products, and numpy's
-# OpenBLAS otherwise starts one spinning worker thread per CPU core for each of them. On Luis's 8-core i7-9700K that
+# OpenBLAS otherwise starts one spinning worker thread per CPU core for each of them. On an 8-core PC that
 # kept the bridge at 56..99 % and took CPU from the browser; on the test machine one thread is also ~8 % faster.
 # Must be set before numpy is imported. An explicit setting in the environment still wins.
 for _blas_var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -1383,7 +1383,7 @@ class FftChannelizer:
 
 class WidebandDspProcessor:
     # [2026-12-11T05:30:00Z] More than this many seconds of samples waiting: skip to the newest (issue #11)
-    # [2026-12-11T06:20:00Z] Original: 0.5 (Luis saw 444 ms skipped at 10 MHz with the DSP at 74..94 %)
+    # [2026-12-11T06:20:00Z] Original: 0.5 (a user saw 444 ms skipped at 10 MHz with the DSP at 74..94 %)
     RESYNC_S = 1.2
     """
     [2026-12-07T22:20:00Z] High-speed vectorized NumPy dual-pipeline DSP engine.
@@ -1972,7 +1972,7 @@ class WidebandDspProcessor:
 
         now = time.monotonic()
         # [2026-12-11T06:20:00Z] When the DSP thread is busy (> 60 % of real time) the waterfall drops to ~25 fps so
-        # the audio path keeps its headroom (issue #11 follow-up: 74..94 % at 10 MHz on Luis's PC)
+        # the audio path keeps its headroom (issue #11 follow-up: 74..94 % at 10 MHz on a user's PC)
         interval = self._spec_interval if self.dsp_load < 0.60 else 1.0 / 25.0
         if self._spec_filled < min(fft_size, 4096) or (now - self._last_spec_time) < interval:
             return
@@ -4553,7 +4553,7 @@ def main():
     # [2026-12-11T05:30:00Z] Hand the GIL over every 1 ms instead of 5 ms, so the SDRplay stream callback (up to ~10,000
     # a second at 10 MSPS) and the WebSocket loop never wait long behind the DSP thread (issue #11)
     sys.setswitchinterval(0.001)
-    # [2026-12-11T07:40:00Z] Windows: run the bridge one step above normal priority. Luis's timing readout while the
+    # [2026-12-11T07:40:00Z] Windows: run the bridge one step above normal priority. A user's timing readout while the
     # Snipping Tool editor opened: DSP thread busy 98 % of the time but on the CPU only 54 % (waiting for a core), and
     # the RSP1A callbacks fell from 4990 to 4381 a second. The bridge uses ~30 % of one core, so this costs others little.
     if os.name == "nt":

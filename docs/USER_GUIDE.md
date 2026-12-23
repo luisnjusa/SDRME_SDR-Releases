@@ -350,7 +350,7 @@ If a WEFAX chart does not start by itself, click **Start now**. **Stop** ends a 
    - Not in the list? Pick **Other satellite**, type a part of its name or its **NORAD ID**, choose it from the suggestions, and tune to its frequency.
 2. Type your **Location** in one of three ways. The app remembers it.
    - a grid square: `FN20` or `FN20sm`
-   - a major city: `Newark, NJ` or `Paris, France`
+   - a major city: `Chicago, IL` or `Paris, France`
    - GPS coordinates: `40.74, -74.17` or `40°44'N 74°10'W`
 3. The window shows the **next pass**. Keep **Auto Doppler** ticked: the app follows the frequency change as the satellite flies over, so you can leave the dial alone. Pick another frequency, or tune away, and the satellite is switched off again.
 

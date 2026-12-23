@@ -10,10 +10,9 @@ Changelog (UTC):
   station name, slogan, song title / artist, program list and signal quality go back as {"type": "hd_status"}.
   Command from the web app: {"cmd": "hd_config", "enabled": bool, "program": 0..7}.
 - 2026-12-11T06:40:00Z: The cut-out frequency is fixed when the station is tuned: VFO moves under 3 kHz (AFC, fine
-  tuning) no longer shift it, because every shift was a phase jump that made nrsc5 drop its lock (Luis, WKVP).
+  tuning) no longer shift it, because every shift was a phase jump that made nrsc5 drop its lock (live test).
   nrsc5 tracks offsets of a few kHz itself. A new centre frequency or a bigger move re-tunes as before.
-- 2026-12-11T06:55:00Z: SIG event is a plain list in nrsc5's wrapper: read it as such (Luis's console showed
-  "'list' object has no attribute 'services'"; program names from SIG were being skipped, nothing else).
+- 2026-12-11T06:55:00Z: SIG event is a plain list in nrsc5's wrapper: read it as such.
 
 nrsc5 is GPL-3.0 (bridge/nrsc5/LICENSE-nrsc5.txt). Its HDC audio decoder is reverse-engineered from a patented codec:
 see README "HD Radio" for what that means when sharing the app.
