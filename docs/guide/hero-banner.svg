@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" role="img" aria-label="SDRMe Spectrum — Software Defined Radio Receiver">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.15"/>
+      <stop offset="25%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.95"/>
+      <stop offset="80%" stop-color="#10b981" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="220" rx="16" fill="url(#bg)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Subtle spectrum grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.7">
+    <line x1="0" y1="55" x2="1000" y2="55"/>
+    <line x1="0" y1="110" x2="1000" y2="110"/>
+    <line x1="0" y1="165" x2="1000" y2="165"/>
+    <line x1="200" y1="0" x2="200" y2="220"/>
+    <line x1="400" y1="0" x2="400" y2="220"/>
+    <line x1="600" y1="0" x2="600" y2="220"/>
+    <line x1="800" y1="0" x2="800" y2="220"/>
+  </g>
+
+  <!-- Stylized live spectrum trace along bottom -->
+  <path d="M 0,192 L 70,190 L 110,188 L 135,152 L 152,188 L 220,191 L 270,189 L 295,165 L 312,175 L 328,144 L 348,187 L 430,190 L 478,188 L 495,126 L 512,126 L 528,187 L 610,191 L 670,188 L 690,158 L 705,148 L 720,156 L 736,142 L 752,188 L 835,190 L 865,160 L 882,135 L 898,160 L 920,190 L 1000,192"
+        fill="none" stroke="url(#wave)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 0,192 L 70,190 L 110,188 L 135,152 L 152,188 L 220,191 L 270,189 L 295,165 L 312,175 L 328,144 L 348,187 L 430,190 L 478,188 L 495,126 L 512,126 L 528,187 L 610,191 L 670,188 L 690,158 L 705,148 L 720,156 L 736,142 L 752,188 L 835,190 L 865,160 L 882,135 L 898,160 L 920,190 L 1000,192 L 1000,220 L 0,220 Z"
+        fill="url(#wave)" opacity="0.14"/>
+
+  <!-- Top accent bar -->
+  <rect x="44" y="34" width="64" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Title & subtitle -->
+  <text x="44" y="84" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">SDRMe Spectrum</text>
+  <text x="44" y="114" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="16" fill="#cbd5e1">Real-Time Software Defined Radio Receiver for Windows &amp; Linux</text>
+
+  <!-- Feature chips -->
+  <g transform="translate(44,132)" font-family="Consolas, ui-monospace, monospace" font-size="11.5" font-weight="600">
+    <rect width="190" height="26" rx="13" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.7"/>
+    <text x="95" y="17" text-anchor="middle" fill="#7dd3fc">SDRplay RSP1A / RSPdx</text>
+
+    <rect x="202" width="166" height="26" rx="13" fill="#0f172a" stroke="#10b981" stroke-opacity="0.7"/>
+    <text x="285" y="17" text-anchor="middle" fill="#6ee7b7">RTL-SDR Blog V3 / V4</text>
+
+    <rect x="380" width="184" height="26" rx="13" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.75"/>
+    <text x="472" y="17" text-anchor="middle" fill="#fde68a">FT8 · WSPR · Digital · HD</text>
+
+    <rect x="576" width="152" height="26" rx="13" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.7"/>
+    <text x="652" y="17" text-anchor="middle" fill="#d8b4fe">AI Noise &amp; Whisper</text>
+  </g>
+
+  <!-- Stylized VFO badge on right -->
+  <g transform="translate(755,40)">
+    <rect width="204" height="68" rx="10" fill="#1e1307" stroke="#f59e0b" stroke-width="1.6"/>
+    <rect x="5" y="5" width="194" height="58" rx="7" fill="#f59e0b" opacity="0.14"/>
+    <text x="102" y="40" text-anchor="middle" font-family="Consolas, ui-monospace, monospace" font-size="25" font-weight="700" fill="#fbbf24">14.074.000</text>
+    <text x="102" y="57" text-anchor="middle" font-family="Consolas, ui-monospace, monospace" font-size="10" fill="#fde68a">USB · 60 FPS GPU WATERFALL</text>
+  </g>
+</svg>

@@ -1,0 +1,823 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 3141" width="1440" height="3141" role="img" aria-label="SDRME_SDR System Architecture and Roadmap Infographic">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070d19" />
+      <stop offset="50%" stop-color="#050912" />
+      <stop offset="100%" stop-color="#070c17" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#050912" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="headerCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e172a" />
+      <stop offset="100%" stop-color="#09101e" />
+    </linearGradient>
+    <linearGradient id="progLive" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="60%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#1e293b" opacity="0.55" />
+    </pattern>
+    <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#22d3ee" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowIndigo" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#818cf8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+    .mono { font-family: 'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+  </style>
+  <rect width="1440" height="3141" fill="url(#bgGrad)" />
+  <rect width="1440" height="3141" fill="url(#dotGrid)" />
+  <rect width="1440" height="460" fill="url(#topGlow)" />
+  <g id="hero-header">
+    <rect x="36" y="26" width="1368" height="196" rx="16" fill="url(#headerCard)" stroke="#1e2d45" stroke-width="1.5" />
+    <rect x="37" y="26" width="1366" height="3" rx="2" fill="url(#progLive)" />
+    <rect x="62" y="50" width="52" height="52" rx="12" fill="#091526" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5" />
+    <path d="M71 80 L78 80 L82 68 L87 88 L93 63 L98 83 L105 80" fill="none" stroke="#22d3ee" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="93" cy="63" r="2.5" fill="#34d399" />
+    <text x="130" y="73" class="sans" font-size="25" font-weight="800" fill="#f8fafc" letter-spacing="0.4">SDRME_SDR — System Architecture &amp; Roadmap</text>
+    <text x="130" y="96" class="sans" font-size="13.5" fill="#94a3b8">SDRplay RSP1A &amp; RTL-SDR Blog V3 / V4 · Real-Time RF-to-Audio Signal Pipeline &amp; Milestones</text>
+    <rect x="1132" y="52" width="124" height="30" rx="8" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.5)" />
+    <text x="1194" y="71" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#67e8f9">v0.2.98-alpha</text>
+    <rect x="1266" y="52" width="114" height="30" rx="8" fill="#0b1323" stroke="#23344f" />
+    <text x="1323" y="71" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">2026-12-23</text>
+    <text x="1380" y="99" text-anchor="end" class="mono" font-size="11" fill="#64748b">github.com/luisnjusa/SDRME_SDR-Releases</text>
+    <rect x="62" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(52,211,153,0.35)" stroke-width="1.2" />
+    <text x="78" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">LIVE FEATURES</text>
+    <text x="78" y="164" class="mono" font-size="22" font-weight="800" fill="#34d399">71</text>
+    <text x="366.5" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">Shipped &amp; active on air</text>
+    <rect x="394.5" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(251,191,36,0.35)" stroke-width="1.2" />
+    <text x="410.5" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">PLANNED MILESTONES</text>
+    <text x="410.5" y="164" class="mono" font-size="22" font-weight="800" fill="#fbbf24">25</text>
+    <text x="699" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">Queued in roadmap</text>
+    <rect x="727" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" />
+    <text x="743" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">PIPELINE STAGES</text>
+    <text x="743" y="164" class="mono" font-size="22" font-weight="800" fill="#38bdf8">5 · 10</text>
+    <text x="1031.5" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">Stages · Core subsystems</text>
+    <rect x="1059.5" y="120" width="318.5" height="54" rx="10" fill="#070d1a" stroke="rgba(34,211,238,0.35)" stroke-width="1.2" />
+    <text x="1075.5" y="141" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="0.9">ROADMAP PROGRESS</text>
+    <text x="1075.5" y="164" class="mono" font-size="22" font-weight="800" fill="#22d3ee">74%</text>
+    <text x="1364" y="161" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">71 of 96 capabilities live</text>
+    <rect x="62" y="188" width="560" height="10" rx="5" fill="#172033" stroke="#24344d" />
+    <rect x="62" y="188" width="414" height="10" rx="5" fill="url(#progLive)" />
+    <text x="636" y="197" class="mono" font-size="11" font-weight="700" fill="#cbd5e1">74% LIVE</text>
+    <circle cx="752" cy="193" r="4.5" fill="#34d399" />
+    <text x="763" y="197" class="sans" font-size="11.5" fill="#cbd5e1">Live (with release)</text>
+    <circle cx="902" cy="193" r="4.5" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.6" />
+    <text x="913" y="197" class="sans" font-size="11.5" fill="#fde68a">Planned milestone</text>
+    <line x1="1044" y1="193" x2="1074" y2="193" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <text x="1084" y="197" class="sans" font-size="11.5" fill="#94a3b8">Signal / audio path</text>
+    <line x1="1216" y1="193" x2="1246" y2="193" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowIndigo)" />
+    <text x="1256" y="197" class="sans" font-size="11.5" fill="#94a3b8">Control / platform</text>
+  </g>
+  <g id="stage-1">
+    <rect x="36" y="246" width="1368" height="444" rx="14" fill="#090f1c" fill-opacity="0.92" stroke="#1b283f" stroke-width="1.3" />
+    <rect x="36" y="258" width="4" height="420" rx="2" fill="#22d3ee" opacity="0.85" />
+    <circle cx="66" cy="270" r="13" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.42)" stroke-width="1.4" />
+    <text x="66" y="274" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#67e8f9">01</text>
+    <text x="88" y="274" class="mono" font-size="12.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">RF FRONT-END</text>
+    <text x="209.2" y="274" class="sans" font-size="12" fill="#64748b">Hardware capture, simulator &amp; baseband I/Q input</text>
+    <text x="1262" y="274" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">14/17 LIVE · 82%</text>
+    <rect x="1274" y="266" width="110" height="8" rx="4" fill="#162033" />
+    <rect x="1274" y="266" width="91" height="8" rx="4" fill="#22d3ee" />
+    <g id="node-rf_source">
+      <rect x="56" y="292" width="1328" height="380" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="57" y="292" width="1326" height="3" rx="1.5" fill="#22d3ee" opacity="0.85" />
+      <circle cx="80" cy="320" r="13" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.42)" stroke-width="1" />
+      <g transform="translate(72,312)" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V6a2 2 0 0 1 2-2h1M12 4v6a2 2 0 0 1-2 2H9M2 12h4M10 4h4M3 12v2M5 12v2M11 2v2M13 2v2" /></g>
+      <text x="99" y="324" class="sans" font-size="14" font-weight="700" fill="#f8fafc">Signal Sources &amp; SDR Hardware</text>
+      <rect x="1324" y="310" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="1349" y="323.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+3 plan</text>
+      <rect x="1273" y="310" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="1296" y="323.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">14 live</text>
+      <line x1="68" y1="340" x2="1372" y2="340" stroke="#19253b" stroke-width="1" />
+      <rect x="68" y="350" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="364" r="3.6" fill="#34d399" />
+      <text x="91" y="368" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">RSP1A Native Bridge</text>
+      <rect x="657" y="355" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="367.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.1.1</text>
+      <rect x="725" y="350" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="364" r="3.6" fill="#34d399" />
+      <text x="748" y="368" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">RTL-SDR Blog V3 / V4</text>
+      <rect x="1314" y="355" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="367.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.62</text>
+      <rect x="68" y="385" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="399" r="3.6" fill="#34d399" />
+      <text x="91" y="403" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Network SDR Sources (rtl_tcp, rsp_tcp, SpyServer, S…</text>
+      <rect x="657" y="390" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="402.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.95</text>
+      <rect x="725" y="385" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="399" r="3.6" fill="#34d399" />
+      <text x="748" y="403" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Airspy HF+ / R2 / Mini (USB)</text>
+      <rect x="1314" y="390" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="402.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.98</text>
+      <rect x="68" y="420" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="434" r="3.6" fill="#34d399" />
+      <text x="91" y="438" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Upconverter Offset (Ham It Up, SpyVerter)</text>
+      <rect x="657" y="425" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="437.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.98</text>
+      <rect x="725" y="420" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="434" r="3.6" fill="#34d399" />
+      <text x="748" y="438" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">SDRplay RSPdx / RSPdx-R2</text>
+      <rect x="1314" y="425" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="437.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.77</text>
+      <rect x="68" y="455" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="469" r="3.6" fill="#34d399" />
+      <text x="91" y="473" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">SDRplay RSP2 / RSP2pro &amp; RSPduo</text>
+      <rect x="657" y="460" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="472.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.92</text>
+      <rect x="725" y="455" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="469" r="3.6" fill="#34d399" />
+      <text x="748" y="473" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">250 kHz – 10 MHz Spans</text>
+      <rect x="1314" y="460" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="472.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.41</text>
+      <rect x="68" y="490" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="504" r="3.6" fill="#34d399" />
+      <text x="91" y="508" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">LNA Auto &amp; IF AGC</text>
+      <rect x="657" y="495" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="507.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.60</text>
+      <rect x="725" y="490" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="504" r="3.6" fill="#34d399" />
+      <text x="748" y="508" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Low-IF, LO Plan &amp; I/Q Cancel</text>
+      <rect x="1314" y="495" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="507.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.1.6</text>
+      <rect x="68" y="525" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="539" r="3.6" fill="#34d399" />
+      <text x="91" y="543" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Notches &amp; Bias-T</text>
+      <rect x="657" y="530" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="542.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.1.7</text>
+      <rect x="725" y="525" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="539" r="3.6" fill="#34d399" />
+      <text x="748" y="543" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">RF Simulator &amp; Digital Lab</text>
+      <rect x="1314" y="530" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="542.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.6</text>
+      <rect x="68" y="560" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="574" r="3.6" fill="#34d399" />
+      <text x="91" y="578" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">I/Q WAV Baseband Playback</text>
+      <rect x="657" y="565" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="577.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.1.3</text>
+      <rect x="725" y="560" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="574" r="3.6" fill="#34d399" />
+      <text x="748" y="578" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">RF Sensitivity &amp; Selectivity Tools</text>
+      <rect x="1314" y="565" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="577.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.64</text>
+      <rect x="68" y="595" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="609" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="613" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Combined 1 dB RF Gain Table</text>
+      <rect x="651" y="600" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="680" y="612.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="725" y="595" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="737" cy="609" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="748" y="613" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Icom IC-R8600 (USB I/Q)</text>
+      <rect x="1308" y="600" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="612.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="68" y="630" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="644" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="648" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Full RSP Family, HackRF &amp; Pluto</text>
+      <rect x="651" y="635" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="680" y="647.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+  </g>
+  <g id="flow-1-to-2">
+    <path d="M 720 691 C 720 712, 384 712, 384 730" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <path d="M 720 691 C 720 712, 1056 712, 1056 730" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <rect x="569.2" y="701" width="301.6" height="22" rx="11" fill="#07101f" stroke="rgba(34,211,238,0.5)" stroke-width="1.2" />
+    <text x="720" y="715.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#67e8f9">Wideband I/Q Stream · 250 kHz – 10 MHz</text>
+  </g>
+  <g id="stage-2">
+    <rect x="36" y="734" width="1368" height="514" rx="14" fill="#090f1c" fill-opacity="0.92" stroke="#1b283f" stroke-width="1.3" />
+    <rect x="36" y="746" width="4" height="490" rx="2" fill="#38bdf8" opacity="0.85" />
+    <circle cx="66" cy="758" r="13" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.42)" stroke-width="1.4" />
+    <text x="66" y="762" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#7dd3fc">02</text>
+    <text x="88" y="762" class="mono" font-size="12.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">TUNING &amp; SPECTRUM</text>
+    <text x="252.2" y="762" class="sans" font-size="12" fill="#64748b">VFOs, multi-receiver slicing, FFT &amp; 3D waterfall</text>
+    <text x="1262" y="762" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">16/19 LIVE · 84%</text>
+    <rect x="1274" y="754" width="110" height="8" rx="4" fill="#162033" />
+    <rect x="1274" y="754" width="93" height="8" rx="4" fill="#38bdf8" />
+    <g id="node-tuning">
+      <rect x="56" y="780" width="656" height="450" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="57" y="780" width="654" height="3" rx="1.5" fill="#38bdf8" opacity="0.85" />
+      <circle cx="80" cy="808" r="13" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.42)" stroke-width="1" />
+      <g transform="translate(72,800)" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M2 11h12" /><circle cx="6" cy="5" r="2" fill="#0b1220" /><circle cx="11" cy="11" r="2" fill="#0b1220" /></g>
+      <text x="99" y="812" class="sans" font-size="14" font-weight="700" fill="#f8fafc">VFO, Multi-Receiver &amp; S-Meters</text>
+      <rect x="652" y="798" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="677" y="811.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+1 plan</text>
+      <rect x="601" y="798" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="624" y="811.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">10 live</text>
+      <line x1="68" y1="828" x2="700" y2="828" stroke="#19253b" stroke-width="1" />
+      <rect x="68" y="838" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="852" r="3.6" fill="#34d399" />
+      <text x="91" y="856" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">VFO Faceplate, Knob &amp; Direct</text>
+      <rect x="642" y="843" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="855.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="68" y="873" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="887" r="3.6" fill="#34d399" />
+      <text x="91" y="891" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Up to 6 Parallel Receivers</text>
+      <rect x="642" y="878" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="890.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.35</text>
+      <rect x="68" y="908" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="922" r="3.6" fill="#34d399" />
+      <text x="91" y="926" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Click-to-Tune, Drag Edges &amp; AFC</text>
+      <rect x="642" y="913" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="925.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.39</text>
+      <rect x="68" y="943" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="957" r="3.6" fill="#34d399" />
+      <text x="91" y="961" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Editable RF Band Buttons &amp; Regional Plans</text>
+      <rect x="642" y="948" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="960.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.94</text>
+      <rect x="68" y="978" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="992" r="3.6" fill="#34d399" />
+      <text x="91" y="996" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Contour ShuttlePRO v2 / ShuttleXpress Wheel</text>
+      <rect x="642" y="983" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="995.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.94</text>
+      <rect x="68" y="1013" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1027" r="3.6" fill="#34d399" />
+      <text x="91" y="1031" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Frequency History (Ctrl+Z / Ctrl+Y)</text>
+      <rect x="642" y="1018" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="1030.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.84</text>
+      <rect x="68" y="1048" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1062" r="3.6" fill="#34d399" />
+      <text x="91" y="1066" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Mode Pills under the VFO</text>
+      <rect x="642" y="1053" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="1065.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.73</text>
+      <rect x="68" y="1083" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1097" r="3.6" fill="#34d399" />
+      <text x="91" y="1101" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">3D Hardware S-Meters (6 Styles)</text>
+      <rect x="642" y="1088" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="1100.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="68" y="1118" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1132" r="3.6" fill="#34d399" />
+      <text x="91" y="1136" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Frequency Display Styles (5 Looks)</text>
+      <rect x="642" y="1123" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="1135.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.71</text>
+      <rect x="68" y="1153" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1167" r="3.6" fill="#34d399" />
+      <text x="91" y="1171" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Spectrum Bevel</text>
+      <rect x="642" y="1158" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="668" y="1170.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.80</text>
+      <rect x="68" y="1188" width="632" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="1202" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="1206" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Per-RX Routing, Drag &amp; Scan</text>
+      <rect x="636" y="1193" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="665" y="1205.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+    <g id="node-spectrum">
+      <rect x="728" y="780" width="656" height="450" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="729" y="780" width="654" height="3" rx="1.5" fill="#38bdf8" opacity="0.85" />
+      <circle cx="752" cy="808" r="13" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.42)" stroke-width="1" />
+      <g transform="translate(744,800)" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9c1.5-4 3-4 4.5 0s3 4 4.5 0 3-4 4.5 0" /><path d="M1 13c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0" opacity="0.55" /></g>
+      <text x="771" y="812" class="sans" font-size="14" font-weight="700" fill="#f8fafc">FFT Spectrum, Waterfall &amp; 3D</text>
+      <rect x="1324" y="798" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="1349" y="811.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+2 plan</text>
+      <rect x="1273" y="798" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="1296" y="811.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">6 live</text>
+      <line x1="740" y1="828" x2="1372" y2="828" stroke="#19253b" stroke-width="1" />
+      <rect x="740" y="838" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="752" cy="852" r="3.6" fill="#34d399" />
+      <text x="763" y="856" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">WebGL2 Waterfall (64k/128k)</text>
+      <rect x="1314" y="843" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="855.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.1.3</text>
+      <rect x="740" y="873" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="752" cy="887" r="3.6" fill="#34d399" />
+      <text x="763" y="891" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Deep Zoom (to 500 Hz) &amp; Auto Floor/Range</text>
+      <rect x="1314" y="878" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="890.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.25</text>
+      <rect x="740" y="908" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="752" cy="922" r="3.6" fill="#34d399" />
+      <text x="763" y="926" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">3D Spectrum Surface (WebGL2)</text>
+      <rect x="1314" y="913" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="925.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.58</text>
+      <rect x="740" y="943" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="752" cy="957" r="3.6" fill="#34d399" />
+      <text x="763" y="961" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Signal-Aware Peak Hold</text>
+      <rect x="1314" y="948" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="960.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="740" y="978" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="752" cy="992" r="3.6" fill="#34d399" />
+      <text x="763" y="996" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Custom Palettes &amp; XML Import</text>
+      <rect x="1314" y="983" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="995.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.24</text>
+      <rect x="740" y="1013" width="632" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="752" cy="1027" r="3.6" fill="#34d399" />
+      <text x="763" y="1031" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Audio Spectrum &amp; Oscilloscope</text>
+      <rect x="1314" y="1018" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="1030.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.40</text>
+      <rect x="740" y="1048" width="632" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="752" cy="1062" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="763" y="1066" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Overview Strip &amp; IF Mini-Panel</text>
+      <rect x="1308" y="1053" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="1065.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="740" y="1083" width="632" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="752" cy="1097" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="763" y="1101" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Signal History Plotter &amp; 3D Orbit</text>
+      <rect x="1308" y="1088" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="1100.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+  </g>
+  <g id="flow-2-to-3">
+    <path d="M 384 1249 C 384 1270, 272 1270, 272 1288" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <path d="M 384 1249 C 384 1270, 720 1270, 720 1288" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <rect x="547.6" y="1259" width="344.8" height="22" rx="11" fill="#07101f" stroke="rgba(34,211,238,0.5)" stroke-width="1.2" />
+    <text x="720" y="1273.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#67e8f9">Channelized I/Q · Up to 6 Parallel Receivers</text>
+  </g>
+  <g id="stage-3">
+    <rect x="36" y="1292" width="1368" height="724" rx="14" fill="#090f1c" fill-opacity="0.92" stroke="#1b283f" stroke-width="1.3" />
+    <rect x="36" y="1304" width="4" height="700" rx="2" fill="#34d399" opacity="0.85" />
+    <circle cx="66" cy="1316" r="13" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.42)" stroke-width="1.4" />
+    <text x="66" y="1320" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#6ee7b7">03</text>
+    <text x="88" y="1320" class="mono" font-size="12.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">DEMODULATION &amp; DSP</text>
+    <text x="260.79999999999995" y="1320" class="sans" font-size="12" fill="#64748b">Analog modes, digital voice/data decoders &amp; audio cleanup</text>
+    <text x="1262" y="1320" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">21/29 LIVE · 72%</text>
+    <rect x="1274" y="1312" width="110" height="8" rx="4" fill="#162033" />
+    <rect x="1274" y="1312" width="80" height="8" rx="4" fill="#34d399" />
+    <g id="node-analog_demod">
+      <rect x="56" y="1338" width="432" height="660" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="57" y="1338" width="430" height="3" rx="1.5" fill="#34d399" opacity="0.85" />
+      <circle cx="80" cy="1366" r="13" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.42)" stroke-width="1" />
+      <g transform="translate(72,1358)" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="8" rx="1.5" /><path d="M5 6L11 2" /><circle cx="6" cy="10" r="1.5" /><path d="M10 9h2M10 11.5h2" /></g>
+      <text x="99" y="1370" class="sans" font-size="12.8" font-weight="700" fill="#f8fafc">Analog Demodulators &amp; HD Radio</text>
+      <rect x="428" y="1356" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="453" y="1369.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+3 plan</text>
+      <rect x="377" y="1356" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="400" y="1369.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">4 live</text>
+      <line x1="68" y1="1386" x2="476" y2="1386" stroke="#19253b" stroke-width="1" />
+      <rect x="68" y="1396" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1410" r="3.6" fill="#34d399" />
+      <text x="91" y="1414" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">AM / USB / LSB Custom Edges</text>
+      <rect x="418" y="1401" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="1413.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.39</text>
+      <rect x="68" y="1431" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1445" r="3.6" fill="#34d399" />
+      <text x="91" y="1449" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">WFM Stereo PLL &amp; RDS / RBDS</text>
+      <rect x="418" y="1436" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="1448.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.1.5</text>
+      <rect x="68" y="1466" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1480" r="3.6" fill="#34d399" />
+      <text x="91" y="1484" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">HD Radio (nrsc5 HD1–HD4)</text>
+      <rect x="418" y="1471" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="1483.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.42</text>
+      <rect x="68" y="1501" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="1515" r="3.6" fill="#34d399" />
+      <text x="91" y="1519" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Wide USB (12 kHz IF for DRM)</text>
+      <rect x="418" y="1506" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="1518.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.27</text>
+      <rect x="68" y="1536" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="1550" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="1554" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Synchronous AM (Carrier PLL)</text>
+      <rect x="412" y="1541" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="441" y="1553.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="68" y="1571" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="1585" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="1589" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">CTCSS Tone Squelch</text>
+      <rect x="412" y="1576" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="441" y="1588.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="68" y="1606" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="1620" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="1624" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">HD Album Art, Maps &amp; AM HD</text>
+      <rect x="412" y="1611" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="441" y="1623.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+    <g id="node-digital_decoders">
+      <rect x="504" y="1338" width="432" height="660" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="505" y="1338" width="430" height="3" rx="1.5" fill="#a78bfa" opacity="0.85" />
+      <circle cx="528" cy="1366" r="13" fill="rgba(167,139,250,0.12)" stroke="rgba(167,139,250,0.42)" stroke-width="1" />
+      <g transform="translate(520,1358)" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8" height="8" rx="1.2" /><path d="M6 1v3M10 1v3M6 12v3M10 12v3M1 6h3M1 10h3M12 6h3M12 10h3" /></g>
+      <text x="547" y="1370" class="sans" font-size="12.8" font-weight="700" fill="#f8fafc">Digital Voice &amp; Data Decoders</text>
+      <rect x="876" y="1356" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="901" y="1369.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+5 plan</text>
+      <rect x="825" y="1356" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="848" y="1369.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">12 live</text>
+      <line x1="516" y1="1386" x2="924" y2="1386" stroke="#19253b" stroke-width="1" />
+      <rect x="516" y="1396" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1410" r="3.6" fill="#34d399" />
+      <text x="539" y="1414" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">APCO P25 Ph1/Ph2 + LSM Trunking</text>
+      <rect x="866" y="1401" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1413.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.9</text>
+      <rect x="516" y="1431" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1445" r="3.6" fill="#34d399" />
+      <text x="539" y="1449" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">P25 Auto Modulation &amp; Auto-follow CC</text>
+      <rect x="866" y="1436" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1448.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.74</text>
+      <rect x="516" y="1466" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1480" r="3.6" fill="#34d399" />
+      <text x="539" y="1484" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">DMR Tier II &amp; YSF C4FM</text>
+      <rect x="866" y="1471" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1483.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.37</text>
+      <rect x="516" y="1501" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1515" r="3.6" fill="#34d399" />
+      <text x="539" y="1519" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">D-Star DV, NXDN &amp; ETSI TETRA</text>
+      <rect x="866" y="1506" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1518.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.22</text>
+      <rect x="516" y="1536" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1550" r="3.6" fill="#34d399" />
+      <text x="539" y="1554" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">CW Morse &amp; POCSAG Pagers</text>
+      <rect x="866" y="1541" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1553.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.13</text>
+      <rect x="516" y="1571" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1585" r="3.6" fill="#34d399" />
+      <text x="539" y="1589" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Viterbi CW Decoder (Fast / Viterbi swi…</text>
+      <rect x="866" y="1576" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1588.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.82</text>
+      <rect x="516" y="1606" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1620" r="3.6" fill="#34d399" />
+      <text x="539" y="1624" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">SSTV &amp; WEFAX Pictures</text>
+      <rect x="866" y="1611" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1623.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.96</text>
+      <rect x="516" y="1641" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1655" r="3.6" fill="#34d399" />
+      <text x="539" y="1659" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Decoder Text: Bigger Text &amp; Own Windows</text>
+      <rect x="866" y="1646" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1658.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.79</text>
+      <rect x="516" y="1676" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1690" r="3.6" fill="#34d399" />
+      <text x="539" y="1694" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">FT8 / FT4, WSPR &amp; Weak-Signal Modes +…</text>
+      <rect x="866" y="1681" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1693.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.86</text>
+      <rect x="516" y="1711" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1725" r="3.6" fill="#34d399" />
+      <text x="539" y="1729" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">FreeDV HF Digital Voice (RADE + Codec…</text>
+      <rect x="866" y="1716" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1728.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.65</text>
+      <rect x="516" y="1746" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1760" r="3.6" fill="#34d399" />
+      <text x="539" y="1764" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">M17 Digital Voice (Codec 2)</text>
+      <rect x="866" y="1751" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1763.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.76</text>
+      <rect x="516" y="1781" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="1795" r="3.6" fill="#34d399" />
+      <text x="539" y="1799" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Signal Identifier (Auto-ID + HF 2-FSK)</text>
+      <rect x="866" y="1786" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="1798.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.94</text>
+      <rect x="516" y="1816" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="1830" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="1834" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">RadioID Lookup &amp; DMR Talker Alias</text>
+      <rect x="860" y="1821" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="1833.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="516" y="1851" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="1865" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="1869" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Built-in DRM30 (xHE-AAC)</text>
+      <rect x="860" y="1856" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="1868.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="516" y="1886" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="1900" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="1904" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">ACARS, VDL2, HFDL, FLEX &amp; ADS-B</text>
+      <rect x="860" y="1891" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="1903.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="516" y="1921" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="1935" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="1939" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">RTTY, PSK31 &amp; MSK144</text>
+      <rect x="860" y="1926" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="1938.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="516" y="1956" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="1970" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="1974" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">mbelib-neo Bad-Frame &amp; DVSI Dongle</text>
+      <rect x="860" y="1961" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="1973.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+    <g id="node-audio_dsp">
+      <rect x="952" y="1338" width="432" height="660" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="953" y="1338" width="430" height="3" rx="1.5" fill="#34d399" opacity="0.85" />
+      <circle cx="976" cy="1366" r="13" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.42)" stroke-width="1" />
+      <g transform="translate(968,1358)" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h3l4-3v10l-4-3H2z" /><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6 6 0 0 1 0 9" /></g>
+      <text x="995" y="1370" class="sans" font-size="12.8" font-weight="700" fill="#f8fafc">Noise Filter, Squelch &amp; Audio Out</text>
+      <rect x="1328" y="1356" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="1351" y="1369.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">5 live</text>
+      <line x1="964" y1="1386" x2="1372" y2="1386" stroke="#19253b" stroke-width="1" />
+      <rect x="964" y="1396" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="1410" r="3.6" fill="#34d399" />
+      <text x="987" y="1414" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">One-Shot Auto Squelch</text>
+      <rect x="1314" y="1401" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="1413.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="964" y="1431" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="1445" r="3.6" fill="#34d399" />
+      <text x="987" y="1449" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Spectral / Wiener / LMS NR</text>
+      <rect x="1314" y="1436" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="1448.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.50</text>
+      <rect x="964" y="1466" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="1480" r="3.6" fill="#34d399" />
+      <text x="987" y="1484" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Smart (RNNoise) &amp; Super (DFN3)</text>
+      <rect x="1314" y="1471" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="1483.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.18</text>
+      <rect x="964" y="1501" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="1515" r="3.6" fill="#34d399" />
+      <text x="987" y="1519" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Noise Blanker &amp; Auto Notch</text>
+      <rect x="1314" y="1506" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="1518.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.50</text>
+      <rect x="964" y="1536" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="1550" r="3.6" fill="#34d399" />
+      <text x="987" y="1554" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Voice Tone &amp; Multi-Device Output</text>
+      <rect x="1314" y="1541" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="1553.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.54</text>
+    </g>
+  </g>
+  <g id="flow-3-to-4">
+    <path d="M 720 2017 C 720 2038, 272 2038, 272 2056" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <path d="M 1168 2017 C 1168 2038, 272 2038, 272 2056" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <path d="M 1168 2017 C 1168 2038, 1168 2038, 1168 2056" fill="none" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <rect x="562" y="2027" width="316" height="22" rx="11" fill="#07101f" stroke="rgba(34,211,238,0.5)" stroke-width="1.2" />
+    <text x="720" y="2041.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#67e8f9">Demodulated Audio · Decoded Voice &amp; Text</text>
+  </g>
+  <g id="stage-4">
+    <rect x="36" y="2060" width="1368" height="409" rx="14" fill="#090f1c" fill-opacity="0.92" stroke="#1b283f" stroke-width="1.3" />
+    <rect x="36" y="2072" width="4" height="385" rx="2" fill="#fbbf24" opacity="0.85" />
+    <circle cx="66" cy="2084" r="13" fill="rgba(251,191,36,0.12)" stroke="rgba(251,191,36,0.42)" stroke-width="1.4" />
+    <text x="66" y="2088" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#fde68a">04</text>
+    <text x="88" y="2088" class="mono" font-size="12.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">INTELLIGENCE, SCHEDULES &amp; I/O</text>
+    <text x="355.4" y="2088" class="sans" font-size="12" fill="#64748b">Local AI transcription, EiBi, memories, recording &amp; CAT</text>
+    <text x="1262" y="2088" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">12/18 LIVE · 67%</text>
+    <rect x="1274" y="2080" width="110" height="8" rx="4" fill="#162033" />
+    <rect x="1274" y="2080" width="73" height="8" rx="4" fill="#fbbf24" />
+    <g id="node-voice_stt">
+      <rect x="56" y="2106" width="432" height="345" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="57" y="2106" width="430" height="3" rx="1.5" fill="#fbbf24" opacity="0.85" />
+      <circle cx="80" cy="2134" r="13" fill="rgba(251,191,36,0.12)" stroke="rgba(251,191,36,0.42)" stroke-width="1" />
+      <g transform="translate(72,2126)" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" /><path d="M3 8a5 5 0 0 0 10 0M8 13v2M5.5 15h5" /></g>
+      <text x="99" y="2138" class="sans" font-size="12.8" font-weight="700" fill="#f8fafc">Voice Transcription &amp; Translation</text>
+      <rect x="428" y="2124" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="453" y="2137.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+2 plan</text>
+      <rect x="377" y="2124" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="400" y="2137.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">6 live</text>
+      <line x1="68" y1="2154" x2="476" y2="2154" stroke="#19253b" stroke-width="1" />
+      <rect x="68" y="2164" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2178" r="3.6" fill="#34d399" />
+      <text x="91" y="2182" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Local Whisper STT (GPU / CPU)</text>
+      <rect x="418" y="2169" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="2181.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.59</text>
+      <rect x="68" y="2199" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2213" r="3.6" fill="#34d399" />
+      <text x="91" y="2217" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Offline Translation (20+ Langs)</text>
+      <rect x="418" y="2204" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="2216.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.60</text>
+      <rect x="68" y="2234" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2248" r="3.6" fill="#34d399" />
+      <text x="91" y="2252" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Continuous Text &amp; Pause Paragraphs</text>
+      <rect x="418" y="2239" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="2251.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="68" y="2269" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2283" r="3.6" fill="#34d399" />
+      <text x="91" y="2287" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Transcription in Its Own Window</text>
+      <rect x="418" y="2274" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="2286.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="68" y="2304" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2318" r="3.6" fill="#34d399" />
+      <text x="91" y="2322" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Auto Language Badge &amp; .txt/.csv</text>
+      <rect x="418" y="2309" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="2321.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="68" y="2339" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2353" r="3.6" fill="#34d399" />
+      <text x="91" y="2357" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Spoken Callsigns → KD2FAB</text>
+      <rect x="418" y="2344" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="444" y="2356.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.64</text>
+      <rect x="68" y="2374" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="2388" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="2392" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Callsign Tags &amp; Speaker Turns</text>
+      <rect x="412" y="2379" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="441" y="2391.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="68" y="2409" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="2423" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="2427" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Saved History &amp; Zero-Python Bundle</text>
+      <rect x="412" y="2414" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="441" y="2426.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+    <g id="node-schedules_mem">
+      <rect x="504" y="2106" width="432" height="345" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="505" y="2106" width="430" height="3" rx="1.5" fill="#e879f9" opacity="0.85" />
+      <circle cx="528" cy="2134" r="13" fill="rgba(232,121,249,0.12)" stroke="rgba(232,121,249,0.42)" stroke-width="1" />
+      <g transform="translate(520,2126)" fill="none" stroke="#f5d0fe" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h8a1 1 0 0 1 1 1V14l-5-3-5 3V3.5a1 1 0 0 1 1-1z" /></g>
+      <text x="547" y="2138" class="sans" font-size="12.8" font-weight="700" fill="#f8fafc">Frequency Manager &amp; EiBi Schedule</text>
+      <rect x="876" y="2124" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="901" y="2137.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+2 plan</text>
+      <rect x="825" y="2124" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="848" y="2137.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">4 live</text>
+      <line x1="516" y1="2154" x2="924" y2="2154" stroke="#19253b" stroke-width="1" />
+      <rect x="516" y="2164" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="2178" r="3.6" fill="#34d399" />
+      <text x="539" y="2182" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Frequency Manager &amp; Marks</text>
+      <rect x="866" y="2169" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="2181.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.46</text>
+      <rect x="516" y="2199" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="2213" r="3.6" fill="#34d399" />
+      <text x="539" y="2217" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">SDR-Console XML Banks Sync</text>
+      <rect x="866" y="2204" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="2216.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.55</text>
+      <rect x="516" y="2234" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="2248" r="3.6" fill="#34d399" />
+      <text x="539" y="2252" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Shortwave Schedule (EiBi)</text>
+      <rect x="866" y="2239" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="2251.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="516" y="2269" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="528" cy="2283" r="3.6" fill="#34d399" />
+      <text x="539" y="2287" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Band Plan Presets</text>
+      <rect x="866" y="2274" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="892" y="2286.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.40</text>
+      <rect x="516" y="2304" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="2318" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="2322" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Memory Scanner &amp; Load Meter</text>
+      <rect x="860" y="2309" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="2321.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="516" y="2339" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="528" cy="2353" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="539" y="2357" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Propagation Hints, HFCC &amp; DX Cluster</text>
+      <rect x="860" y="2344" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="889" y="2356.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+    <g id="node-record_cat">
+      <rect x="952" y="2106" width="432" height="345" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="953" y="2106" width="430" height="3" rx="1.5" fill="#fbbf24" opacity="0.85" />
+      <circle cx="976" cy="2134" r="13" fill="rgba(251,191,36,0.12)" stroke="rgba(251,191,36,0.42)" stroke-width="1" />
+      <g transform="translate(968,2126)" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="5" rx="1.2" /><path d="M3.5 9L5 3.5h6L12.5 9" /><circle cx="11" cy="11.5" r="0.8" fill="#fde68a" /></g>
+      <text x="995" y="2138" class="sans" font-size="12.8" font-weight="700" fill="#f8fafc">Recording &amp; External CAT Control</text>
+      <rect x="1324" y="2124" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="1349" y="2137.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+2 plan</text>
+      <rect x="1273" y="2124" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="1296" y="2137.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">2 live</text>
+      <line x1="964" y1="2154" x2="1372" y2="2154" stroke="#19253b" stroke-width="1" />
+      <rect x="964" y="2164" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="2178" r="3.6" fill="#34d399" />
+      <text x="987" y="2182" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Audio MP3, Baseband WAV &amp; Screen MP4</text>
+      <rect x="1314" y="2169" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2181.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.32</text>
+      <rect x="964" y="2199" width="408" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="976" cy="2213" r="3.6" fill="#34d399" />
+      <text x="987" y="2217" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">CAT Control (TS-2000 &amp; rigctld)</text>
+      <rect x="1314" y="2204" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2216.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.31</text>
+      <rect x="964" y="2234" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="976" cy="2248" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="987" y="2252" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Scheduled Recordings</text>
+      <rect x="1308" y="2239" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="2251.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="964" y="2269" width="408" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="976" cy="2283" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="987" y="2287" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">CAT S-Meter, Passband &amp; Offline CAT</text>
+      <rect x="1308" y="2274" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="2286.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+  </g>
+  <g id="flow-4-to-5">
+    <path d="M 272 2470 C 272 2491, 720 2491, 720 2509" fill="none" stroke="#818cf8" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowIndigo)" />
+    <path d="M 720 2470 C 720 2491, 720 2491, 720 2509" fill="none" stroke="#818cf8" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowIndigo)" />
+    <path d="M 1168 2470 C 1168 2491, 720 2491, 720 2509" fill="none" stroke="#818cf8" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowIndigo)" />
+    <rect x="554.8" y="2480" width="330.40000000000003" height="22" rx="11" fill="#07101f" stroke="rgba(129,140,248,0.55)" stroke-width="1.2" />
+    <text x="720" y="2494.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#c7d2fe">Logs · Transcripts · Memories · Recordings</text>
+  </g>
+  <g id="stage-5">
+    <rect x="36" y="2513" width="1368" height="374" rx="14" fill="#090f1c" fill-opacity="0.92" stroke="#1b283f" stroke-width="1.3" />
+    <rect x="36" y="2525" width="4" height="350" rx="2" fill="#818cf8" opacity="0.85" />
+    <circle cx="66" cy="2537" r="13" fill="rgba(129,140,248,0.12)" stroke="rgba(129,140,248,0.42)" stroke-width="1.4" />
+    <text x="66" y="2541" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#c7d2fe">05</text>
+    <text x="88" y="2541" class="mono" font-size="12.5" font-weight="800" fill="#f1f5f9" letter-spacing="0.8">PLATFORM &amp; NEXT HORIZONS</text>
+    <text x="312.4" y="2541" class="sans" font-size="12" fill="#64748b">Themes, desktop builds, satellites &amp; Phase 2 native app</text>
+    <text x="1262" y="2541" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94a3b8">8/13 LIVE · 62%</text>
+    <rect x="1274" y="2533" width="110" height="8" rx="4" fill="#162033" />
+    <rect x="1274" y="2533" width="68" height="8" rx="4" fill="#818cf8" />
+    <g id="node-platform_roadmap">
+      <rect x="56" y="2559" width="1328" height="310" rx="11" fill="#0d1525" stroke="#1f2e47" stroke-width="1.2" />
+      <rect x="57" y="2559" width="1326" height="3" rx="1.5" fill="#818cf8" opacity="0.85" />
+      <circle cx="80" cy="2587" r="13" fill="rgba(129,140,248,0.12)" stroke="rgba(129,140,248,0.42)" stroke-width="1" />
+      <g transform="translate(72,2579)" fill="none" stroke="#c7d2fe" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l1.6 4.4L14 7.5l-4.4 1.6L8 13.5l-1.6-4.4L2 7.5l4.4-1.6z" /></g>
+      <text x="99" y="2591" class="sans" font-size="14" font-weight="700" fill="#f8fafc">Platform, Settings &amp; Satellites</text>
+      <rect x="1324" y="2577" width="50" height="20" rx="6" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.4)" />
+      <text x="1349" y="2590.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fde68a">+5 plan</text>
+      <rect x="1273" y="2577" width="46" height="20" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+      <text x="1296" y="2590.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">8 live</text>
+      <line x1="68" y1="2607" x2="1372" y2="2607" stroke="#19253b" stroke-width="1" />
+      <rect x="68" y="2617" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2631" r="3.6" fill="#34d399" />
+      <text x="91" y="2635" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">6 Themes, Fonts &amp; Collapsible UI</text>
+      <rect x="657" y="2622" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="2634.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.61</text>
+      <rect x="725" y="2617" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="2631" r="3.6" fill="#34d399" />
+      <text x="748" y="2635" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Settings Export / Import JSON</text>
+      <rect x="1314" y="2622" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2634.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.52</text>
+      <rect x="68" y="2652" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2666" r="3.6" fill="#34d399" />
+      <text x="91" y="2670" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">In-App User Guide (F1) &amp; Auto Releases</text>
+      <rect x="657" y="2657" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="2669.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.49</text>
+      <rect x="725" y="2652" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="2666" r="3.6" fill="#34d399" />
+      <text x="748" y="2670" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Licence &amp; Credits</text>
+      <rect x="1314" y="2657" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2669.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.75</text>
+      <rect x="68" y="2687" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2701" r="3.6" fill="#34d399" />
+      <text x="91" y="2705" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Windows Desktop App (Electron)</text>
+      <rect x="657" y="2692" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="2704.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.62</text>
+      <rect x="725" y="2687" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="2701" r="3.6" fill="#34d399" />
+      <text x="748" y="2705" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Friendly Error Pop-Up &amp; Technical Log</text>
+      <rect x="1314" y="2692" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2704.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.63</text>
+      <rect x="68" y="2722" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="2736" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="2740" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">LAN &amp; Remote Network Access</text>
+      <rect x="651" y="2727" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="680" y="2739.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="725" y="2722" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="737" cy="2736" r="3.6" fill="#34d399" />
+      <text x="748" y="2740" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Multi-Monitor Pop-Out Windows</text>
+      <rect x="1314" y="2727" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="1340" y="2739.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.98</text>
+      <rect x="68" y="2757" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="2771" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="2775" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Satellites Tab (TLE, Doppler, LRPT)</text>
+      <rect x="651" y="2762" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="680" y="2774.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="725" y="2757" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="737" cy="2771" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="748" y="2775" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Saved Workspace Layouts</text>
+      <rect x="1308" y="2762" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="2774.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="68" y="2792" width="647" height="28" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+      <circle cx="80" cy="2806" r="3.6" fill="#34d399" />
+      <text x="91" y="2810" class="sans" font-size="11.5" font-weight="500" fill="#e2e8f0">Linux Desktop App (AppImage / .deb)</text>
+      <rect x="657" y="2797" width="52" height="18" rx="4" fill="rgba(15,23,42,0.85)" />
+      <text x="683" y="2809.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6ee7b7">v0.2.83</text>
+      <rect x="725" y="2792" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="737" cy="2806" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="748" y="2810" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">macOS Build, Signing &amp; Auto-Update</text>
+      <rect x="1308" y="2797" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="1337" y="2809.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+      <rect x="68" y="2827" width="647" height="28" rx="6" fill="rgba(251,191,36,0.07)" stroke="rgba(251,191,36,0.34)" stroke-width="1" stroke-dasharray="4 2.5" />
+      <circle cx="80" cy="2841" r="3.6" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4" />
+      <text x="91" y="2845" class="sans" font-size="11.5" font-weight="600" fill="#fef3c7">Phase 2 Native Desktop App</text>
+      <rect x="651" y="2832" width="58" height="18" rx="4" fill="rgba(251,191,36,0.16)" />
+      <text x="680" y="2844.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fbbf24">PLANNED</text>
+    </g>
+  </g>
+  <g id="horizon-waves">
+    <rect x="36" y="2909" width="1368" height="148" rx="14" fill="#0a1120" stroke="#22324d" stroke-width="1.3" />
+    <text x="56" y="2934" class="mono" font-size="12" font-weight="800" fill="#fde68a" letter-spacing="0.9">UPCOMING MILESTONE WAVES · EASIEST TO MOST AMBITIOUS</text>
+    <text x="1384" y="2934" text-anchor="end" class="sans" font-size="11.5" fill="#64748b">Synced with OPEN-ITEMS.md · Planned Modes &amp; Future Backlog</text>
+    <rect x="56" y="2947" width="314" height="96" rx="9" fill="#0d1628" stroke="rgba(52,211,153,0.42)" stroke-width="1.1" />
+    <rect x="66" y="2956" width="62" height="17" rx="4" fill="rgba(52,211,153,0.12)" />
+    <text x="97" y="2968" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#6ee7b7">WAVE 1</text>
+    <text x="136" y="2968" class="mono" font-size="10.5" font-weight="700" fill="#cbd5e1">QUICK WINS</text>
+    <circle cx="72" cy="2984.5" r="2.2" fill="#34d399" />
+    <text x="80" y="2988" class="sans" font-size="11" fill="#cbd5e1">RadioID Callsign Lookup</text>
+    <circle cx="72" cy="3000" r="2.2" fill="#34d399" />
+    <text x="80" y="3003.5" class="sans" font-size="11" fill="#cbd5e1">DMR Talker Alias (OTA)</text>
+    <circle cx="72" cy="3015.5" r="2.2" fill="#34d399" />
+    <text x="80" y="3019" class="sans" font-size="11" fill="#cbd5e1">mbelib-neo Bad-Frame Polish</text>
+    <circle cx="72" cy="3031" r="2.2" fill="#34d399" />
+    <text x="80" y="3034.5" class="sans" font-size="11" fill="#cbd5e1">ACARS VHF Airband</text>
+    <line x1="373" y1="2995" x2="389" y2="2995" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+    <rect x="394" y="2947" width="314" height="96" rx="9" fill="#0d1628" stroke="rgba(34,211,238,0.42)" stroke-width="1.1" />
+    <rect x="404" y="2956" width="62" height="17" rx="4" fill="rgba(34,211,238,0.12)" />
+    <text x="435" y="2968" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#67e8f9">WAVE 2</text>
+    <text x="474" y="2968" class="mono" font-size="10.5" font-weight="700" fill="#cbd5e1">NEW DECODERS</text>
+    <circle cx="410" cy="2984.5" r="2.2" fill="#22d3ee" />
+    <text x="418" y="2988" class="sans" font-size="11" fill="#cbd5e1">M17 Voice (Codec 2)</text>
+    <circle cx="410" cy="3000" r="2.2" fill="#22d3ee" />
+    <text x="418" y="3003.5" class="sans" font-size="11" fill="#cbd5e1">FLEX Pagers (929–932 MHz)</text>
+    <circle cx="410" cy="3015.5" r="2.2" fill="#22d3ee" />
+    <text x="418" y="3019" class="sans" font-size="11" fill="#cbd5e1">RTTY &amp; PSK31 Text Modes</text>
+    <circle cx="410" cy="3031" r="2.2" fill="#22d3ee" />
+    <text x="418" y="3034.5" class="sans" font-size="11" fill="#cbd5e1">ADS-B / Mode S 1090 MHz</text>
+    <line x1="711" y1="2995" x2="727" y2="2995" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+    <rect x="732" y="2947" width="314" height="96" rx="9" fill="#0d1628" stroke="rgba(251,191,36,0.42)" stroke-width="1.1" />
+    <rect x="742" y="2956" width="62" height="17" rx="4" fill="rgba(251,191,36,0.12)" />
+    <text x="773" y="2968" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#fde68a">WAVE 3</text>
+    <text x="812" y="2968" class="mono" font-size="10.5" font-weight="700" fill="#cbd5e1">DEEP HF DSP</text>
+    <circle cx="748" cy="2984.5" r="2.2" fill="#fbbf24" />
+    <text x="756" y="2988" class="sans" font-size="11" fill="#cbd5e1">Built-in FT8 / FT4 &amp; WSPR</text>
+    <circle cx="748" cy="3000" r="2.2" fill="#fbbf24" />
+    <text x="756" y="3003.5" class="sans" font-size="11" fill="#cbd5e1">VDL Mode 2 &amp; HFDL Air</text>
+    <circle cx="748" cy="3015.5" r="2.2" fill="#fbbf24" />
+    <text x="756" y="3019" class="sans" font-size="11" fill="#cbd5e1">Built-in DRM30 (xHE-AAC)</text>
+    <circle cx="748" cy="3031" r="2.2" fill="#fbbf24" />
+    <text x="756" y="3034.5" class="sans" font-size="11" fill="#cbd5e1">Synchronous AM &amp; CTCSS</text>
+    <line x1="1049" y1="2995" x2="1065" y2="2995" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+    <rect x="1070" y="2947" width="314" height="96" rx="9" fill="#0d1628" stroke="rgba(129,140,248,0.42)" stroke-width="1.1" />
+    <rect x="1080" y="2956" width="62" height="17" rx="4" fill="rgba(129,140,248,0.12)" />
+    <text x="1111" y="2968" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#c7d2fe">WAVE 4</text>
+    <text x="1150" y="2968" class="mono" font-size="10.5" font-weight="700" fill="#cbd5e1">MAJOR HORIZONS</text>
+    <circle cx="1086" cy="2984.5" r="2.2" fill="#818cf8" />
+    <text x="1094" y="2988" class="sans" font-size="11" fill="#cbd5e1">Satellites Tab (TLE + Doppler)</text>
+    <circle cx="1086" cy="3000" r="2.2" fill="#818cf8" />
+    <text x="1094" y="3003.5" class="sans" font-size="11" fill="#cbd5e1">Meteor-M LRPT &amp; ISS SSTV</text>
+    <circle cx="1086" cy="3015.5" r="2.2" fill="#818cf8" />
+    <text x="1094" y="3019" class="sans" font-size="11" fill="#cbd5e1">Linux / macOS + Auto-Update</text>
+    <circle cx="1086" cy="3031" r="2.2" fill="#818cf8" />
+    <text x="1094" y="3034.5" class="sans" font-size="11" fill="#cbd5e1">Phase 2 Native Desktop App</text>
+  </g>
+  <g id="footer">
+    <rect x="36" y="3079" width="1368" height="44" rx="10" fill="#070d19" stroke="#182438" />
+    <text x="54" y="3105" class="mono" font-size="11" fill="#64748b">Source of truth: src/data/roadmapData.ts · Regenerate with: npm run gen:roadmap · Interactive view inside app: Settings → Roadmap</text>
+    <text x="1386" y="3105" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">SDRME_SDR v0.2.98-alpha · Updated 2026-12-23</text>
+  </g>
+</svg>

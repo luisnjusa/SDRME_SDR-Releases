@@ -1,0 +1,6 @@
+# Python packages for the RSP1A bridge (bridge/rsp1a_ws_bridge.py). Install once with:
+#   pip install -r bridge/requirements.txt
+# The Windows installer (v0.2.36-alpha and later) bundles these, so app users need no Python at all.
+websockets>=12
+numpy>=1.26
+pyserial>=3.5

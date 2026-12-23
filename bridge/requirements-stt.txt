@@ -1,0 +1,9 @@
+# Optional: Voice Transcription (v0.2.59-alpha; multi-language offline translation added v0.2.60-alpha),
+# the local Whisper engine bridge/stt_server.py. Install once with:
+#   pip install -r bridge/requirements-stt.txt
+# The Whisper model (default "small", ~480 MB) downloads on first use into %LOCALAPPDATA%\SDRME_SDR\whisper-models.
+# Offline translation models (e.g. English -> Portuguese, ~40 MB) download once into %LOCALAPPDATA%\SDRME_SDR\translate-models.
+# NVIDIA GPU (optional, much faster): also  pip install nvidia-cublas-cu12 nvidia-cudnn-cu12==9.*
+# [2026-12-13T23:25:00Z] Added sentencepiece>=0.2.1 for offline CTranslate2 translation to Portuguese and other languages.
+faster-whisper>=1.1
+sentencepiece>=0.2.1

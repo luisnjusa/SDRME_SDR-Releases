@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-label="Annotated map of the five main areas of the SDRMe Spectrum screen">
+  <defs>
+    <linearGradient id="wf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1f4a"/>
+      <stop offset="22%" stop-color="#0d3b7a"/>
+      <stop offset="25%" stop-color="#facc15"/>
+      <stop offset="28%" stop-color="#0d3b7a"/>
+      <stop offset="52%" stop-color="#0b1f4a"/>
+      <stop offset="56%" stop-color="#fb923c"/>
+      <stop offset="60%" stop-color="#ef4444"/>
+      <stop offset="63%" stop-color="#0d3b7a"/>
+      <stop offset="82%" stop-color="#0b1f4a"/>
+      <stop offset="85%" stop-color="#38bdf8"/>
+      <stop offset="88%" stop-color="#0b1f4a"/>
+      <stop offset="100%" stop-color="#0b1f4a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="430" rx="14" fill="#0b1120" stroke="#334155" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Map of the Screen — Where Everything Lives</text>
+  <text x="24" y="48" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">The app is arranged like a real radio receiver: controls on the left, dial on top, live airwaves in the center.</text>
+
+  <!-- App wireframe canvas -->
+  <g transform="translate(24,62)">
+    <rect width="600" height="346" rx="8" fill="#06090f" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Zone 1: Top bar -->
+    <rect x="4" y="4" width="592" height="28" rx="4" fill="#111827" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="14" y="22" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#e2e8f0">SDRMe Spectrum</text>
+    <text x="200" y="22" font-family="Segoe UI, sans-serif" font-size="10" fill="#94a3b8">Frequency Manager ▾   SW Schedule</text>
+    <rect x="470" y="9" width="48" height="18" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="494" y="21" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#cbd5e1">Settings</text>
+    <circle cx="122" cy="18" r="10" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+    <text x="122" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">1</text>
+
+    <!-- Zone 2: Left Control Rack -->
+    <rect x="4" y="36" width="132" height="306" rx="4" fill="#0f172a" stroke="#a855f7" stroke-width="1.3"/>
+    <rect x="10" y="44" width="120" height="44" rx="4" fill="#1e293b"/>
+    <text x="18" y="60" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#c4b5fd">SIGNAL SOURCE</text>
+    <text x="18" y="75" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">SDR Live · I/Q WAV</text>
+    <rect x="10" y="94" width="120" height="52" rx="4" fill="#1e293b"/>
+    <text x="18" y="110" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#c4b5fd">DEMODULATOR</text>
+    <text x="18" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">Modes, Filter, AGC</text>
+    <text x="18" y="138" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">Squelch, AFC</text>
+    <rect x="10" y="152" width="120" height="44" rx="4" fill="#1e293b"/>
+    <text x="18" y="168" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#c4b5fd">NOISE FILTER</text>
+    <text x="18" y="183" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">NR, AI Voice, NB, Notch</text>
+    <rect x="10" y="202" width="120" height="36" rx="4" fill="#1e293b"/>
+    <text x="18" y="224" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#c4b5fd">AUDIO &amp; RECORDING</text>
+    <rect x="10" y="244" width="120" height="36" rx="4" fill="#1e293b"/>
+    <text x="18" y="266" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#c4b5fd">CAT CONTROL</text>
+    <circle cx="118" cy="322" r="10" fill="#9333ea" stroke="#fff" stroke-width="1.5"/>
+    <text x="118" y="326" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">2</text>
+
+    <!-- Zone 3: VFO Faceplate -->
+    <rect x="140" y="36" width="456" height="72" rx="4" fill="#111827" stroke="#f59e0b" stroke-width="1.4"/>
+    <!-- Amber VFO readout -->
+    <rect x="148" y="42" width="126" height="34" rx="4" fill="#f59e0b"/>
+    <text x="211" y="64" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#111827">14.074.000</text>
+    <!-- Mode pills + FT8/FT4 pill -->
+    <rect x="148" y="80" width="126" height="10" rx="3" fill="#1e293b" stroke="#475569"/>
+    <rect x="148" y="93" width="44" height="10" rx="3" fill="#78350f" stroke="#f59e0b"/>
+    <text x="170" y="101" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#fde68a">FT8/FT4</text>
+    <!-- Knobs -->
+    <circle cx="305" cy="64" r="16" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="338" cy="64" r="11" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+    <!-- S-Meter -->
+    <rect x="362" y="44" width="96" height="44" rx="4" fill="#b45309" stroke="#fbbf24"/>
+    <path d="M372,78 A38,38 0 0,1 448,78" fill="none" stroke="#fef3c7" stroke-width="1.5"/>
+    <line x1="410" y1="84" x2="432" y2="54" stroke="#111827" stroke-width="2"/>
+    <!-- Step & 2-row Bands -->
+    <rect x="466" y="44" width="122" height="16" rx="3" fill="#1e293b"/>
+    <text x="527" y="55" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#94a3b8">STEP 10Hz .. 100kHz</text>
+    <rect x="466" y="64" width="122" height="34" rx="3" fill="#1e293b"/>
+    <text x="527" y="79" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#fde68a">BAND (20 presets)</text>
+    <text x="527" y="92" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#94a3b8">LW · MW · HF · FM · VHF</text>
+    <circle cx="290" cy="96" r="10" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+    <text x="290" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">3</text>
+
+    <!-- Zone 4: Spectrum & Waterfall -->
+    <rect x="140" y="112" width="456" height="156" rx="4" fill="#060d1f" stroke="#10b981" stroke-width="1.4"/>
+    <!-- Spectrum line -->
+    <polyline points="146,174 185,172 220,173 248,136 262,171 310,174 360,170 388,128 408,130 422,172 480,174 510,150 524,173 558,174" fill="none" stroke="#4ade80" stroke-width="1.8"/>
+    <!-- Passband highlight + VFO line -->
+    <rect x="380" y="116" width="36" height="148" fill="#f59e0b" fill-opacity="0.18"/>
+    <line x1="398" y1="116" x2="398" y2="264" stroke="#f59e0b" stroke-width="1.5"/>
+    <!-- Waterfall -->
+    <rect x="146" y="182" width="414" height="80" fill="url(#wf)"/>
+    <!-- Right zoom/floor/range rail -->
+    <rect x="564" y="116" width="28" height="146" rx="3" fill="#0f172a" stroke="#334155"/>
+    <text x="578" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#7dd3fc" transform="rotate(-90 578 190)">ZOOM · FLOOR · RANGE</text>
+    <circle cx="164" cy="134" r="10" fill="#059669" stroke="#fff" stroke-width="1.5"/>
+    <text x="164" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">4</text>
+
+    <!-- Zone 5: Bottom Decoders & Audio Scopes -->
+    <rect x="140" y="272" width="456" height="70" rx="4" fill="#0f172a" stroke="#ec4899" stroke-width="1.4"/>
+    <text x="154" y="294" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#f9a8d4">BOTTOM PANELS (FT8 / FT4 · CW · POCSAG · VOICE TRANSCRIPTION · SCOPES)</text>
+    <text x="154" y="312" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#cbd5e1">Pinned cleanly inside your screen — never forces page scrolling.</text>
+    <text x="154" y="328" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#94a3b8">Click Detach on any text panel to float and drag it freely over the screen.</text>
+    <circle cx="576" cy="322" r="10" fill="#db2777" stroke="#fff" stroke-width="1.5"/>
+    <text x="576" y="326" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">5</text>
+  </g>
+
+  <!-- Right Legend -->
+  <g transform="translate(642,66)" font-family="Segoe UI, system-ui, sans-serif">
+    <g transform="translate(0,0)">
+      <circle cx="12" cy="12" r="11" fill="#0284c7"/>
+      <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+      <text x="30" y="11" font-size="12.5" font-weight="700" fill="#f8fafc">Top Bar</text>
+      <text x="30" y="27" font-size="11" fill="#94a3b8">Hide left panel (Ctrl+B), Saved</text>
+      <text x="30" y="42" font-size="11" fill="#94a3b8">Stations, SW Schedule, Settings &amp; Audio.</text>
+    </g>
+
+    <g transform="translate(0,66)">
+      <circle cx="12" cy="12" r="11" fill="#9333ea"/>
+      <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+      <text x="30" y="11" font-size="12.5" font-weight="700" fill="#f8fafc">Left Control Rack</text>
+      <text x="30" y="27" font-size="11" fill="#94a3b8">Connect your radio, tune gains, pick</text>
+      <text x="30" y="42" font-size="11" fill="#94a3b8">noise filters, speakers &amp; recordings.</text>
+    </g>
+
+    <g transform="translate(0,132)">
+      <circle cx="12" cy="12" r="11" fill="#d97706"/>
+      <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+      <text x="30" y="11" font-size="12.5" font-weight="700" fill="#f8fafc">Radio Faceplate</text>
+      <text x="30" y="27" font-size="11" fill="#94a3b8">Big frequency digits, Ctrl+Z history,</text>
+      <text x="30" y="42" font-size="11" fill="#94a3b8">Mode &amp; FT8 pills, Knobs, S-Meter &amp; Bands.</text>
+    </g>
+
+    <g transform="translate(0,198)">
+      <circle cx="12" cy="12" r="11" fill="#059669"/>
+      <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+      <text x="30" y="11" font-size="12.5" font-weight="700" fill="#f8fafc">Spectrum &amp; Waterfall</text>
+      <text x="30" y="27" font-size="11" fill="#94a3b8">See every signal on the band at once.</text>
+      <text x="30" y="42" font-size="11" fill="#94a3b8">Click any peak to tune; scroll to zoom.</text>
+    </g>
+
+    <g transform="translate(0,264)">
+      <circle cx="12" cy="12" r="11" fill="#db2777"/>
+      <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+      <text x="30" y="11" font-size="12.5" font-weight="700" fill="#f8fafc">Decoders &amp; Text Panels</text>
+      <text x="30" y="27" font-size="11" fill="#94a3b8">FT8/FT4, Morse (CW), Pagers, Voice</text>
+      <text x="30" y="42" font-size="11" fill="#94a3b8">Transcription &amp; live audio scopes.</text>
+    </g>
+  </g>
+</svg>

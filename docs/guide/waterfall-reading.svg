@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 355" role="img" aria-label="Visual guide to reading radio signal shapes on the spectrum and waterfall">
+  <rect width="920" height="355" rx="14" fill="#0b1120" stroke="#334155" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">How to Spot Signals on the Spectrum &amp; Waterfall</text>
+  <text x="24" y="48" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">The top graph shows signal strength right now. The waterfall below scrolls downward over time — bright lines are stations!</text>
+
+  <!-- Spectrum + Waterfall Frame -->
+  <g transform="translate(24,64)">
+    <!-- Spectrum top pane -->
+    <rect width="872" height="105" rx="6" fill="#060c18" stroke="#334155"/>
+    <!-- Grid lines -->
+    <line x1="0" y1="30" x2="872" y2="30" stroke="#1e293b" stroke-dasharray="4 4"/>
+    <line x1="0" y1="60" x2="872" y2="60" stroke="#1e293b" stroke-dasharray="4 4"/>
+    <line x1="0" y1="88" x2="872" y2="88" stroke="#1e293b" stroke-dasharray="4 4"/>
+
+    <!-- Shaded passband on SSB example -->
+    <rect x="275" y="4" width="60" height="225" fill="#f59e0b" fill-opacity="0.16"/>
+    <line x1="275" y1="4" x2="275" y2="229" stroke="#fbbf24" stroke-width="2"/>
+    <line x1="335" y1="4" x2="335" y2="229" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- Spectrum trace with 5 distinct shapes -->
+    <path d="M 8,86 L 52,85 L 62,64 L 78,60 L 92,16 L 106,60 L 122,64 L 132,85
+             L 230,86 L 268,85 L 280,55 L 292,42 L 305,58 L 318,38 L 330,62 L 340,85
+             L 415,86 L 444,85 L 449,24 L 454,85
+             L 535,86 L 560,85 L 566,46 L 575,54 L 584,40 L 593,52 L 604,44 L 615,50 L 624,42 L 636,52 L 644,85
+             L 720,86 L 732,32 L 750,28 L 770,30 L 795,28 L 818,32 L 832,85 L 866,86"
+          fill="none" stroke="#4ade80" stroke-width="2.1" stroke-linejoin="round"/>
+
+    <!-- Waterfall bottom pane -->
+    <rect y="109" width="872" height="120" rx="6" fill="#081a3d" stroke="#334155"/>
+
+    <!-- 1. AM Broadcast waterfall: bright steady center + symmetric sidebands -->
+    <rect x="64" y="111" width="56" height="116" fill="#0284c7" fill-opacity="0.45"/>
+    <rect x="89" y="111" width="6" height="116" fill="#fde047"/>
+    <rect x="74" y="118" width="10" height="18" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="100" y="118" width="10" height="18" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="70" y="152" width="14" height="24" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="100" y="152" width="14" height="24" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="76" y="192" width="10" height="22" fill="#38bdf8" fill-opacity="0.6"/>
+    <rect x="98" y="192" width="10" height="22" fill="#38bdf8" fill-opacity="0.6"/>
+
+    <!-- 2. SSB Voice waterfall: wavy one-sided speech blobs -->
+    <g fill="#fb923c" fill-opacity="0.78">
+      <rect x="282" y="118" width="44" height="12" rx="4"/>
+      <rect x="286" y="136" width="36" height="10" rx="4"/>
+      <rect x="280" y="158" width="48" height="14" rx="4"/>
+      <rect x="288" y="182" width="32" height="12" rx="4"/>
+      <rect x="283" y="202" width="45" height="14" rx="4"/>
+    </g>
+
+    <!-- 3. CW Morse waterfall: bright thin dashed line -->
+    <g fill="#fef08a">
+      <rect x="447" y="114" width="4" height="8"/>
+      <rect x="447" y="126" width="4" height="16"/>
+      <rect x="447" y="146" width="4" height="8"/>
+      <rect x="447" y="160" width="4" height="16"/>
+      <rect x="447" y="180" width="4" height="8"/>
+      <rect x="447" y="192" width="4" height="8"/>
+      <rect x="447" y="206" width="4" height="16"/>
+    </g>
+
+    <!-- 4. FT8 / FT4 waterfall: tidy 15-second horizontal slots -->
+    <g>
+      <rect x="564" y="115" width="76" height="22" rx="2" fill="#22c55e" fill-opacity="0.28" stroke="#4ade80" stroke-opacity="0.6"/>
+      <rect x="570" y="117" width="8" height="18" fill="#fde047"/>
+      <rect x="590" y="117" width="8" height="18" fill="#fb923c"/>
+      <rect x="616" y="117" width="8" height="18" fill="#facc15"/>
+
+      <rect x="564" y="145" width="76" height="22" rx="2" fill="#22c55e" fill-opacity="0.28" stroke="#4ade80" stroke-opacity="0.6"/>
+      <rect x="578" y="147" width="8" height="18" fill="#fb923c"/>
+      <rect x="602" y="147" width="8" height="18" fill="#fde047"/>
+      <rect x="626" y="147" width="8" height="18" fill="#facc15"/>
+
+      <rect x="564" y="175" width="76" height="22" rx="2" fill="#22c55e" fill-opacity="0.28" stroke="#4ade80" stroke-opacity="0.6"/>
+      <rect x="568" y="177" width="8" height="18" fill="#fde047"/>
+      <rect x="594" y="177" width="8" height="18" fill="#facc15"/>
+      <rect x="618" y="177" width="8" height="18" fill="#fb923c"/>
+    </g>
+
+    <!-- 5. Wide FM / Digital column -->
+    <rect x="734" y="111" width="96" height="116" fill="#ef4444" fill-opacity="0.72"/>
+    <rect x="748" y="111" width="68" height="116" fill="#facc15" fill-opacity="0.55"/>
+
+    <!-- VFO / Passband badge -->
+    <rect x="266" y="6" width="128" height="20" rx="4" fill="#78350f" stroke="#fbbf24"/>
+    <text x="330" y="19" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#fef3c7">VFO Line + Filter Width</text>
+  </g>
+
+  <!-- 5 Bottom Labels -->
+  <g transform="translate(24,308)" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+    <g transform="translate(92,0)">
+      <text y="0" font-size="12" font-weight="700" fill="#fde047">AM Radio</text>
+      <text y="16" font-size="10.5" fill="#94a3b8">Bright center line +</text>
+      <text y="30" font-size="10.5" fill="#94a3b8">even sides (click center)</text>
+    </g>
+    <g transform="translate(306,0)">
+      <text y="0" font-size="12" font-weight="700" fill="#fb923c">SSB Voice (USB / LSB)</text>
+      <text y="16" font-size="10.5" fill="#94a3b8">Wavy speech blobs on</text>
+      <text y="30" font-size="10.5" fill="#94a3b8">one side, no center line</text>
+    </g>
+    <g transform="translate(450,0)">
+      <text y="0" font-size="12" font-weight="700" fill="#fef08a">CW Morse</text>
+      <text y="16" font-size="10.5" fill="#94a3b8">Razor-thin dots &amp;</text>
+      <text y="30" font-size="10.5" fill="#94a3b8">dashes streaking down</text>
+    </g>
+    <g transform="translate(602,0)">
+      <text y="0" font-size="12" font-weight="700" fill="#4ade80">FT8 / FT4</text>
+      <text y="16" font-size="10.5" fill="#94a3b8">Tidy 15-sec blocks</text>
+      <text y="30" font-size="10.5" fill="#94a3b8">stacked in 3 kHz</text>
+    </g>
+    <g transform="translate(782,0)">
+      <text y="0" font-size="12" font-weight="700" fill="#f87171">FM / Digital</text>
+      <text y="16" font-size="10.5" fill="#94a3b8">Wide, solid bright</text>
+      <text y="30" font-size="10.5" fill="#94a3b8">ribbon (click center)</text>
+    </g>
+  </g>
+</svg>
