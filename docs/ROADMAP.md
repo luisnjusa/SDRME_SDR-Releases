@@ -1,10 +1,10 @@
 <!--
 Changelog (UTC):
-- 2026-12-23T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.99-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
+- 2026-12-24T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.100-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.99-alpha` (2026-12-23) · **Progress:** **71 live** / **25 planned** (**74%** across 10 core subsystems)
+**Current version:** `v0.2.100-alpha` (2026-12-24) · **Progress:** **73 live** / **27 planned** (**73%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -25,18 +25,18 @@ flowchart TB
   classDef platNode fill:#151933,stroke:#818cf8,stroke-width:2px,color:#f1f5f9;
 
   subgraph S1["01 · RF FRONT-END"]
-    rf_source["<b>Signal Sources & SDR Hardware</b><br/>14 live · +3 planned"]
+    rf_source["<b>Signal Sources & SDR Hardware</b><br/>14 live · +4 planned"]
   end
 
   subgraph S2["02 · TUNING & SPECTRUM"]
     tuning["<b>VFO, Multi-Receiver & S-Meters</b><br/>10 live · +1 planned"]
-    spectrum["<b>FFT Spectrum, Waterfall & 3D</b><br/>6 live · +2 planned"]
+    spectrum["<b>FFT Spectrum, Waterfall & 3D</b><br/>6 live · +3 planned"]
   end
 
   subgraph S3["03 · DEMODULATION & DSP"]
     analog_demod["<b>Analog Demodulators & HD Radio</b><br/>4 live · +3 planned"]
     digital_decoders["<b>Digital Voice & Data Decoders</b><br/>12 live · +5 planned"]
-    audio_dsp["<b>Noise Filter, Squelch & Audio Out</b><br/>5 live"]
+    audio_dsp["<b>Noise Filter, Squelch & Audio Out</b><br/>7 live"]
   end
 
   subgraph S4["04 · INTELLIGENCE, SCHEDULES & I/O"]
@@ -77,7 +77,7 @@ flowchart TB
 
 ## Stage-by-Stage Capability & Roadmap Matrix
 
-### Stage 1 · RF Front-End (14/17 Live · 82%)
+### Stage 1 · RF Front-End (14/18 Live · 78%)
 *Hardware capture, simulator & baseband I/Q input*
 
 #### Signal Sources & SDR Hardware
@@ -100,9 +100,10 @@ flowchart TB
 | ✅ Live | **RF Sensitivity & Selectivity Tools** | `v0.2.64` | Left panel → Signal Source → RF Front-End Tools | Optimize gain (measures every LNA / tuner gain step, keeps the least gain with the best SNR), wideband noise blanker on the full-rate stream (threshold down to 2.0x extreme since v0.2.70; in the Noise Filter section since v0.2.72), IF AGC setpoint, ADC bits readout, RTL-SDR narrow tuner filter; steep FIR channel filters for CW / NFM / digital, CW narrow decode filter and I/Q notch before demod. |
 | 🟡 Planned | **Combined 1 dB RF Gain Table** | — | Planned · Signal Source | Unified SDRuno / SDR-Console style RF Gain slider in 1 dB steps combining LNA state and IF gain reduction when IF AGC is off. |
 | 🟡 Planned | **Icom IC-R8600 (USB I/Q)** | — | Planned · Signal Source | Use the Icom IC-R8600 as a live source over its I/Q OUT USB port, up to 4.48 MHz wide. Researched only; needs a tester with the radio. |
+| 🟡 Planned | **RX888 MkII** | — | Planned · Signal Source | Use the RX888 MkII through Network SDR (Soapy) first, then directly over USB 3.0: HF up to about 64 MHz, later VHF / UHF. Researched only; needs a tester with the radio. |
 | 🟡 Planned | **Full RSP Family, HackRF & Pluto** | — | Planned · RF Front-End | Remaining SDRplay controls (RSP1B LNA table, RSPduo dual-tuner / diversity mode), plus HackRF and Pluto connected directly by USB. |
 
-### Stage 2 · Tuning & Spectrum (16/19 Live · 84%)
+### Stage 2 · Tuning & Spectrum (16/20 Live · 80%)
 *VFOs, multi-receiver slicing, FFT & 3D waterfall*
 
 #### VFO, Multi-Receiver & S-Meters
@@ -132,9 +133,10 @@ flowchart TB
 | ✅ Live | **Custom Palettes & XML Import** | `v0.2.24` | Spectrum toolbar → Palette / Edit | Built-in palettes plus a live Palette Editor supporting SDR-Console XML import/export, automatically tinting the FFT trace and AF scopes. |
 | ✅ Live | **Audio Spectrum & Oscilloscope** | `v0.2.40` | Bottom collapsible strip | Foldable bottom scopes row plotting real-time pre/post noise-filter audio spectrum and demodulated AF waveform. |
 | 🟡 Planned | **Overview Strip & IF Mini-Panel** | — | Planned · Display | Full-span overview strip under the waterfall showing the zoomed slice, plus a compact zoomed IF spectrum/waterfall mini-panel. |
+| 🟡 Planned | **Spectrum / Waterfall in Its Own Window** | — | Planned · Display | Pop out the spectrum and waterfall to another monitor, and Back. Needs care so that drawing on a large monitor never causes audio gaps. |
 | 🟡 Planned | **Signal History Plotter & 3D Orbit** | — | Planned · Display | Dedicated Signal History window plotting 50 ms RSSI/SNR fading curves with CSV export, plus interactive 3D camera yaw orbit and FFT window choices. |
 
-### Stage 3 · Demodulation & DSP (21/29 Live · 72%)
+### Stage 3 · Demodulation & DSP (23/31 Live · 74%)
 *Analog modes, digital voice/data decoders & audio cleanup*
 
 #### Analog Demodulators & HD Radio
@@ -176,9 +178,11 @@ flowchart TB
 | Status | Feature | Since | Where in SDRME | Summary |
 |---|---|---|---|---|
 | ✅ Live | **One-Shot Auto Squelch** | `v0.2.61` | Demodulator & Receivers strip → Squelch Auto | Press Auto to sample the channel noise floor once, lock in the optimal muting dBFS threshold, and keep full manual slider control on RX1–RX6. |
-| ✅ Live | **Spectral / Wiener / LMS NR** | `v0.2.50` | Left panel → Noise Filter | Multiple classical DSP noise-reduction engines (Light, Medium, Strong, DX Max) remembered across sessions. |
+| ✅ Live | **Spectral / Wiener NR** | `v0.2.50` | Left panel → Noise Filter | Classic noise reduction (Light, Voice, DX Max; MMSE-STSA or Wiener) that leaves an even hiss instead of bubbling. NR On / Off in the section title switches the whole section off. |
+| ✅ Live | **Audio Equalizer** | `v0.2.100` | Receiver strip → EQ (under Mute) | Equalizer in its own window: Flat, High-pass, Low-pass or a remembered 10-band Custom curve, with an Enable box. Decoders and MP3 recordings get the original sound. |
 | ✅ Live | **Smart (RNNoise) & Super (DFN3)** | `v0.2.18` | Left panel → Noise Filter → Smart / Super | In-browser Web Worker AI speech denoisers: lightweight RNNoise (Smart) and DeepFilterNet 3 (Super) with RNNoise safety net for weak HF SSB. |
 | ✅ Live | **Noise Blanker & Auto Notch** | `v0.2.50` | Left panel → Noise Filter → NB / WNB / ANF | Impulse Noise Blanker (NB) for ignition/power-line pops, Wideband NB on the full-rate I/Q in the bridge (SDR Live, here since v0.2.72), and adaptive Auto Notch Filter (ANF) to kill heterodynes and carrier tones. |
+| ✅ Live | **Pulse Blanker (comb noise)** | `v0.2.100` | Left panel → Noise Filter → PB | Removes the short, repeating pulses of power supplies and power lines, which show as evenly spaced lines. Finds them with the stations taken out, so strong stations do not hide them. Works with every radio and with I/Q WAV recordings. |
 | ✅ Live | **Voice Tone & Multi-Device Output** | `v0.2.54` | Left panel → Audio Output & Digital Audio row | Natural vs Classic digital voice phase synthesis, stereo Web Audio worklet playback, and selectable output devices (speakers, headphones, virtual audio cables). |
 
 ### Stage 4 · Intelligence, Schedules & I/O (12/18 Live · 67%)

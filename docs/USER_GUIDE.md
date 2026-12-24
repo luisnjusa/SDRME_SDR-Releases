@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.99-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.100-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -16,6 +16,7 @@ To listen to live radio signals, you need three simple things:
    - **SDRplay RSP1A**, **RSP1B**, **RSPdx / RSPdx-R2**, **RSP2 / RSP2pro**, or **RSPduo** — covers almost everything from longwave AM up through shortwave, FM, aircraft, and UHF (`1 kHz – 2 GHz`).
    - **RTL-SDR Blog V3 or V4** — compact, affordable USB dongle (`500 kHz – 1.766 GHz`; the V4 tunes shortwave and AM natively, while the V3 switches to Direct Sampling automatically below `24 MHz`).
    - **Icom IC-R8600** is not supported yet. It is being researched for a later version (see **Settings > Roadmap**).
+   - **RX888 MkII** is not supported yet, by USB or over the network. It is a possible later addition (see **Settings > Roadmap**).
    - *(No radio plugged in yet? You can still explore the whole app right now using the built-in **RF Simulator** under **Settings > RF Simulator**, or by playing back an **I/Q WAV** recording.)*
 2. **One-time driver setup** (Windows):
    - **SDRplay radios**: install the free [SDRplay API](https://www.sdrplay.com/api/) (v3.07 or newer). If you already use SDRuno, SDRconnect, or SDR-Console, you already have it.
@@ -101,6 +102,17 @@ You never have to fight with tiny buttons — SDRMe Spectrum gives you six natur
 - **0 dB unity & red boost zone (up to +12 dB):** The bold **0 dB** tick marks 100% unity gain. Turning past **0 dB** switches the arc, pointer line, and readout to **red** and applies up to **+12.0 dB (4×)** of pure linear gain (no compressor or limiter), making it safe and clean when feeding weak signals into external digital-mode apps like **FLDIGI** or **WSJT-X**.
 - Click the **AF** button underneath, **double-click** the knob, or press **M** on your keyboard to mute and unmute instantly.
 
+### Equalizer
+
+Click **EQ** under the **AF** button. The equalizer opens in its own window. Tick **Enable** and pick a preset:
+
+- **Flat** — No change.
+- **High-pass** — Removes hum and rumble below the cutoff you set.
+- **Low-pass** — Removes hiss above the cutoff you set.
+- **Custom** — 10 sliders for your own sound. They are remembered. Double-click a slider to set it back to 0.
+
+If you boost a band, the overall sound gets a little quieter so that it cannot distort. Turn **AF** up to make up for it. The equalizer does not affect decoders or MP3 recordings. Turn it off when another program, such as WSJT-X, listens through a virtual audio cable.
+
 ---
 
 ## Reading the Spectrum & Waterfall
@@ -176,9 +188,11 @@ Radio airwaves always have some static, hiss, or electrical hum. Open **Noise Fi
 
 ![Noise Filter panel showing Filter Strength presets, AI Voice Filter, Impulse Noise Blanker, Auto Notch, and I/Q Notch](guide/snap-noise-filter.png)
 
-- **Noise Filter (`Off` / `Light` / `Voice` / `DX Max`)** — Reduces steady background hiss on AM, FM, and SSB voice. **Light** or **Voice** (around 45–60 %) is the sweet spot for natural sound.
-- **AI Voice Filter (`Smart` / `Super`)** — Turn **NR** on first, then try **Smart** (RNNoise) or **Super** (DeepFilterNet 3). These local AI filters run right on your PC and can pull human speech out of heavy HF static. *(Voice only — turn off for music or digital modes.)*
+- **Noise Filter (`Off` / `Light` / `Voice` / `DX Max`)** — Reduces steady background hiss on AM, FM, and SSB voice. **Light** or **Voice** (around 45–60 %) is the sweet spot for natural sound. What remains is an even, quiet hiss; a higher setting makes it quieter.
+- **`NR Active` / `NR Off` (in the section title)** — The master switch. **Off** turns off everything in this section: noise reduction, neural voice filter, noise blankers and notches. **On** starts noise reduction alone; turn the others on again as you need them. The **N** key does the same.
+- **AI Voice Filter (`Smart` / `Super`)** — Turn **NR** on first, then try **Smart** (RNNoise) or **Super** (DeepFilterNet 3). These local AI filters run right on your PC and can pull human speech out of heavy HF static. DeepFilter 3 leaves a quiet, even hiss, so the volume stays steady between words. **Voice Lift** slowly raises weak voices; set it to 0 to turn it off. If the status line says `CPU overload`, the PC could not keep up and you hear 2 seconds without the filter. *(Voice only — turn off for music or digital modes.)*
 - **Impulse Noise Blanker (`NB`) & Wideband NB (`WNB`)** — Zaps sharp rhythmic clicks and pops from power lines, appliances, or car ignitions. **WNB** runs directly in the radio bridge across the whole band.
+- **Pulse Blanker (`PB`)** — For evenly spaced thin lines over the whole waterfall, which come from power supplies and power lines. It removes the whistles and hiss they make, also next to strong stations. Start at `3.0x`; lower removes more. The lines stay visible on the waterfall, so judge it by ear. It also works on I/Q WAV recordings, but not in WFM. For a single steady whistle, use a notch instead.
 - **Auto Notch (`ANF`) & I/Q Notch (`IQN`)** — Automatically hunts down and silences steady high-pitched whistle/heterodyne tones without hurting the voice.
 - **Squelch** (in the **Demodulator** drawer) — Keeps your speakers quiet on FM/AM until a real station starts talking. Press **Auto** once on a quiet channel and the app sets the squelch level for you automatically.
 
@@ -216,7 +230,7 @@ Your radio does not have to be plugged into this PC. It can sit next to the ante
 - **Server switched off?** If the app cannot reach your last radio or server when it opens, it shows one message and **Hardware** goes back to **Select a signal source...**. It does not keep trying. When the server is on again, pick **Network SDR** (the list shows the saved address and port) and click **Connect**.
 - **If the network drops**, click **Disconnect** and then **Connect**. The app does not reconnect by itself.
 - **Choppy sound?** Use a network cable instead of Wi-Fi, or pick a smaller **Bandwidth**.
-- **Soapy works without installing anything else on this PC.** If the server has several radios, the app uses the first one.
+- **Soapy works without installing anything else on this PC.** If the server has several radios, the app uses the first one. A few radios, such as the RX888, send a sample format the app cannot read yet.
 - **Stay safe:** the app connects to these servers without a password. Keep them on your home network and do not open their ports to the internet.
 
 ### Using an Airspy (HF+, HF+ Discovery, R2, Mini)
@@ -393,6 +407,8 @@ The **Frequency Manager**, the **SW Schedule** and the **SSTV / WEFAX** pictures
 
 A window always opens over the app. Drag it to the monitor you want. The app remembers its size and transparency, and which panels were popped out. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks.
 
+The **spectrum and waterfall** always stay in the main window for now. Their own window is a possible later addition (see **Settings > Roadmap**).
+
 ---
 
 ## Listening to Multiple Channels & Recording
@@ -518,6 +534,8 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 ## Licence & Getting Help
 
 **SDRMe Spectrum (`SDRME_SDR`)** is free software under the **GNU General Public License v3.0 or later**. The source code of its bridge, the program that connects to the radio, is on [GitHub](https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge); the rest is not published yet. **Third-party notices** in **Settings > Licences** says where to get the source code of the other GPL parts. Open **Settings > Licences** (desktop app: **Help > Licences and Credits**) to view every open-source library and credit.
+
+**New versions:** the app looks for one at every start and every hour, and shows an **Update** button in the top bar. To look at once, click **Check for Updates** in **Settings > About**.
 
 Questions, ideas, or bug reports? Click **Report a problem** in **Settings > About**, or visit [github.com/luisnjusa/SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases). To see what changed in each version, read the [Release Notes](https://github.com/luisnjusa/SDRME_SDR-Releases/blob/main/RELEASE_NOTES.md).
 

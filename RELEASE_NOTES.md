@@ -156,10 +156,28 @@ Changelog (UTC):
 - 2026-12-23T02:50:00Z: Not released yet (branch feature/combined-test-build): every click on SSTV or WEFAX shows the picture window (in a browser it stayed hidden behind the app, or did not come back after it was closed); no pop-up blocked message at the start
 - 2026-12-23T03:40:00Z: Released as v0.2.98-alpha. Frequency Manager and SW Schedule always open as a window of their own; panel windows always open over the app and keep only their size
 - 2026-12-23T02:57:00Z: Not released yet (branch fix/licence-source-notices): licence notices
+- 2026-12-23T05:20:00Z: Docs only (no release, no code change): RX888 MkII research added (docs/research/RX888.md, OPEN-ITEMS.md, roadmap)
+- 2026-12-23T06:12:00Z: Docs only (no release, no code change): spectrum / waterfall in its own window added as a future enhancement (OPEN-ITEMS.md, roadmap)
 - 2026-12-23T19:17:00Z: Not released yet (branch fix/freedv-rade-v2-auto): FreeDV Auto decodes RADE V2, with callsigns
 - 2026-12-23T19:27:00Z: Released as v0.2.99-alpha: the notes above got their version
+- 2026-12-23T19:52:00Z: Next version (branch fix/update-notice-delay, not released yet): the update notice appears sooner
+- 2026-12-24T05:30:00Z: Next version (branch fix/nr-bubbling-and-master-off, not released yet): noise reduction without bubbling, NR On / Off turns off the whole section
+- 2026-12-24T06:00:00Z: Next version (branch fix/nr-bubbling-and-master-off, not released yet): audio equalizer
+- 2026-12-24T06:50:00Z: Next version (branch fix/nr-bubbling-and-master-off, not released yet): DeepFilter 3 volume jumps fixed
+- 2026-12-24T07:00:00Z: Next version (branch feature/station-free-noise-blanker, not released yet): Pulse Blanker against comb noise
+- 2026-12-24T07:30:00Z: Released as v0.2.100-alpha: the notes above got their version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.100-alpha (2026-12-24) — Cleaner Audio: Pulse Blanker, Equalizer and Noise Reduction Without Bubbling
+
+- **Fixed: the update notice could come late.** The app kept its last answer for an hour, also after a restart. It now asks again at every start (at most once in 5 minutes) and every hour while it runs. **Settings > About > Check for Updates** always asks at once.
+- **Improved: noise reduction without the bubbling sound.** The background is now an even, quiet hiss at every strength. Weak voices come through a little clearer. It adds 10 ms of delay.
+- **Fixed: DeepFilter 3 made the volume jump up and down.** The background is now a quiet, even hiss instead of switching between silence and noise. **Voice Lift** moves slowly and holds between words, also with the Smart filter.
+- **Fixed: the S-Meter moved when the volume went above 0 dB.** It now stays in place. It is a little narrower to make room for the volume and equalizer buttons.
+- **New: Pulse Blanker against comb noise.** Power supplies and power lines can put evenly spaced lines over a whole band. **Pulse Blanker** in the Noise Filter section takes out the pulses behind them, also next to strong stations, where the other blankers miss them. It works with every radio and with I/Q WAV recordings. The spectrum still shows the lines. It is off by default.
+- **New: audio equalizer.** Click **EQ** under the mute button. It opens in its own window with **Flat**, **High-pass**, **Low-pass** and **Custom** (10 bands, remembered) and an **Enable** box. It changes what you hear, not what the decoders and MP3 recordings get.
+- **Changed: NR On / Off turns off the whole Noise Filter section.** Off now also switches off the neural voice filter, all noise blankers, Auto Notch and I/Q Notch. On turns on noise reduction alone. The **N** key does the same.
 
 ## v0.2.99-alpha (2026-12-23) — FreeDV Decodes the New RADE V2 Stations
 
