@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.100--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.101--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -48,7 +48,7 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.100-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.101-alpha-x64.exe` | Run the installer (click *More info → Run anyway* if SmartScreen prompts). |
 
 ### Minimum & Recommended PC Requirements
 
@@ -114,7 +114,7 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 ## Highlights at a Glance
 
 - **Spectrum & Waterfall** — 60 FPS WebGL2 GPU waterfall, **3D Spectrum** view, deep zoom down to `500 Hz`, Peak Hold, custom palettes, and UTC/Local time stamps.
-- **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS + **HD Radio HD1–HD8**), LSB, USB, **Viterbi CW Morse**, **RTTY**, **NAVTEX**, **Maritime DSC (ITU-R M.493)**, **PSK31**, **FreeDV**, **M17**, **P25 Phase 1 & 2** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
+- **All-Mode Reception** — AM (**+ AM/MW HD Radio**), NFM, WFM (Stereo + RDS + **FM HD Radio HD1–HD8**), LSB, USB, **ADS-B 1090 MHz Aircraft Radar**, **Viterbi CW Morse**, **RTTY**, **NAVTEX**, **Maritime DSC (ITU-R M.493)**, **PSK31**, **FreeDV**, **M17**, **P25 Phase 1 & 2** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **TETRA**, and **POCSAG**.
 - **Pictures: SSTV & WEFAX** — 20 SSTV modes and HF weather charts, drawn line by line, straightened and saved automatically, with a weak-signal detector that keeps thin chart lines, and Doppler correction for FM satellites.
 - **Multi-Monitor** — Open decoded text, FT8/FT4, transcription, pictures, the Frequency Manager and the shortwave schedule in their own windows, on any monitor, with a see-through slider.
 - **Airspy & Upconverters** — Airspy HF+ / R2 / Mini on USB, and a frequency offset for the Ham It Up and SpyVerter. *(Airspy is tested with simulated radios only so far; reports are welcome.)*
