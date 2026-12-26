@@ -166,8 +166,18 @@ Changelog (UTC):
 - 2026-12-24T06:50:00Z: Next version (branch fix/nr-bubbling-and-master-off, not released yet): DeepFilter 3 volume jumps fixed
 - 2026-12-24T07:00:00Z: Next version (branch feature/station-free-noise-blanker, not released yet): Pulse Blanker against comb noise
 - 2026-12-24T07:30:00Z: Released as v0.2.100-alpha: the notes above got their version
+- 2026-12-26T05:35:00Z: Released as v0.2.101-alpha: ADS-B 1090 MHz Radar, AM/MW HD Radio, SSTV ID & auto-save improvements, NAVTEX/DSC/WEFAX presets, NFM/WFM passband presets, and 6.25/8.33 kHz tuning steps (issue #15)
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.101-alpha (2026-12-26) — ADS-B 1090 MHz Radar, AM/MW HD Radio, SSTV & Maritime Presets
+
+- **New: built-in ADS-B 1090 MHz aircraft radar & Mode S decoder.** Select **ADS-B** under **Digital** to decode 1090 MHz Mode S / Extended Squitter transponders live at 2.0 MSPS (supported on SDRplay and RTL-SDR). Opens an interactive radar window with an Esri Dark Gray map, range rings, custom aircraft retention (**2m / 10m / 30m / 1h / Custom**), and a clickable flight info card showing aircraft registration, operator, photo, GPS-verified route, and links to ADS-B Exchange and FlightAware.
+- **New: AM / Medium Wave HD Radio (NRSC-5 IBOC AM).** Tuning an AM broadcast station with HD Radio sidebands now activates **HD AM CH** buttons (`HD1`–`HD4`) via the bundled `nrsc5` decoder, with **BER** telemetry in the HD status strip and automatic fallback to analog AM on marginal signals so reception stays smooth instead of choppy.
+- **New: 6.25 kHz and 8.33 kHz tuning steps** added to the VFO **STEP** bar for PMR446, dPMR, and 8.33 kHz airband channel spacing (fixes issue #15).
+- **New: passband preset grids for NFM and WFM.** NFM now offers quick 3×2 passband buttons (`6.25, 8.33, 10, 12.5, 15, 25 kHz`) and WFM offers `100, 120, 150, 192, 220, 240 kHz`.
+- **Improved: SSTV sender ID and auto-save defaults.** Auto-save and picture footer are now enabled by default, saved PNG filenames include the detected sender callsign (and automatically rename if the callsign is decoded after the picture completes), and CW/FSK sender IDs sent *before* the VIS start tone or on weak/off-frequency signals are now captured.
+- **New: NAVTEX, DSC, and expanded WEFAX frequency preset dropdowns.** Added quick-tune frequency preset selectors for **NAVTEX** (including `8424 kHz` Olympia Radio / SVO) and **DSC** in both the mode control panel and the message log header, plus additional **WEFAX** stations (Sydney NS VCO, Athens SVJ4, and Rome IMB).
 
 ## v0.2.100-alpha (2026-12-24) — Cleaner Audio: Pulse Blanker, Equalizer and Noise Reduction Without Bubbling
 

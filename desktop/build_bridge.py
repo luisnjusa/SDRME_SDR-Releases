@@ -59,6 +59,7 @@ def main():
         "--paths", os.path.join(BRIDGE, "soapysdr"),
         "--hidden-import", "cat_control",
         "--hidden-import", "hd_radio",
+        "--hidden-import", "adsb_decoder",
         "--hidden-import", "nrsc5",
         "--hidden-import", "rtlsdr_driver",
         "--hidden-import", "airspy_driver",

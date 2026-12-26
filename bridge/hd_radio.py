@@ -204,6 +204,7 @@ class HdRadioDecoder:
         self.mod, self.lib = load_nrsc5()
         self.enabled = False
         self.program = 0
+        self.band = "fm"  # "fm" (WFM 744.1875 kSPS) or "am" (MW AM 46.51171875 kSPS)
         self._lock = threading.Lock()
         self._q = deque()
         self._q_samples = 0
@@ -212,6 +213,8 @@ class HdRadioDecoder:
         self._running = False
         self._radio = None
         self._resampler = None
+        self._resampler_band = None
+        self._am_tail = np.empty(0, np.complex64)
         self._tuned_vfo = None
         self._tuned_center = None
         self._tuned_offset = 0.0
@@ -234,6 +237,10 @@ class HdRadioDecoder:
         self.audio_frames = 0
         self.audio_errors = 0
         self.last_audio_t = 0.0
+        self._audio_recent = deque(maxlen=32)  # 1 = valid frame, 0 = UNAVAILABLE / DECODING_ERROR
+        self._consec_ok = 0
+        self._consec_bad = 0
+        self._audio_blended = False
 
     def status(self):
         if not self.lib["available"]:
@@ -255,6 +262,11 @@ class HdRadioDecoder:
             }.get(state, state)
             if state == "synced" and self.last_audio_t and time.monotonic() - self.last_audio_t > 3.0:
                 message = "HD Radio synced, waiting for audio of this program"
+        audio_quality = (
+            round(100.0 * sum(self._audio_recent) / len(self._audio_recent))
+            if self._audio_recent
+            else None
+        )
         return {
             "type": "hd_status",
             "state": state,
@@ -262,6 +274,7 @@ class HdRadioDecoder:
             "available": self.lib["available"],
             "version": self.lib["version"],
             "enabled": self.enabled,
+            "band": self.band,
             "program": self.program,
             "programs": [
                 {"program": p, **info} for p, info in sorted(self.programs.items())
@@ -272,6 +285,8 @@ class HdRadioDecoder:
             "ber": self.ber,
             "freq_offset": self.freq_offset,
             "audio_frames": self.audio_frames,
+            "audio_quality": audio_quality,
+            "audio_blended": self._audio_blended,
         }
 
     def _publish(self, force=False):
@@ -288,14 +303,21 @@ class HdRadioDecoder:
     def configure(self, cmd):
         enabled = bool(cmd.get("enabled", self.enabled))
         program = cmd.get("program", self.program)
+        band = "am" if str(cmd.get("band", self.band)).lower() == "am" else "fm"
         try:
             program = max(0, min(MAX_PROGRAMS - 1, int(program)))
         except (TypeError, ValueError):
             program = self.program
         self.program = program
-        if enabled and not self.enabled and self.lib["available"]:
-            self.enabled = True
-            self._start()
+        band_changed = band != self.band
+        self.band = band
+        if enabled and self.lib["available"]:
+            if not self.enabled:
+                self.enabled = True
+                self._start()
+            elif band_changed:
+                self._stop()
+                self._start()
         elif not enabled and self.enabled:
             self.enabled = False
             self._stop()
@@ -345,7 +367,7 @@ class HdRadioDecoder:
         mod = self.mod
         radio = mod.NRSC5(lambda t, e: self._on_event(t, e))
         radio.open_pipe()
-        radio.set_mode(mod.Mode.FM)
+        radio.set_mode(mod.Mode.AM if self.band == "am" else mod.Mode.FM)
         radio.start()
         return radio
 
@@ -361,6 +383,7 @@ class HdRadioDecoder:
     def _retune(self):
         self._reset_info()
         self._agc = 0.25
+        self._am_tail = np.empty(0, np.complex64)
         if self._radio is not None:
             try:
                 self._radio.reset()
@@ -409,14 +432,16 @@ class HdRadioDecoder:
         print("[RSP1A Bridge] HD Radio decoder stopped", flush=True)
 
     def _process(self, c_raw, hw_rate, center_freq, vfo_freq, span_rate):
+        is_am = self.band == "am"
         offset = float(vfo_freq - center_freq)
-        if abs(offset) + HD_HALF_BW_HZ + 20000 > hw_rate * 0.5:
+        half_bw = 18000 if is_am else HD_HALF_BW_HZ
+        if abs(offset) + half_bw + (5000 if is_am else 20000) > hw_rate * 0.5:
             if self.state != "outside":
                 self.state = "outside"
                 self._status_dirty = True
             return
-        if span_rate is not None and span_rate < 500000:
-            # 250 kHz span: the RSP1A's analog IF filter is 300 kHz wide and cuts the sidebands off
+        if not is_am and span_rate is not None and span_rate < 500000:
+            # 250 kHz span: the RSP1A's analog IF filter is 300 kHz wide and cuts the FM HD sidebands off
             if self.state != "narrow":
                 self.state = "narrow"
                 self._status_dirty = True
@@ -425,13 +450,20 @@ class HdRadioDecoder:
             self.state = "searching"
             self._status_dirty = True
         rs = self._resampler
-        if rs is None or rs.in_rate != float(hw_rate):
-            rs = FftResampler(hw_rate)
+        if rs is None or rs.in_rate != float(hw_rate) or self._resampler_band != self.band:
+            rs = (
+                FftResampler(hw_rate, pass_hz=16000.0, stop_hz=22000.0)
+                if is_am
+                else FftResampler(hw_rate)
+            )
             self._resampler = rs
+            self._resampler_band = self.band
+            self._am_tail = np.empty(0, np.complex64)
             self._tuned_vfo = None
+        retune_tol = 500 if is_am else 3000
         if (
             self._tuned_vfo is None
-            or abs(vfo_freq - self._tuned_vfo) > 3000
+            or abs(vfo_freq - self._tuned_vfo) > retune_tol
             or center_freq != self._tuned_center
         ):
             if self._tuned_vfo is not None:
@@ -443,6 +475,14 @@ class HdRadioDecoder:
         y = rs.process(c_raw, self._tuned_offset)
         if y.shape[0] == 0 or self._radio is None:
             return
+        if is_am:
+            # Exact 16:1 decimation from 744 187.5 SPS -> 46 511.71875 SPS (nrsc5 native AM rate)
+            buf = np.concatenate((self._am_tail, y)) if self._am_tail.shape[0] else y
+            take = (buf.shape[0] // 16) * 16
+            self._am_tail = buf[take:]
+            if take == 0:
+                return
+            y = buf[:take:16]
         # Slow AGC so the int16 samples use the range well whatever the RF gain is (nrsc5 is level-independent)
         rms = float(np.sqrt(np.mean(y.real * y.real + y.imag * y.imag))) + 1e-9
         target = 0.12 / rms
@@ -461,12 +501,33 @@ class HdRadioDecoder:
         try:
             if evt_type == E.AUDIO:
                 if evt.program == self.program:
+                    bad = bool(evt.flags & (mod.AudioFlags.DECODING_ERROR | mod.AudioFlags.UNAVAILABLE))
                     if evt.flags & mod.AudioFlags.DECODING_ERROR:
                         self.audio_errors += 1
+                    self._audio_recent.append(0 if bad else 1)
+                    if bad:
+                        self._consec_bad += 1
+                        self._consec_ok = 0
+                    else:
+                        self._consec_ok += 1
+                        self._consec_bad = 0
+                    ratio = sum(self._audio_recent) / len(self._audio_recent)
+                    prev_blend = self._audio_blended
+                    if not self._audio_blended:
+                        # Engage HD audio once we have a clean run (avoids choppy lock on marginal AM/FM signals)
+                        if self._consec_ok >= 8 and ratio >= 0.70:
+                            self._audio_blended = True
+                    else:
+                        # Blend back to analog on sustained dropouts (>=8 consecutive bad frames or <50% valid)
+                        if self._consec_bad >= 8 or (len(self._audio_recent) >= 16 and ratio < 0.50):
+                            self._audio_blended = False
+                    if self._audio_blended != prev_blend:
+                        self._status_dirty = True
                     self.audio_frames += 1
                     self.last_audio_t = time.monotonic()
-                    hdr = struct.pack("<4sII", HDAU_MAGIC, int(evt.program), AUDIO_RATE)
-                    self._send_bytes(hdr + bytes(evt.data))
+                    if self._audio_blended:
+                        hdr = struct.pack("<4sII", HDAU_MAGIC, int(evt.program), AUDIO_RATE)
+                        self._send_bytes(hdr + bytes(evt.data))
             elif evt_type == E.SYNC:
                 self.state = "synced"
                 self.freq_offset = round(float(evt.freq_offset))

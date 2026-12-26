@@ -46,6 +46,7 @@ kHz;Time(UTC);Days;ITU;Station;Lng;Target;Remarks;P;Start;Stop
 8414.5;0000-2400;;INT;DSC 8 MHz Distress & Safety (100 Bd M.493);-D;INT;Primary 8 MHz GMDSS DSC (very active);91;;
 8415;0000-2400;;INT;DSC 8 MHz Routine Ship-to-Ship (100 Bd);-D;INT;8 MHz Routine DSC;91;;
 8416.5;0000-2400;;INT;HF MSI / SITOR-B NAVTEX 8 MHz (100 Bd FEC);-D;INT;HF Maritime Safety Info 8416.5 kHz;91;;
+8424;0000-2400;;GRC;Olympia Radio (SVO) HF NAVTEX / SITOR-B (100 Bd FEC);-D;Med;Olympia Radio Greece 8424 kHz;91;;
 8436.5;0000-2400;;INT;DSC 8 MHz Coast-to-Ship Calling (100 Bd);-D;INT;8 MHz Coast DSC;91;;
 12577;0000-2400;;INT;DSC 12 MHz Distress & Safety (100 Bd M.493);-D;INT;Primary 12 MHz GMDSS DSC (daytime);91;;
 12577.5;0000-2400;;INT;DSC 12 MHz Routine Ship-to-Ship (100 Bd);-D;INT;12 MHz Routine DSC;91;;

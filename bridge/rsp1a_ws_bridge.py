@@ -203,6 +203,19 @@ except Exception as _hd_err:  # pragma: no cover
     HAS_HD = False
     print(f"[RSP1A Bridge] HD Radio unavailable: {_hd_err}", file=sys.stderr)
 
+# [2026-12-25T22:25:00Z] Built-in ADS-B 1090 MHz Mode S decoder (bridge/adsb_decoder.py)
+try:
+    import adsb_decoder as _adsb
+    HAS_ADSB = True
+except Exception as _adsb_err:  # pragma: no cover
+    try:
+        from bridge import adsb_decoder as _adsb  # type: ignore
+        HAS_ADSB = True
+    except Exception:
+        _adsb = None
+        HAS_ADSB = False
+        print(f"[RSP1A Bridge] ADS-B unavailable: {_adsb_err}", file=sys.stderr)
+
 # [2026-12-14T21:15:00Z] rtl-sdr-support: Native ctypes RTL-SDR Blog V3 / V4 driver
 HAS_RTLSDR = False
 _rtlsdr = None
@@ -1470,6 +1483,8 @@ class WidebandDspProcessor:
         self._aux_chan = None
         # [2026-12-11T06:00:00Z] HD Radio decoder (hd_radio.HdRadioDecoder) fed with every wideband block, or None
         self.hd_tap = None
+        # [2026-12-25T22:25:00Z] ADS-B 1090 MHz decoder (adsb_decoder.AdsbDecoder) fed with wideband blocks, or None
+        self.adsb_tap = None
         # [2026-12-15T22:00:00Z] Wideband impulse blanker (full-rate stream) and the spectrum noise floor (median bin, dBFS)
         self.nb = WidebandNoiseBlanker() if HAS_RF_TOOLS else None
         self.noise_floor_db = None
@@ -1774,6 +1789,15 @@ class WidebandDspProcessor:
                 # Convert to normalized complex64 [-1, 1]
                 c_raw.real = i_f * inv_scale
                 c_raw.imag = q_f * inv_scale
+
+            # [2026-12-25T22:25:00Z] ADS-B 1090 MHz: tap BEFORE wideband noise blanker so 0.5 us pulses aren't blanked
+            adsb = self.adsb_tap
+            if adsb is not None and adsb.enabled:
+                try:
+                    nb_active = self.nb is not None and self.nb.enabled
+                    adsb.push(c_raw.copy() if nb_active else c_raw, hw_rate, center_freq)
+                except Exception:
+                    pass
 
             # [2026-12-15T22:00:00Z] Wideband noise blanker: impulses are tallest and shortest at the full stream rate,
             # so they are removed here, before the DDC, the extra receivers, HD Radio and the spectrum
@@ -2700,6 +2724,14 @@ class NativeSdrplayDriver:
                         data = dict(data)
                         data["sample_rate"] = self.span_rate
 
+            if "adsb_wide_if" in data:
+                want_wide = bool(data["adsb_wide_if"])
+                if want_wide != getattr(self, "adsb_wide_if", False):
+                    self.adsb_wide_if = want_wide
+                    if "sample_rate" not in data:
+                        data = dict(data)
+                        data["sample_rate"] = self.span_rate
+
             if "sample_rate" in data:
                 (
                     span_hz,
@@ -2709,6 +2741,11 @@ class NativeSdrplayDriver:
                     if_khz,
                     span_dec,
                 ) = resolve_rsp1a_bandwidth(int(data["sample_rate"]), self.if_mode)
+                # [2026-12-26T02:15:00Z] ADS-B 1090 MHz in 2 MSPS Zero-IF: open hardware analog IF filter
+                # from 1.536 MHz (+/-768 kHz, which attenuates 1.0 MHz alternating PPM bit runs) to 5.0 MHz
+                # while keeping the ADC stream at 2.0 MSPS Zero-IF.
+                if getattr(self, "adsb_wide_if", False) and if_khz == 0 and bw_khz < 5000:
+                    bw_khz = 5000
                 self.span_rate = span_hz
                 self.stream_rate = stream_hz
                 self.span_decim = span_dec
@@ -3912,6 +3949,13 @@ class Rsp1aController:
             if dsp is not None:
                 dsp.hd_tap = hd
 
+    def set_adsb_tap(self, adsb):
+        """[2026-12-25T22:25:00Z] Connects the ADS-B 1090 MHz decoder to whichever DSP engine is running."""
+        self.adsb_tap = adsb
+        for dsp in (getattr(self.native_driver, "dsp", None) if self.native_driver else None, self.fallback_dsp):
+            if dsp is not None:
+                dsp.adsb_tap = adsb
+
     def handle_command(self, data):
         # [2026-12-15T22:00:00Z] v0.2.64-alpha: Optimize gain, wideband noise blanker, IF AGC setpoint
         if data.get("cmd") == "optimize_gain":
@@ -4386,6 +4430,17 @@ async def run_server(args):
             flush=True,
         )
 
+    # [2026-12-25T22:25:00Z] ADS-B 1090 MHz: idle until the web app sends adsb_config enabled
+    adsb = _adsb.AdsbDecoder(lambda d: ctrl._broadcast_bytes(json.dumps(d))) if HAS_ADSB else None
+    if adsb:
+        ctrl.set_adsb_tap(adsb)
+        print("[RSP1A Bridge] ADS-B: Mode S 1090 MHz decoder ready", flush=True)
+
+    def _adsb_state():
+        if adsb:
+            return adsb.snapshot()
+        return {"type": "adsb_state", "enabled": False, "available": False, "aircraft": [], "frameRate": 0, "totalFrames": 0}
+
     def _hd_status():
         if hd:
             return hd.status()
@@ -4451,6 +4506,7 @@ async def run_server(args):
             **ctrl.get_hw_status_fields(),
         }))
         await ws.send(json.dumps(_hd_status()))
+        await ws.send(json.dumps(_adsb_state()))
         await ws.send(json.dumps({"type": "tetra_codec", **tetra.status()}))
         await ws.send(await asyncio.to_thread(_cat_ports_msg))
         if cat:
@@ -4467,6 +4523,14 @@ async def run_server(args):
                             hd.configure(cmd)
                         else:
                             await ws.send(json.dumps(_hd_status()))
+                        continue
+                    if cmd.get("cmd") == "adsb_config":
+                        if adsb:
+                            adsb.configure(cmd)
+                            if ctrl.native_driver and ctrl.hw_family == "sdrplay":
+                                ctrl.native_driver.update_config({"adsb_wide_if": bool(adsb.enabled)})
+                        else:
+                            await ws.send(json.dumps(_adsb_state()))
                         continue
                     if cmd.get("cmd") == "set_aux_vfos":
                         ctrl.set_aux_vfos(cmd.get("vfos", []))
@@ -4489,6 +4553,10 @@ async def run_server(args):
             ctrl.clients.discard(ws)
             if not ctrl.clients:
                 ctrl.bias_off()
+                if adsb and adsb.enabled:
+                    adsb.configure({"enabled": False})
+                    if ctrl.native_driver and ctrl.hw_family == "sdrplay":
+                        ctrl.native_driver.update_config({"adsb_wide_if": False})
             print("[RSP1A Bridge] Web client disconnected", flush=True)
 
     print(
