@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.109-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.110-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -424,8 +424,20 @@ SDRMe Spectrum includes built-in aviation and HF link decoders that run right in
 
 ### ADS-B 1090 MHz Radar
 1. Click **Digital > ADS-B**. The app automatically tunes to **`1090.000 MHz`** at **2.0 MSPS** Zero-IF and runs LNA / RF gain optimization for clean Mode S reception (supported on SDRplay and RTL-SDR).
-2. The floating radar window plots live aircraft over a dark geographic map with range rings, trails, and altitude colors. Set lost-aircraft retention to **2m**, **10m**, **30m**, **1h**, or a **Custom** duration.
+2. The floating radar window plots live aircraft over a map with range rings, trails, and altitude colors. Set lost-aircraft retention to **2m**, **10m**, **30m**, **1h**, or a **Custom** duration.
 3. Click any aircraft in the table or on the map to open its public flight card showing **photo**, **ICAO hex**, **registration**, **aircraft type**, **owner/airline**, GPS-verified **origin → destination route**, and links to **ADS-B Exchange** and **FlightAware**.
+
+### Choosing the Background Map
+The list in the title row of the ADS-B radar and the HFDL map sets the map behind the aircraft. Both use the same choice, and the app remembers it. The maps need an internet connection.
+- **Dark (OpenStreetMap)** — the standard map.
+- **Streets (OpenStreetMap)** — roads and towns in their usual colors, slightly darkened so that labels stay readable.
+- **Terrain (OpenTopoMap)** — mountains and height lines.
+- **Satellite (NASA)** — a picture of the whole Earth. Good for large areas; it gets blurry at short range.
+- **Own map…** — for another map service or a map server in your own network. Enter its tile address, with `{z}`, `{x}` and `{y}` where the zoom level and the position go, for example `https://example.com/{z}/{x}/{y}.png`. If the service gave you a key, it is part of this address. Enter its credit text too, and use only services whose terms allow it.
+
+Found an error on an OpenStreetMap map? Anyone can [report it](https://www.openstreetmap.org/fixthemap).
+
+**Google Maps** is not in the list: Google allows its maps only with a personal key and a billing account.
 
 ### HFDL (ARINC 635) Global Map & Flight Lookup
 1. Click **Digital > HFDL** to open the interactive **HFDL Global Map** window.
@@ -486,7 +498,25 @@ Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **R
 
 The **Frequency Manager**, **SW Schedule**, **SSTV / WEFAX** pictures, **ADS-B 1090 MHz Radar**, and **HFDL Global Map** also open in their own window (or pop out to any monitor). If a window is behind the app, click the same button again. Close it with its **X**.
 
-A window always opens over the app. Drag it to the monitor you want. The app remembers its size and transparency, and which panels were popped out. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks.
+A window opens over the app. Drag it to the monitor you want. The app remembers its size and transparency, and which panels were popped out. Windows that are open when you close the app come back at the same place, on the same monitor, at the next start. If that monitor is not connected, they open on the main one. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks. Chrome and Edge also ask once if the page may manage windows on all your displays, after you moved a window to another monitor: click **Allow**, otherwise the windows come back on the monitor of the browser.
+
+The **main window** of the desktop app opens where you closed it: same size, same place, same monitor, and maximised if it was. If that monitor is not connected, it opens on the main one.
+
+### Live Contact Map for FT8 / FT4
+Click **Map** in the title row of the **FT8 / FT4** panel. A window opens and shows the stations you receive and who calls whom.
+- **Flat** or **Globe**: drag to move or turn, use the mouse wheel to zoom. **Spin** turns the globe slowly.
+- **Lines** go from the station that sends to the station it calls. Light blue = calling, blue = report, green = completed, red = your own callsign. A yellow ring is a station that calls **CQ**.
+- **Dots**: a full dot is a station that sent its grid, so its place is exact. An open dot is a station without a grid: the app knows only its country or call area from the callsign, and puts it near the middle.
+- **Point at a station** to see its country, grid, last message and, if you entered your grid in the panel's **Settings**, distance and direction.
+- **Night** shows where it is night now, with the city lights. **Borders** and **Calls** switch the borders and callsigns on and off. **To me** draws a line from every station you hear to your grid.
+- **Keep** sets how long stations stay on the map (2 to 60 minutes). The map shows the band and mode you are tuned to: another band or mode clears it. Band, mode and frequency are at the top right.
+
+The map needs no internet. GridTracker gets the same data as before.
+
+### What's New After an Upgrade
+At the first start of a new version, the app shows what changed in **every version since the one you had**, with a short summary of each. Click **Details** to read all about one version, and **Continue** to close it. It appears once. To see it again, open **Settings > About > What's new** (desktop app: also **Help > What's New**).
+
+Windows of panels open after you close the messages of the start.
 
 The **spectrum and waterfall** always stay in the main window for now. Their own window is a possible later addition (see **Settings > Roadmap**).
 
@@ -677,7 +707,7 @@ ETSI's reference speech codec licence does not allow redistribution, so it is bu
 
 The **SDRME_SDR Hardware Bridge** (`bridge/`) is free software under the **GNU General Public License v3.0 or later** (`LICENSE`), with its full source code on [GitHub](https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge). The **SDRMe Spectrum app** (UI, browser decoders, and local server) is a separate program provided free for personal use while its source code remains private (`LICENSE-APP.txt`); it contains no third-party GPL code and communicates with the bridge only over local loopback connections.
 
-None of **ETSI TETRA**, **AMBE+2** (`3600x2450`), or precompiled **HD Radio (`libnrsc5`)** are shipped in SDRME_SDR. You may supply your own external `libmbe` DLL / `.so` (**Help > External AMBE+2 Vocoder...**) or `libnrsc5` DLL / `.so` (**Help > External HD Radio (nrsc5)...**, or build it with `bridge/nrsc5/build_nrsc5.sh`) and select it from the matching panel. Map backgrounds on the ADS-B Radar and HFDL Global Map use **CARTO Dark Matter** tiles (`© OpenStreetMap contributors © CARTO`, non-commercial terms). **Third-party notices** in **Settings > Licences** (desktop app: **Help > Licences and Credits**) lists every open-source library, online data service, map attribution, and patent note.
+None of **ETSI TETRA**, **AMBE+2** (`3600x2450`), or precompiled **HD Radio (`libnrsc5`)** are shipped in SDRME_SDR. You may supply your own external `libmbe` DLL / `.so` (**Help > External AMBE+2 Vocoder...**) or `libnrsc5` DLL / `.so` (**Help > External HD Radio (nrsc5)...**, or build it with `bridge/nrsc5/build_nrsc5.sh`) and select it from the matching panel. Map backgrounds on the ADS-B Radar and HFDL Global Map come from **OpenStreetMap** (`© OpenStreetMap contributors`), **OpenTopoMap** (`CC-BY-SA`) or **NASA GIBS**, as you choose. **Third-party notices** in **Settings > Licences** (desktop app: **Help > Licences and Credits**) lists every open-source library, online data service, map attribution, and patent note.
 
 **New versions:** the app looks for one at every start and every hour, and shows an **Update** button in the top bar. To look at once, click **Check for Updates** in **Settings > About**.
 

@@ -192,8 +192,28 @@ Changelog (UTC):
 - 2026-12-29T00:40:00Z: Released as v0.2.108-alpha (PRs 98 to 102): the "next version" notes are now the v0.2.108-alpha section
 - 2026-12-29T01:40:00Z: Next version (branch fix/tetra-follow-random-retune, not released yet): TETRA Follow calls no longer jumps to random frequencies on encrypted networks (public issue 18; `npm run test:tetra-follow`)
 - 2026-12-29T02:15:00Z: Released as v0.2.109-alpha (PR 104): version numbers
+- 2026-12-29T05:10:00Z: Docs and comments only: neutral wording about how the project is maintained
+- 2026-12-29T06:30:00Z: Next version (branch feature/window-position-map-sources, not released yet): the desktop app remembers its window (size, position, maximised); choice of background map for the ADS-B radar and the HFDL map, without the CARTO maps that now need a key (public issue 19; `npm run test:window-state`, `npm run test:map-sources`)
+- 2026-12-29T07:10:00Z: Next version (branch feature/window-position-map-sources, not released yet): panel windows that are open when the app closes come back at the same place and monitor
+- 2026-12-29T07:40:00Z: Next version (branch feature/window-position-map-sources, not released yet): What's new after an upgrade (`npm run test:release-notes`); panel windows open after the notices of the start
+- 2026-12-29T09:00:00Z: Next version (branch feature/window-position-map-sources, not released yet): Live Contact Map for FT8 / FT4, a flat map or a globe (`npm run test:contact-map`)
+- 2026-12-29T10:00:00Z: Next version (branch feature/window-position-map-sources, not released yet): Live Contact Map: the globe follows the window size; band, mode and frequency on the map
+- 2026-12-29T11:00:00Z: Next version (branch feature/window-position-map-sources, not released yet): Live Contact Map: another band or mode clears the map
+- 2026-12-29T07:45:00Z: Released as v0.2.110-alpha (PR 106): version numbers; the "next version" texts now name the version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.110-alpha (2026-12-29) — Live Contact Map, Window Position, Map Choice & What's New
+
+- **New: Live Contact Map for FT8 / FT4.** Click **Map** in the FT8 / FT4 panel to see the stations you receive and who calls whom, live, on a flat world map or a **Globe** with real NASA pictures, day and night side and city lights. Lines move from the sender to the receiver, and a ring shows a station that calls CQ. The band, mode and frequency are shown on the map, and another band or mode clears it. Point at a station for its country, grid, distance and last message. It works without internet, and GridTracker still gets all data.
+- **The desktop app opens where you left it.** The main window comes back with the same size, on the same place and monitor, and maximised if it was (public issue 19, Windows and Linux). If that monitor is no longer connected, the window opens on the main one. The first start is maximised, as before.
+- **Panel windows come back too.** A window made with **Pop out** that is open when you close the app opens again at the same place, on the same monitor. If that monitor is no longer connected, it opens on the main one. A window that you open yourself still opens over the app. In Chrome or Edge, click **Allow** when the browser asks if the page may manage windows on all your displays.
+- **New: What's new after an upgrade.** At the first start of a new version the app lists every version since the one you had, with a short summary of each. **Details** shows the full text. Open it again with **Settings > About > What's new** or, in the desktop app, **Help > What's New**.
+- **Fixed: panel windows covered the Important Notice at the start.** They now open after you close it.
+- **Choose the background map** of the ADS-B radar and the HFDL map with the list in their title row: **Dark**, **Streets** (both OpenStreetMap), **Terrain** (OpenTopoMap) or **Satellite** (NASA, made for large areas). Both maps use the same choice, and it is remembered.
+- **Own map.** Pick **Own map...** and enter the tile address of another map service or of a server in your own network. Google Maps is not in the list, because Google allows its maps only with a personal key and a billing account.
+- **Fixed: "API KEY REQUIRED" on the maps.** Since 25 September 2026 the map service used until now (CARTO) shows only this text without a personal key. The standard map is now a dark OpenStreetMap, which needs none.
+- **Licences:** **Settings > Licences** lists OpenStreetMap, OpenTopoMap and NASA GIBS. The credit of the chosen map is always shown on it.
 
 ## v0.2.109-alpha (2026-12-29) — TETRA Follow Calls Fix
 

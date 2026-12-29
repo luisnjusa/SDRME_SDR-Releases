@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.109--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.110--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -51,8 +51,8 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.109-alpha-x64.exe` *(installer)* or `SDRME_SDR-0.2.109-alpha-win-x64-portable.zip` *(portable)* | Run the installer (*More info → Run anyway* if SmartScreen prompts), or unzip the portable archive and run `SDRME_SDR.exe` — no installer needed. |
-| **Linux (64-bit / x86_64: Ubuntu 22.04+, Debian 12+, Mint 21+)** | `SDRME_SDR-0.2.109-alpha-x86_64.AppImage` / `SDRME_SDR-0.2.109-alpha-linux-amd64.deb` | Make the AppImage executable and run it, or install the `.deb` package on Ubuntu / Debian / Mint. |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.110-alpha-x64.exe` *(installer)* or `SDRME_SDR-0.2.110-alpha-win-x64-portable.zip` *(portable)* | Run the installer (*More info → Run anyway* if SmartScreen prompts), or unzip the portable archive and run `SDRME_SDR.exe` — no installer needed. |
+| **Linux (64-bit / x86_64: Ubuntu 22.04+, Debian 12+, Mint 21+)** | `SDRME_SDR-0.2.110-alpha-x86_64.AppImage` / `SDRME_SDR-0.2.110-alpha-linux-amd64.deb` | Make the AppImage executable and run it, or install the `.deb` package on Ubuntu / Debian / Mint. |
 
 ### Minimum & Recommended PC Requirements
 
@@ -117,15 +117,17 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 
 ## Highlights at a Glance
 
+- **Live Contact Map (new)** — In the FT8 / FT4 panel, click **Map** to see who calls whom on a flat world map or a globe with NASA pictures. It works without internet.
+- **Opens Where You Left It (new)** — The app and its extra windows come back at the same place, on the same monitor. After an upgrade, **What's new** lists what changed in each version.
 - **Spectrum & Waterfall** — 60 FPS WebGL2 GPU waterfall, **3D Spectrum** view, deep zoom down to `500 Hz`, Peak Hold, custom palettes, and UTC/Local time stamps.
-- **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS), LSB, USB, **ADS-B 1090 MHz Aircraft Radar**, **HFDL (ARINC 635) Global Map + Google Earth KML** (**CARTO Dark Matter** maps, *© OpenStreetMap contributors © CARTO*), **2G ALE**, **Viterbi CW Morse**, **RTTY**, **NAVTEX**, **Maritime DSC (ITU-R M.493)**, **PSK31**, **FreeDV** (Codec 2 / RADE), **M17** (Codec 2), **P25 Phase 1** (IMBE), **YSF VW** (IMBE), **D-STAR** (original AMBE), and **POCSAG**, plus live **CTCSS / PL tone** display on NFM repeaters and an HF **Signal Identifier** (STANAG, HFDL, Link-11, CODAR, OTHR, WEFAX, SITOR/NAVTEX and more).
+- **All-Mode Reception** — AM, NFM, WFM (Stereo + RDS), LSB, USB, **ADS-B 1090 MHz Aircraft Radar**, **HFDL (ARINC 635) Global Map + Google Earth KML** (choose the background map: dark, streets, terrain or satellite; *© OpenStreetMap contributors*, *OpenTopoMap (CC-BY-SA)*, *NASA GIBS / ESDIS*), **2G ALE**, **Viterbi CW Morse**, **RTTY**, **NAVTEX**, **Maritime DSC (ITU-R M.493)**, **PSK31**, **FreeDV** (Codec 2 / RADE), **M17** (Codec 2), **P25 Phase 1** (IMBE), **YSF VW** (IMBE), **D-STAR** (original AMBE), and **POCSAG**, plus live **CTCSS / PL tone** display on NFM repeaters and an HF **Signal Identifier** (STANAG, HFDL, Link-11, CODAR, OTHR, WEFAX, SITOR/NAVTEX and more).
 - **Optional External Codecs (Not Bundled)** — For licensing and patent reasons, **AMBE+2** (`DMR`, `YSF DN/V-D1`, `NXDN`, `P25 Phase 2`; DVSI US patent `US 8,359,197 B2`, active in the US until **20 May 2028**), **HD Radio (`libnrsc5`, Xperi HDC)**, and **ETSI TETRA** are **not** bundled. Click **Setup / Install…** on the banner when selecting those modes to install them locally in 1 click via the guided **External Codecs Setup** wizard (Windows uses **MSYS2 UCRT64** / **WinLibs** — no WSL or reboot required). Sync, metadata, and trunk following always work built-in.
 - **Pictures: SSTV & WEFAX** — 20 SSTV modes and HF weather charts, drawn line by line, straightened and saved automatically, with a weak-signal detector that keeps thin chart lines, and Doppler correction for FM satellites.
 - **Multi-Monitor** — Open decoded text, FT8/FT4, transcription, pictures, the Frequency Manager and the shortwave schedule in their own windows, on any monitor, with a see-through slider.
 - **Airspy & Upconverters** — Airspy HF+ / R2 / Mini on USB, and a frequency offset for the Ham It Up and SpyVerter. *(Airspy is tested with simulated radios only so far; reports are welcome.)*
 - **Network SDR** — Use a radio on another device, such as a Raspberry Pi, through `rtl_tcp`, `rsp_tcp`, SpyServer or SoapyRemote.
-- **KiwiSDR Web Receivers (new)** — No radio? Listen to HF through public receivers shared on the internet, picked from a list or a world map.
-- **Maritime DSC Ship Lookup (new)** — Click a ship number in the DSC log for its name, type, flag and photo (from Wikidata / Wikimedia Commons, where available).
+- **KiwiSDR Web Receivers** — No radio? Listen to HF through public receivers shared on the internet, picked from a list or a world map.
+- **Maritime DSC Ship Lookup** — Click a ship number in the DSC log for its name, type, flag and photo (from Wikidata / Wikimedia Commons, where available).
 - **FT8 / FT4 / WSPR** — Built-in FT8/FT4 decoder (+ JT65, JT9, JT4, Q65, FST4, FST4W & WSPR with WSJT-X installed), **GridTracker 2** UDP, opt-in **PSK Reporter** & **WSPRnet**, and automatic filter bypass/restore.
 - **Audio Cleanup & AI** — Adaptive Noise Filter, **Smart (RNNoise)** & **Super (DeepFilterNet 3)** AI voice filters, Impulse & Wideband Noise Blankers, Auto/I-Q Notch, and offline Whisper **Voice Transcription & Translation**.
 - **Station Tools** — Up to **6 simultaneous receivers**, **EiBi Shortwave Schedule** (names stations live on screen), Audio MP3, Screen MP4, I/Q WAV recording/playback, and **CAT Control** (Kenwood TS-2000 & Hamlib `rigctld`).
