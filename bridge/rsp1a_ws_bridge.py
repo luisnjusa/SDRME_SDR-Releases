@@ -4,6 +4,8 @@ Changelog (UTC):
 - 2026-12-30T05:10:00Z: Hermes Lite 2 and other openHPSDR Protocol 1 radios on the network, receive only (--hpsdr auto | host,
   bridge/hpsdr_driver.py): hw_family "hpsdr", settings hpsdr_gain_db, hpsdr_att_db, hpsdr_filter_board.
 - 2026-12-28T21:58:00Z: a crash or a hang in a radio library writes where it happened to the log (faulthandler).
+- 2026-12-30T19:40:00Z: --stop-file and SIGTERM end the bridge in order: the radio is released through its driver first. Before, the
+  app ended the process by force, and the SDRplay service needed some seconds to notice that the radio was free.
 - 2026-12-28T21:20:00Z: --exit-with-parent (Linux / macOS): the bridge ends when the app that started it is gone, so it does not keep
   the radio, the network server and port 8765. rtl_tcp: the greeting is read completely and checked.
 - 2026-12-28T19:19:00Z: KiwiSDR web receivers (--kiwi host:port, bridge/kiwi_sdr.py): one public Kiwi as the radio, within
@@ -4657,8 +4659,9 @@ async def run_server(args):
         sys.exit(3)
     ctrl.loop = asyncio.get_running_loop()
     ctrl.running = True
-    finished = asyncio.Event()  # set only by a KiwiSDR; every other radio runs until the process is stopped
+    finished = asyncio.Event()  # set by a stop request, or by a KiwiSDR that ended
     ctrl.finished = finished
+    watch_stop_request(args.stop_file, asyncio.get_running_loop(), finished)
 
     if not ctrl.native_driver:
         worker = threading.Thread(target=ctrl.stream_worker, daemon=True)
@@ -4892,17 +4895,56 @@ async def run_server(args):
     status_task = asyncio.create_task(_cat_status_loop())
     codec_task = asyncio.create_task(_codec_watch_loop())
     try:
-        async with websockets.serve(handler, args.host, args.port, max_size=None):
+        async with websockets.serve(handler, args.host, args.port, max_size=None, close_timeout=1):
             await finished.wait()
     finally:
         status_task.cancel()
         codec_task.cancel()
+        ctrl.close()  # first: the radio must be free whatever happens to the rest
+        print("[RSP1A Bridge] Radio released", flush=True)
         if cat:
             cat.stop()
         tetra.stop()
         if hd:
             hd.close()
-        ctrl.close()
+
+
+STOP_LIMIT_S = 5.0
+
+
+def watch_stop_request(stop_file, loop, finished):
+    """
+    Ends the bridge in order when the app creates stop_file (all systems) or sends SIGTERM (Linux / macOS). Windows has no
+    signal that a process without a console can answer. A driver that does not return is given up after STOP_LIMIT_S.
+    """
+    def give_up():
+        print("[RSP1A Bridge] The radio driver did not answer in time, stopping anyway", file=sys.stderr, flush=True)
+        os._exit(4)
+
+    def request():
+        timer = threading.Timer(STOP_LIMIT_S, give_up)
+        timer.daemon = True
+        timer.start()
+        try:
+            loop.call_soon_threadsafe(finished.set)
+        except RuntimeError:
+            pass  # the loop has ended already
+
+    if os.name != "nt":
+        loop.add_signal_handler(signal.SIGTERM, request)
+    if not stop_file:
+        return
+
+    def watch():
+        while not os.path.exists(stop_file):
+            time.sleep(0.1)
+        try:
+            os.remove(stop_file)
+        except OSError:
+            pass
+        request()
+
+    threading.Thread(target=watch, daemon=True).start()
 
 
 def exit_with_parent(poll_s=1.0):
@@ -4913,6 +4955,8 @@ def exit_with_parent(poll_s=1.0):
         while os.getppid() == parent:
             time.sleep(poll_s)
         os.kill(os.getpid(), signal.SIGTERM)
+        time.sleep(STOP_LIMIT_S + 1)  # still here: it hangs in a radio library
+        os._exit(4)
 
     threading.Thread(target=watch, daemon=True).start()
 
@@ -4944,6 +4988,8 @@ def main():
     parser.add_argument("--kiwi-user", default="", help="Name the owner of the KiwiSDR sees (optional)")
     parser.add_argument("--exit-with-parent", action="store_true",
                         help="End when the program that started the bridge is gone (Linux / macOS)")
+    parser.add_argument("--stop-file", default=None,
+                        help="Release the radio and end as soon as this file exists (the app creates it)")
     parser.add_argument("--ws-rate", type=int, default=250000, help="Decimated WebSocket IQ rate (Hz)")
     parser.add_argument(
         "--tetra-codec-dir",

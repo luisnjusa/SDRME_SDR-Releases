@@ -219,8 +219,37 @@ Changelog (UTC):
 - 2026-12-30T05:45:00Z: Next version (branch feature/hermes-lite-2, not released yet): Hermes Lite 2 and other openHPSDR Protocol 1 radios on the network, receive only (`npm run test:hpsdr`)
 - 2026-12-30T06:35:00Z: Next version (branch test/all-open-changes, not released yet): NAVTEX prints one new line per line end, no blank line after every text line (`npm run test:text-decoders`)
 - 2026-12-30T06:50:00Z: Released as v0.2.112-alpha (PRs 118, 119, 120 and the NAVTEX line spacing): version numbers; the "next version" texts now name the version
+- 2026-12-30T16:30:00Z: Next version (branch fix/startup-source-last-connected, not released yet): a start connects to the radio that connected last, not to one that was only picked in the list (`npm run test:network-sdr`)
+- 2026-12-30T17:45:00Z: Next version (same branch): the codec notice at the start shows OK or Missing for each external codec and fits its text to the screen
+- 2026-12-30T18:50:00Z: Next version (same branch): Voice Transcription leaves out invented subtitle credits and stops endless repeats (`python scripts/test_stt_translate.py`)
+- 2026-12-30T19:40:00Z: Next version (same branch): Disconnect releases the radio in order, and Connect stays off until the radio is free (`npm run test:bridge-stop`)
+- 2026-12-30T19:45:00Z: Next version (same branch): text size control for the aircraft list of the ADS-B window
+- 2026-12-30T19:50:00Z: Next version (same branch): the same text size control in the HFDL Global Map window
+- 2026-12-30T19:55:00Z: Next version (same branch): the ADS-B flight list is kept for the chosen time, also after a restart (`npm run test:adsb-flights`)
+- 2026-12-30T21:00:00Z: Next version (same branch): Settings > Station & Folders: one station location for all windows, and a recordings folder (`npm run test:station-folders`)
+- 2026-12-30T21:30:00Z: Next version (same branch): the current recordings folder is always shown with its full path; the text of the technical log does not name the Windows user (`server/homePath.ts`)
+- 2026-12-30T22:30:00Z: Next version (same branch): Esc leaves full screen in the desktop app, long file names wrap in the Recording menu, results of the test on Windows
+- 2026-12-30T22:45:00Z: Released as v0.2.113-alpha (PR 122): version numbers; the "next version" texts now name the version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.113-alpha (2026-12-30) — Your Location and Recordings Folder in Settings, Clean Disconnect & the Right Radio at Start
+
+- **New: your location in one place.** **Settings > Station & Folders** has your station location (QTH): a city, a grid or coordinates. ADS-B, HFDL, Propagation, the satellites of SSTV and WEFAX, and FT8 / FT4 all use it. If you change it in one of those windows, it changes everywhere. A location you already typed is taken over.
+- **New: a folder for your recordings.** Choose it in **Settings > Station & Folders**. MP3, I/Q WAV and Screen MP4 recordings are then saved there without a question each time, and a short message shows where. **File > Open recordings folder** opens it. Without a folder, everything works as before.
+- **The Technical Log no longer has your Windows user name in its text,** so you can share it when you report a problem.
+- **Esc leaves full screen** in the desktop app, and a short message tells you so when full screen starts. If a window or a menu is open, **Esc** closes that first.
+- **Fixed: a long file name ran out of the Recording menu.**
+- **Set QTH in the ADS-B window takes city names too**, with suggestions while you type.
+- **Fixed: the app could look for the wrong radio when it opened.** If you had picked another radio under **Hardware**, for example the new **Hermes Lite 2**, without connecting to it, the next start looked for that one and showed "Radio Not Found on the Network". The app now opens with the radio that connected last, and it connects by itself only to a radio that has worked before.
+- **Clear codec status at the start.** The notice about external codecs now shows a green **OK** or a red **Missing** for AMBE+2, TETRA, HD Radio and AAC. When all four are installed, it says so and leaves out the install steps.
+- **Fixed: that notice was too tall for some screens.** It is wider now, and its text gets smaller on a low screen, so you see all of it at once.
+- **Fixed: the ADS-B flight list was erased too early.** It now stays for the time you picked (**Keep 10m**, **Keep 30m**, ...), also when you close the window, disconnect the radio or close the app. **Clear** still empties it at once.
+- **Bigger text in the ADS-B and HFDL aircraft lists.** **A- / A+** in the title row, or **Ctrl + mouse wheel** over the list, sets the text size of the list and of the aircraft card. The app remembers it for each window. The standard size is a little bigger than before.
+- **Fixed: an error message when you clicked Connect soon after Disconnect.** The radio needs a moment until it is free. The button now shows **Releasing radio...** and turns back into **Connect** when the radio is ready. A message appears only for a real problem.
+- **The radio is released properly** when you click **Disconnect** or close the app. Before, the program that runs the radio was ended by force.
+- **Fixed: Voice Transcription wrote text nobody said.** On noise or in a pause, the speech model can write the credit of a subtitle maker, for example "Υπότιτλοι AUTHORWAVE", which the translation turned into "Tradução e Sincronia:". These credits are now removed, and speech next to them stays. This filter needs more testing: please tell us if you still see such lines.
+- **Fixed: endless letters or words in a transcript or a translation.** When the translator gets stuck on a line, you see the original text with a short note.
 
 ## v0.2.112-alpha (2026-12-30) — Which Short Wave Bands Work Now, Frequency Manager as a Table & Hermes Lite 2
 

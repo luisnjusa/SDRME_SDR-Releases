@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.112-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.113-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -70,7 +70,7 @@ Follow these steps the first time you open the app:
 
 1. **Plug in your radio** (with its antenna attached).
 2. In the top-left **Signal Source** box, choose **SDR Live** (leave **Hardware** on **Auto**) and click **Connect**.
-3. Listen: the sound starts **by itself** as soon as the radio is connected, and stops when you click **Disconnect**. To silence it for a moment, press **M** (mute).
+3. Listen: the sound starts **by itself** as soon as the radio is connected, and stops when you click **Disconnect**. To silence it for a moment, press **M** (mute). After **Disconnect**, the button shows **Releasing radio...** for a moment. You can connect again when it says **Connect**.
 4. Click the **FM-BC** button under **Band** on the radio faceplate to jump to local FM broadcast radio — then click any tall bright peak on the colorful graph to hear a station immediately!
 
 If you do not hear anything yet, check two quick things:
@@ -207,6 +207,28 @@ Whenever you find a station you want to visit again, click the small **Bookmark*
 
 ---
 
+## Your Location and Your Recordings Folder
+
+Open **Settings > Station & Folders**. You need to do this only once.
+
+![Settings, Station and Folders](guide/snap-station-folders.png)
+
+**Station location (QTH):** type a **city** (`Paris, France`), a **grid** (`FN31pr`) or **coordinates** (`41.88, -87.63`) and click **Save**. The line below shows the place that was found. These windows use it:
+
+- **ADS-B** and **HFDL**: centre of the map, distance and direction. Coordinates or a 6-character grid give the best distances.
+- **Propagation**: which bands work where you are.
+- **SSTV** and **WEFAX**: frequency correction of satellites.
+- **FT8 / FT4**: your **Grid**. If you use a short grid of 4 characters, it stays short.
+
+You can also change the location in one of those windows. It is the same location, so it changes everywhere. **Remove** forgets it. It stays on your computer; only the FT8 / FT4 grid is sent out, and only if you switch on spot reports.
+
+**Recordings folder:** the box shows the current folder on your computer. At first that is your Downloads folder, for example `C:\Users\YourName\Downloads`. Click **Always save here** to keep it, or **Choose folder...** for another one. From then on, **MP3**, **I/Q WAV** and **Screen MP4** recordings are saved there by themselves, and a short message shows the file. **Open folder** shows them; in the desktop app **File > Open recordings folder** does the same.
+
+- Until then, the desktop app asks where to save each recording, and a browser puts it with your other downloads. **Use default** goes back to this.
+- If the folder cannot be used, for example because a USB drive is unplugged, the recording is not lost: it is offered as a download.
+
+---
+
 ## Identifying Shortwave Broadcasts (SW Schedule)
 
 Shortwave radio carries international stations from around the world, and they change frequencies throughout the day. SDRMe Spectrum uses the free **EiBi** worldwide schedule to tell you *who* you are hearing right now:
@@ -225,7 +247,7 @@ Short wave comes back to earth from a mirror high in the sky, and the sun change
 
 ![Propagation window](guide/snap-propagation.png)
 
-1. The first time, type your **city** and press **OK**. A Maidenhead grid or coordinates work too. If you already typed your grid for FT8 / FT4 or your location for SSTV, it is used by itself. Your place stays on your computer.
+1. The first time, type your **city** and press **OK**. A Maidenhead grid or coordinates work too. If you already set your location in **Settings > Station & Folders** or in another window, it is used by itself. Your place stays on your computer.
 2. Look at the **faces**: green smiles (**Good**), yellow is **So-so**, orange is **Weak**, and grey is **Asleep**: that band is quiet now.
 3. Click **Listen on ...**, or any face, to tune to that band.
 4. The line at the bottom tells you which band gets good **next**, and at what time.
@@ -291,7 +313,7 @@ Leave **Advanced: bridge address** below **Connect** as it is. It is not for the
 | **SpyServer** | Airspy R2, Mini, HF+ and RTL-SDR | Airspy's SpyServer program | `5555` |
 | **Soapy** | Other radios, for advanced users | `SoapySDRServer --bind` | `55132` |
 
-- **After a restart, the app remembers the server type, address and port** and connects again by itself.
+- **After a restart, the app remembers the server type, address and port** and connects again by itself, if this server was the last radio that connected.
 - **Server switched off?** If the app cannot reach your last radio or server when it opens, it shows one message and **Hardware** goes back to **Select a signal source...**. It does not keep trying. When the server is on again, pick **Network SDR** (the list shows the saved address and port) and click **Connect**.
 - **If the network drops**, click **Disconnect** and then **Connect**. The app does not reconnect by itself.
 - **Choppy sound?** Use a network cable instead of Wi-Fi, or pick a smaller **Bandwidth**.
@@ -473,7 +495,7 @@ If a WEFAX chart does not start by itself, click **Start now**. **Stop** ends a 
 
 1. In the SSTV window, open the **Tune** list and pick a satellite below the frequencies, such as **ISS (ARISS) 145.800**. The radio tunes to it, and **Auto Doppler** and **Location** switch on. Most satellites send pictures only during announced events.
    - Not in the list? Pick **Other satellite**, type a part of its name or its **NORAD ID**, choose it from the suggestions, and tune to its frequency.
-2. Type your **Location** in one of three ways. The app remembers it.
+2. Type your **Location** in one of three ways and press **Set**. It is the same location as in **Settings > Station & Folders**, so you may have it already.
    - a grid square: `FN31` or `FN31pr`
    - a major city: `Chicago, IL` or `Paris, France`
    - GPS coordinates: `41.88, -87.63` or `41°53'N 87°38'W`
@@ -489,8 +511,9 @@ SDRMe Spectrum includes built-in aviation and HF link decoders that run right in
 
 ### ADS-B 1090 MHz Radar
 1. Click **Digital > ADS-B**. The app automatically tunes to **`1090.000 MHz`** at **2.0 MSPS** Zero-IF and runs LNA / RF gain optimization for clean Mode S reception (supported on SDRplay and RTL-SDR).
-2. The floating radar window plots live aircraft over a map with range rings, trails, and altitude colors. Set lost-aircraft retention to **2m**, **10m**, **30m**, **1h**, or a **Custom** duration.
+2. The floating radar window plots live aircraft over a map with range rings, trails, and altitude colors. Set lost-aircraft retention (**Keep**) to **2m**, **10m**, **30m**, **1h**, or a **Custom** duration. The flights stay in the list for that time after they were last heard, also when you close the window or the app. **Clear** empties the list.
 3. Click any aircraft in the table or on the map to open its public flight card showing **photo**, **ICAO hex**, **registration**, **aircraft type**, **owner/airline**, GPS-verified **origin → destination route**, and links to **ADS-B Exchange** and **FlightAware**.
+   To make the text of the list bigger or smaller, click **A+** or **A-** next to **List**, or turn the mouse wheel over the list while you hold **Ctrl**.
 
 ### Aircraft in 3D
 Click **3D** in the title row to see the aircraft in the air above the map, as in Google Earth; **Radar** goes back to the range rings. The app remembers your choice.
@@ -537,6 +560,7 @@ Found an error on an OpenStreetMap map? Anyone can [report it](https://www.opens
 2. Pick a channel from the **Tune** dropdown (or click any frequency pill in the **Stations** tab) — reception starts automatically in USB (`1800 Bd` BPSK / PSK4 / PSK8). The badge flips from **HUNTING** to **SYNC** on valid CRC frames.
 3. All **16 ARINC ground stations** are shown on the map (highlighting heard stations and HF radio link arcs to aircraft). Click **Export KML** anytime to save tracks, trails, ground stations, and links for **Google Earth** (`.kml`).
 4. Click any aircraft in the list or on the map to load the same **public flight lookup card** used in ADS-B (photo, ICAO hex, registration, model, operator, route, and `ADS-Bx` / `FlightAware` links — resolved by ICAO hex, tail registration, or callsign).
+5. **A+** and **A-** in the title row, or the mouse wheel over the list while you hold **Ctrl**, change the text size of the lists and the flight card.
 
 ### 2G ALE (MIL-STD-188-141A)
 Select **Digital > ALE** and pick a channel from the preset dropdown (or tune any HF ALE channel in USB). Decoded `TO`, `TIS`, `TWAS`, `TWS` soundings, `CMD`, and `AMD` text messages appear in the shared Message Log.
@@ -576,6 +600,8 @@ Want live closed-captions for voice channels (or offline translation from Englis
 1. Click **Transcribe** in the **Receivers** bar and switch on **RX1** (or any extra receiver).
 2. Runs **100 % offline** on your own PC using Whisper (requires one-time setup: `pip install faster-whisper` from source, or **Help > Install Voice Transcription...** in the desktop app).
 3. Highlights spoken amateur callsigns (like *"Kilo Delta Two Foxtrot Alpha Bravo"* → **`KD2FAB`**), splits long pauses into neat paragraphs, and saves transcripts as `.txt` or `.csv`.
+4. On noise or in a pause, the speech model can invent text. The app removes the known inventions, such as subtitle credits and endless repeats. This filter is new and still being tested. If you still see odd lines, raise **Voice detect** by 2 or 3 dB, use the squelch, or pick the spoken language instead of **Auto**.
+5. **Translation unavailable** under a line means that the line could not be translated. You see the original text.
 
 ### Reading DSC Calls
 1. Click **Digital**, then **DSC**, and pick a frequency in the **Tune** box next to the log's title. 8414.5 kHz is often busy. Leave the polarity on **AUTO**.
@@ -683,6 +709,8 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 | Action | Shortcut |
 |---|---|
 | Open this User Manual | **F1** |
+| Full screen on or off (desktop app) | **F11** |
+| Close the open window or menu, or leave full screen (desktop app) | **Esc** |
 | Show / hide the Left Control Rack | **Ctrl+B** |
 | Go back to previous station & mode (Undo tune) | **Ctrl+Z** |
 | Go forward in station history | **Ctrl+Y** or **Ctrl+Shift+Z** |
@@ -729,6 +757,8 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   2. Make sure no other SDR app (SDRuno, SDR#, WSJT-X direct) is currently using the radio.
   3. On Windows, check that the **SDRplay API** (for any SDRplay RSP) or **Zadig WinUSB** driver (for RTL-SDR) is installed. An Airspy needs neither.
   4. Check **Settings > Technical Log** (desktop app: **Help > Technical Log...**) for plain-language details you can copy if you ask for help. The file is `%LOCALAPPDATA%\SDRME_SDR\logs\sdrme_technical.log` on Windows and `~/.config/SDRME_SDR/logs/sdrme_technical.log` on Linux.
+- **Which radio does the app connect to when it opens?**
+  - The one that connected last. If you only pick another radio in the **Hardware** list, without a successful **Connect**, the next start goes back to the radio that worked. A KiwiSDR always waits for your click on **Connect**.
 - **Hardware says "Select a signal source..." and Connect is grey**
   - The app could not reach your last radio when it opened, so it stopped trying. Plug the radio in or switch the server on, click the refresh arrow next to **SDRplay API**, pick your radio under **Hardware**, and click **Connect**.
 - **Every station is at the wrong frequency, or HF is empty**
@@ -827,6 +857,8 @@ You already have a 64-bit `libfdk-aac`? Open **Advanced** and select it there.
 The **SDRME_SDR Hardware Bridge** (`bridge/`) is free software under the **GNU General Public License v3.0 or later** (`LICENSE`), with its full source code on [GitHub](https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge). The **SDRMe Spectrum app** (UI, browser decoders, and local server) is a separate program provided free for personal use while its source code remains private (`LICENSE-APP.txt`); it contains no third-party GPL code and communicates with the bridge only over local loopback connections.
 
 None of **ETSI TETRA**, **AMBE+2** (`3600x2450`), **AAC / xHE-AAC** (DRM radio), or precompiled **HD Radio (`libnrsc5`)** are shipped in SDRME_SDR. You may supply your own external `libmbe` DLL / `.so` (**Help > External AMBE+2 Vocoder...**) or `libnrsc5` DLL / `.so` (**Help > External HD Radio (nrsc5)...**, or build it with `bridge/nrsc5/build_nrsc5.sh`) and select it from the matching panel. Map backgrounds on the ADS-B Radar and HFDL Global Map come from **OpenStreetMap** (`© OpenStreetMap contributors`), **OpenTopoMap** (`CC-BY-SA`) or **NASA GIBS**, as you choose. **Third-party notices** in **Settings > Licences** (desktop app: **Help > Licences and Credits**) lists every open-source library, online data service, map attribution, and patent note.
+
+**Is a codec installed?** The notice at the start shows a green **OK** or a red **Missing** for each one. To see this later, open **Setup / Install Codecs...** from the banner of a digital mode, or the codec entries in the **Help** menu of the desktop app.
 
 **New versions:** the app looks for one at every start and every hour, and shows an **Update** button in the top bar. To look at once, click **Check for Updates** in **Settings > About**. It offers the file for your system: the installer on Windows, the `.deb` (Ubuntu, Debian, Mint) or the AppImage (other distributions) on Linux.
 

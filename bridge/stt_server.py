@@ -21,6 +21,10 @@ Changelog (UTC):
 - 2026-12-14T05:55:00Z: v0.2.61-alpha (branch stt-ui-options): fix SentencePiece detokenization leaving U+2581 (`▁`)
   word-boundary symbols in translated output (e.g. Argos `en_pb` / `en_pt` whose CTranslate2 `shared_vocabulary.json`
   has 60k tokens beyond the bundled `sentencepiece.model`); join pieces and replace `▁` with space directly.
+- 2026-12-30T18:50:00Z: text nobody said (next version, branch fix/startup-source-last-connected): invented subtitle
+  credits are cut out before the translation (strip_credits), endless repeats are shortened (collapse_repeats), the
+  translator is stopped when it loops and the original text is shown (TranslatorLoop), pieces without letters are not
+  translated, polite words such as "thank you" are dropped only when the model is unsure of them.
 
 Run by the local server (server.ts: POST /api/stt/start) as:
     python bridge/stt_server.py --host 127.0.0.1 --port 8766
@@ -87,12 +91,118 @@ HAM_PROMPT = (
 )
 
 # Whisper's well-known inventions on noise / music. A segment whose whole text is one of these is dropped.
+# Compared without upper case and without punctuation at the ends (_plain). Subtitle credits are in CREDIT_PATTERNS.
 HALLUCINATIONS = {
-    "thank you.", "thank you", "thanks for watching!", "thank you for watching.", "thank you for watching!",
-    "thanks for watching.", "please subscribe.", "subscribe to the channel.", "you", "bye.", "bye!", ".", "...",
-    "subtitles by the amara.org community", "música", "[music]", "(music)", "♪", "gracias.", "merci.",
-    "untertitel im auftrag des zdf, 2017", "sous-titrage st' 501",
+    "thanks for watching", "thank you for watching", "please subscribe", "subscribe to the channel",
+    "música", "music", "продолжение следует", "спасибо за просмотр", "ご視聴ありがとうございました", "시청해주셔서 감사합니다",
 }
+
+# Also typical inventions on noise, but people say them on the air too: dropped only when the model is unsure.
+MAYBE_HALLUCINATIONS = {
+    "thank you", "thank you very much", "you", "bye", "gracias", "muchas gracias", "merci", "obrigado", "obrigada",
+    "danke", "vielen dank", "grazie", "спасибо", "ευχαριστώ", "σας ευχαριστώ", "ευχαριστώ πολύ",
+}
+
+# Whisper learned from subtitled videos and writes the subtitlers' credits when it hears noise or a pause, alone or
+# joined to real speech. Each pattern covers the credit only, so the speech around it stays.
+_CAPTION_WORDS = (
+    r"(?:subtitles?|captions?|closed captions?|subtítulos?|subtitulado|legendas?|legendagem|sous-titres?|sous-titrage|"
+    r"untertitel|untertitelung|sottotitoli|ondertiteling|ondertitels?|ondertiteld|napisy|titulky|undertexter|undertekster|"
+    r"teksting|tekstet|tekstitys|feliratok?|altyazı|subtitrarea?|υπότιτλοι|υποτιτλισμός|субтитры|субтитри|титры)"
+)
+CREDIT_PATTERNS = [re.compile(p, re.IGNORECASE) for p in (
+    # "Υπότιτλοι AUTHORWAVE", with small spelling changes
+    r"(?:υπότιτλοι|υποτιτλισμός|subtitles?)?\W{0,3}\bauthor\s?-?wave\b",
+    # "Субтитры создавал DimaTorzok", "Субтитры сделал ...", "Субтитри створив ..."
+    _CAPTION_WORDS + r"\s+(?:\w+\s+){0,3}(?:dima\s?torzok|дима\s?торзок)\b",
+    r"\bdima\s?torzok\b",
+    r"субтитры\s+(?:делал|сделал|создал|создавал|подготовил|подогнал)\w*\s+[«\"]?\w+[»\"]?",
+    # "Редактор субтитров А.Семкин Корректор А.Егорова"
+    r"редактор\s+субтитров\s+(?:\w\.\s*){1,2}\w+",
+    r"корректор\s+(?:\w\.\s*){1,2}\w+",
+    # "Subtitles by the Amara.org community" and the same in other languages
+    _CAPTION_WORDS + r"[^.!?\n]{0,60}?\bamara\s?\.\s?org\b(?:[\s-]+(?:community|gemeinschaft|gemenskapen|gemeenschap|közösség))?",
+    # Broadcasters and subtitle companies
+    r"untertitel(?:ung)?\s+(?:im\s+auftrag\s+)?des\s+(?:zdf|ard|wdr|ndr|swr|br|mdr)(?:\s+für\s+funk)?(?:,?\s*(?:19|20)\d\d)?",
+    r"sous-titrage\s+(?:st\s?['’]\s?501|société\s+radio-canada|fr\s?\?)",
+    r"sottotitoli\s+(?:e\s+revisione\s+)?a\s+cura\s+di\s+qtss",
+    r"altyazı\s+m\.\s?k\b",
+    r"titulky\s+vytvořil\s+johnyx",
+    r"(?:tekstet|teksting)\s+av\s+nicolai\s+winther",
+    r"(?:transcription|subtitles|captions)\s+by\s+castingwords",
+    r"transcrição\s+e\s+legendas\s+pedro\s+negri",
+    r"한글\s?자막\s+by\s+\w+",
+    r"字幕\s*由\s*amara\.org\s*社[区區]提供",
+    r"中文字幕志[愿願]者\s*\w{2,4}",
+)]
+# A whole segment such as "Subtitles by somebody" or "Legendas: Nome Sobrenome": caption word, connector, a few words.
+CREDIT_LINE = re.compile(
+    r"^\W*" + _CAPTION_WORDS + r"\s*(?::|\b(?:by|por|pela|pelo|par|von|di|door|av|af|przez|από)\b)\s*[^\s.!?]+(?:[\s.]+[^\s.!?]+){0,4}[\s.!?]*$",
+    re.IGNORECASE,
+)
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"^[\W_]+|[\W_]+$", "", text.strip().lower())
+
+
+def strip_credits(text: str) -> str:
+    """Removes invented subtitle credits; the rest of the text is kept."""
+    out = " ".join(s for s in _split_sentences(text) if not CREDIT_LINE.match(s))
+    for pat in CREDIT_PATTERNS:
+        out = pat.sub(" ", out)
+    if out == " ".join(_split_sentences(text)):
+        return text.strip()
+    out = re.sub(r"\s+", " ", out).strip()
+    out = re.sub(r"^[\s.,;:!?…-]+", "", out)      # punctuation that belonged to the credit
+    return out if _plain(out) else ""
+
+
+def is_prompt_echo(text: str) -> bool:
+    """On noise Whisper can repeat HAM_PROMPT ("QSL, QRZ, 59, roger, over."): 5 or more of its words, in its order."""
+    words = re.findall(r"[\w-]+", text.lower())
+    prompt = iter(re.findall(r"[\w-]+", HAM_PROMPT.lower()))
+    return len(words) >= 5 and all(w in prompt for w in words)
+
+
+MAX_REPEATS = 5     # more repeats in a row than this are a loop of the model, not speech ("CQ CQ CQ CQ" stays)
+KEEP_REPEATS = 3
+
+
+def collapse_repeats(text: str) -> str:
+    """Shortens endless repeats: "aaaaaaaa", "hahahahahaha", "the same words the same words ...". Digits are kept."""
+    # One character or a short group inside a word
+    out = re.sub(r"([^\W\d_])\1{%d,}" % MAX_REPEATS, r"\1\1\1", text)
+    out = re.sub(r"([^\w\s])\1{%d,}" % MAX_REPEATS, r"\1\1\1", out)
+    out = re.sub(r"((?:[^\W\d_]|-){2,12}?)\1{%d,}" % MAX_REPEATS, r"\1\1\1", out)
+    # A word or a phrase of up to 12 words
+    words = out.split()
+    keys = [_plain(w) or w for w in words]
+    res: list[str] = []
+    i = 0
+    while i < len(words):
+        for n in range(1, 13):
+            unit = keys[i:i + n]
+            if len(unit) < n or all(k.isdigit() for k in unit):
+                continue
+            reps = 1
+            while keys[i + reps * n:i + (reps + 1) * n] == unit:
+                reps += 1
+            if reps > MAX_REPEATS:
+                res.extend(words[i:i + KEEP_REPEATS * n])
+                i += reps * n
+                break
+        else:
+            res.append(words[i])
+            i += 1
+    return " ".join(res)
+
+
+class TranslatorLoop(RuntimeError):
+    """The translation model repeats itself instead of ending the sentence."""
+
+    def __init__(self):
+        super().__init__("the translator got stuck on this line, so the original text is shown")
 
 
 def default_model_dir() -> str:
@@ -278,19 +388,36 @@ class _ArgosPairTranslator:
         sp.load(tok_path)
         self._sp = sp
 
-    def translate(self, text: str) -> str:
-        sentences = _split_sentences(text)
-        if not sentences:
-            return ""
+    def _encode(self, sentence: str) -> list[str]:
         if self._sp is not None:
-            batch = [self._sp.encode(s, out_type=str) for s in sentences]
-            results = self.translator.translate_batch(batch, beam_size=4, max_decoding_length=256)
-            # [2026-12-14T05:55:00Z] Original: return " ".join(self._sp.decode(r.hypotheses[0]).strip() for r in results if r.hypotheses).strip()
-            return " ".join(_decode_sp_tokens(r.hypotheses[0]) for r in results if r.hypotheses).strip()
+            return self._sp.encode(sentence, out_type=str)
         assert self._bpe is not None
-        batch = [self._bpe.encode(s) for s in sentences]
-        results = self.translator.translate_batch(batch, beam_size=4, max_decoding_length=256)
-        return " ".join(self._bpe.decode(r.hypotheses[0]).strip() for r in results if r.hypotheses).strip()
+        return self._bpe.encode(sentence)
+
+    def _decode(self, tokens: list[str]) -> str:
+        # [2026-12-14T05:55:00Z] Original: self._sp.decode(tokens).strip()
+        return _decode_sp_tokens(tokens) if self._sp is not None else self._bpe.decode(tokens).strip()
+
+    def _translate_sentence(self, sentence: str) -> str:
+        tokens = self._encode(sentence)
+        # A translation is about as long as its source. One that reaches this limit did not end by itself.
+        limit = 3 * len(tokens) + 24
+        # The second try forbids repeats. It is not used first, because it can change good translations.
+        for guards in ({}, {"no_repeat_ngram_size": 3, "repetition_penalty": 1.2}):
+            results = self.translator.translate_batch([tokens], beam_size=4, max_decoding_length=limit, **guards)
+            if not results or not results[0].hypotheses:
+                return ""
+            hyp = results[0].hypotheses[0]
+            out = self._decode(hyp)
+            source_repeats = collapse_repeats(sentence) != " ".join(sentence.split())
+            if len(hyp) < limit and (source_repeats or collapse_repeats(out) == " ".join(out.split())):
+                return out
+        raise TranslatorLoop()
+
+    def translate(self, text: str) -> str:
+        # A piece without any letter or digit ("...", "-") makes the model invent a sentence: leave it as it is.
+        parts = [self._translate_sentence(s) if _plain(s) else s for s in _split_sentences(text)]
+        return " ".join(p for p in parts if p).strip()
 
 
 class LocalTranslator:
@@ -529,9 +656,11 @@ def check_environment() -> dict:
     return info
 
 
-def is_hallucination(text: str) -> bool:
-    t = text.strip().lower()
-    return not t or t in HALLUCINATIONS
+def is_hallucination(text: str, no_speech_prob: float = 0.0, avg_logprob: float = 0.0) -> bool:
+    t = _plain(text)
+    if not t or t in HALLUCINATIONS:
+        return True
+    return t in MAYBE_HALLUCINATIONS and (no_speech_prob > 0.3 or avg_logprob < -0.6)
 
 
 class Engine:
@@ -702,16 +831,20 @@ class Engine:
         )
         out = []
         for s in segments:
-            text = s.text.strip()
-            if is_hallucination(text):
+            text = collapse_repeats(strip_credits(s.text))
+            if is_hallucination(text, s.no_speech_prob, s.avg_logprob):
                 continue
             if s.no_speech_prob > 0.6 and s.avg_logprob < -0.8:
+                continue
+            if s.no_speech_prob > 0.5 and prompt and is_prompt_echo(text):
+                continue
+            if s.no_speech_prob > 0.85 and s.avg_logprob < -0.5:
                 continue
             if s.compression_ratio > 2.4:
                 continue
             out.append({"start": round(s.start, 2), "end": round(s.end, 2), "text": text,
                         "avg_logprob": round(s.avg_logprob, 3), "no_speech_prob": round(s.no_speech_prob, 3)})
-        text_joined = " ".join(o["text"] for o in out).strip()
+        text_joined = collapse_repeats(strip_credits(" ".join(o["text"] for o in out)))   # also across segments
         confidence = None
         if out:
             import math

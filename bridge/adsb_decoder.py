@@ -7,6 +7,8 @@ Changelog (UTC):
   (callsign, category, baro/GNSS altitude, ground velocity/heading/vertical rate, global & local CPR
   latitude/longitude), DF4/5/11/20/21 altitude & squawk extraction, and live aircraft tracking.
 - 2026-12-29T19:00:00Z: The trail covers 10 minutes (was under a minute) and has the altitude of each point.
+- 2026-12-30T19:55:00Z: configure() takes the flights that the app kept from before ("kept"), so a new bridge goes on with
+  them. An old position (POSITION_MAX_AGE_SEC) is no longer the reference for a single position message.
 """
 
 from __future__ import annotations
@@ -27,6 +29,8 @@ except ImportError:
 # Trail of an aircraft: a point at most every 5 s, 10 minutes in all
 TRAIL_STEP_SEC = 5.0
 TRAIL_POINTS = 120
+# One position message alone is only clear within about 330 km of a known place. A fast aircraft flies that in 20 minutes.
+POSITION_MAX_AGE_SEC = 600.0
 
 # Mode S CRC-24 generator polynomial: x^24 + x^23 + x^22 + x^21 + x^20 + x^19 + x^18 + x^17 +
 # x^16 + x^15 + x^14 + x^13 + x^12 + x^10 + x^3 + 1 = 0x1FFF409
@@ -654,6 +658,10 @@ class AdsbDecoder:
                 self._preambles = 0
                 self._recent_frame_times.clear()
 
+            kept = cmd.get("kept")
+            if isinstance(kept, list):
+                self._take_over(kept, time.time())
+
             was = self._enabled
             self._enabled = want
             if want and (self._thread is None or not self._thread.is_alive()):
@@ -669,6 +677,45 @@ class AdsbDecoder:
                         break
 
         self._emit_state(force=True)
+
+    def _take_over(self, kept: List[Any], now: float) -> None:
+        """Flights from before this bridge was started, in the format of snapshot(). Call with the lock held."""
+        def num(v: Any) -> Optional[float]:
+            return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+
+        for k in kept:
+            if not isinstance(k, dict) or not isinstance(k.get("icao"), str) or num(k.get("ageSec")) is None:
+                continue
+            seen = now - max(0.0, k["ageSec"])
+            if seen < now - self._stale_sec:
+                continue
+            trail = [
+                [p[0], p[1], num(p[2]) if len(p) > 2 else None]
+                for p in (k.get("trail") or []) if isinstance(p, list) and len(p) >= 2 and num(p[0]) is not None and num(p[1]) is not None
+            ]
+            old = {
+                "callsign": str(k.get("callsign") or ""), "category": str(k.get("category") or ""),
+                "squawk": str(k.get("squawk") or ""),
+                "altitude_ft": num(k.get("altitudeFt")), "speed_kt": num(k.get("speedKt")),
+                "heading_deg": num(k.get("headingDeg")), "vert_rate_fpm": num(k.get("vertRateFpm")),
+                "lat": num(k.get("lat")), "lon": num(k.get("lon")),
+                "distance_km": num(k.get("distanceKm")), "bearing_deg": num(k.get("bearingDeg")),
+            }
+            count = int(num(k.get("msgCount")) or 0)
+            ac = self._aircraft.get(k["icao"])
+            if ac is None:
+                self._aircraft[k["icao"]] = {
+                    "icao": k["icao"], **old, "rssi_db": num(k.get("rssiDb")) or 0.0, "msg_count": count,
+                    "first_seen": seen, "last_seen": seen, "trail": trail[-TRAIL_POINTS:], "_trail_ts": seen, "_pos_ts": seen,
+                    "_cpr_even": None, "_cpr_odd": None,
+                }
+            elif seen < ac["first_seen"]:  # heard again already; otherwise the app has it from this bridge
+                for name, value in old.items():
+                    if ac[name] in (None, ""):
+                        ac[name] = value
+                ac["msg_count"] += count
+                ac["first_seen"] = seen
+                ac["trail"] = (trail + ac["trail"])[-TRAIL_POINTS:]
 
     def stop(self) -> None:
         self._enabled = False
@@ -725,9 +772,11 @@ class AdsbDecoder:
                     "bearing_deg": None,
                     "rssi_db": rssi_db,
                     "msg_count": 0,
+                    "first_seen": ts,
                     "last_seen": ts,
                     "trail": [],
                     "_trail_ts": 0.0,
+                    "_pos_ts": 0.0,
                     "_cpr_even": None,
                     "_cpr_odd": None,
                 }
@@ -764,7 +813,7 @@ class AdsbDecoder:
                 od = ac["_cpr_odd"]
                 if ev is not None and od is not None and abs(ev[2] - od[2]) <= 10.0:
                     pos = cpr_decode_global(ev[0], ev[1], ev[2], od[0], od[1], od[2])
-                elif ac["lat"] is not None and ac["lon"] is not None:
+                elif ac["lat"] is not None and ac["lon"] is not None and ts - ac["_pos_ts"] <= POSITION_MAX_AGE_SEC:
                     pos = cpr_decode_local(decoded["cpr_lat"], decoded["cpr_lon"], is_odd, ac["lat"], ac["lon"])
                 elif self._ref_lat is not None and self._ref_lon is not None:
                     pos = cpr_decode_local(decoded["cpr_lat"], decoded["cpr_lon"], is_odd, self._ref_lat, self._ref_lon)
@@ -783,6 +832,7 @@ class AdsbDecoder:
                     if valid:
                         ac["lat"] = round(lat, 5)
                         ac["lon"] = round(lon, 5)
+                        ac["_pos_ts"] = ts
                         trail = ac["trail"]
                         moved = not trail or abs(trail[-1][0] - ac["lat"]) > 0.0005 or abs(trail[-1][1] - ac["lon"]) > 0.0005
                         if moved and ts - ac["_trail_ts"] >= TRAIL_STEP_SEC:

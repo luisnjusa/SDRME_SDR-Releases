@@ -1,10 +1,10 @@
 <!--
 Changelog (UTC):
-- 2026-12-30T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.112-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
+- 2026-12-30T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.113-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.112-alpha` (2026-12-30) · **Progress:** **83 live** / **30 planned** (**73%** across 10 core subsystems)
+**Current version:** `v0.2.113-alpha` (2026-12-30) · **Progress:** **84 live** / **30 planned** (**74%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -29,7 +29,7 @@ flowchart TB
   end
 
   subgraph S2["02 · TUNING & SPECTRUM"]
-    tuning["<b>VFO, Multi-Receiver & S-Meters</b><br/>11 live · +1 planned"]
+    tuning["<b>VFO, Multi-Receiver & S-Meters</b><br/>12 live · +1 planned"]
     spectrum["<b>FFT Spectrum, Waterfall & 3D</b><br/>6 live · +3 planned"]
   end
 
@@ -108,7 +108,7 @@ flowchart TB
 | ✅ Live | **Hermes Lite 2 / openHPSDR (network)** | `v0.2.112` | Left panel → Signal Source → SDR Live → Hardware → Hermes Lite 2 / HPSDR | Receive only, over the network cable: found by itself, 192 or 384 kHz up to 38.4 MHz, gain, N2ADR filter board. Tested with a simulated radio only so far, not with a real one. |
 | 🟡 Planned | **ADALM-Pluto (up to 6 GHz)** | — | Planned · Signal Source | Future enhancement: the PlutoSDR as a normal radio option, receive only, with tuning up to 6 GHz (the app stops at 2 GHz today). A user with the radio offered a driver and testing. |
 
-### Stage 2 · Tuning & Spectrum (17/21 Live · 81%)
+### Stage 2 · Tuning & Spectrum (18/22 Live · 82%)
 *VFOs, multi-receiver slicing, FFT & 3D waterfall*
 
 #### VFO, Multi-Receiver & S-Meters
@@ -126,6 +126,7 @@ flowchart TB
 | ✅ Live | **Frequency Display Styles (5 Looks)** | `v0.2.71` | Settings → Appearance → Frequency Display | Classic dark window, or a vintage backlit Amber LCD, Light Amber LCD, Green LCD or glowing Teal VFD for the frequency readout; set on its own, so any display mixes with any S-meter. |
 | ✅ Live | **Spectrum Bevel** | `v0.2.80` | Settings → Appearance → Spectrum Bevel | Recessed bevel frame with rounded corners around the spectrum and waterfall; paint-only overlay that never resizes the display or blocks clicks; follows the theme; on by default. |
 | ✅ Live | **Button Click Sound** | `v0.2.112` | Settings → Appearance → Button Click Sound | Short key click on the buttons of the radio panel, with a volume control; plays on the default device, never in recordings; on by default. |
+| ✅ Live | **Station Location & Recordings Folder** | `v0.2.113` | Settings → Station & Folders | One location (city, grid or coordinates) for ADS-B, HFDL, Propagation, satellites and FT8 / FT4, and one folder for all recordings. |
 | 🟡 Planned | **Per-RX Routing, Drag & Scan** | — | Planned · Receivers strip | Drag RX2–RX6 markers on the spectrum, route each receiver to its own audio device or L/R channel, record per-RX, and add priority channel scanning. |
 
 #### FFT Spectrum, Waterfall & 3D
