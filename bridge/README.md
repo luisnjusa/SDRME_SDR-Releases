@@ -1,6 +1,7 @@
 <!--
 Changelog (UTC):
 - 2026-12-23T03:05:00Z: Created: the bridge is published on SDRME_SDR-Releases as source code
+- 2026-12-29T23:45:00Z: Next version (branch feature/drm-decoder, not released yet): built-in DRM (Digital Radio Mondiale) decoder with AAC and xHE-AAC (`npm run test:drm-decoder`)
 -->
 # SDRME_SDR bridge: source code
 
@@ -25,6 +26,7 @@ You need Python 3.12. Run the commands in the folder that contains `bridge` and 
 
 | Folder | Library | Command |
 |---|---|---|
+| `drm` | DRM | `bash bridge/drm/build_drm_lib.sh --win64` |
 | `freedv` | FreeDV, M17 | `bash bridge/freedv/build_freedv_libs.sh --win64` |
 | `wsjtx` | FT8 / FT4 | `bash bridge/wsjtx/build_ftx_lib.sh --win64` |
 | `soapysdr` | SoapyRemote | `bash bridge/soapysdr/build_soapy_remote.sh --win64` |

@@ -9,6 +9,10 @@
  *   The SNR is measured the WSJT-X way (signal power over the noise in 2500 Hz) from the decoder's own waterfall;
  *   ft8_lib itself only gives a sync score. A callsign hash table is kept between calls (like WSJT-X), so
  *   <hashed> callsigns of later messages are resolved once the full callsign was heard.
+ * - 2026-12-29T18:40:00Z: DXpedition (Fox) messages "K1ABC RR73; W9XYZ <KH1/KH7Z> -08" (type 0.1), which ft8_lib does not
+ *   unpack, so they were lost. Also in ftx_encode_tones.
+ * - 2026-12-29T19:20:00Z: Contest messages, lost for the same reason: ARRL Field Day (0.3, 0.4), ARRL RTTY Roundup (3) and
+ *   EU VHF (5). Layouts and the section / state lists as in WSJT-X's packjt77.f90 (GPL-3.0).
  *
  * Build: bridge/wsjtx/build_ftx_lib.sh (MinGW-w64 for Windows, gcc for Linux).
  */
@@ -29,7 +33,7 @@
 #define FTX_EXPORT __attribute__((visibility("default")))
 #endif
 
-#define FTX_WRAPPER_VERSION "sdrme-ftx 1.0 (ft8_lib 9fec6ca)"
+#define FTX_WRAPPER_VERSION "sdrme-ftx 1.2 (ft8_lib 9fec6ca)"
 #define MAX_CANDIDATES_LIMIT 400
 #define MAX_DECODED 200
 #define HASHTABLE_SIZE 1024
@@ -39,8 +43,10 @@ static struct
 {
     char callsign[12];
     uint32_t hash; /* 8 MSBs = age in periods, 22 LSBs = hash */
+    uint32_t heard; /* goes up with every callsign heard */
 } g_hashtable[HASHTABLE_SIZE];
 static int g_hash_count = 0;
+static uint32_t g_heard = 0;
 
 static void hashtable_add(const char* callsign, uint32_t hash)
 {
@@ -52,6 +58,7 @@ static void hashtable_add(const char* callsign, uint32_t hash)
         if (((g_hashtable[idx].hash & 0x3FFFFFu) == hash) && strcmp(g_hashtable[idx].callsign, callsign) == 0)
         {
             g_hashtable[idx].hash &= 0x3FFFFFu; /* heard again: age 0 */
+            g_hashtable[idx].heard = ++g_heard;
             return;
         }
         idx = (idx + 1) % HASHTABLE_SIZE;
@@ -63,6 +70,7 @@ static void hashtable_add(const char* callsign, uint32_t hash)
     strncpy(g_hashtable[idx].callsign, callsign, 11);
     g_hashtable[idx].callsign[11] = '\0';
     g_hashtable[idx].hash = hash & 0x3FFFFFu;
+    g_hashtable[idx].heard = ++g_heard;
 }
 
 static bool hashtable_lookup(ftx_callsign_hash_type_t hash_type, uint32_t hash, char* callsign)
@@ -106,6 +114,193 @@ static void hashtable_age(uint8_t max_age)
 }
 
 static ftx_callsign_hash_interface_t g_hash_if = { .lookup_hash = hashtable_lookup, .save_hash = hashtable_add };
+
+/* ---------- DXpedition (Fox) messages, type i3.n3 = 0.1 ----------
+ * "K1ABC RR73; W9XYZ <KH1/KH7Z> -08": the end of one contact and the report of the next.
+ * Bits: call 28, call 28, hash of the Fox 10, report 5 (2 n - 30 dB), n3 3, i3 3. */
+#define NO_GRID 32401u /* the standard message's code for "no grid or report" */
+
+static uint32_t get_bits(const uint8_t* p, int start, int len)
+{
+    uint32_t v = 0;
+    for (int i = start; i < start + len; ++i)
+        v = (v << 1) | ((p[i / 8] >> (7 - i % 8)) & 1u);
+    return v;
+}
+
+static void put_bits(uint8_t* p, int start, int len, uint32_t v)
+{
+    for (int i = 0; i < len; ++i)
+    {
+        uint8_t mask = (uint8_t)(0x80u >> ((start + i) % 8));
+        if ((v >> (len - 1 - i)) & 1u)
+            p[(start + i) / 8] |= mask;
+        else
+            p[(start + i) / 8] &= (uint8_t)~mask;
+    }
+}
+
+/* A short hash (10 or 12 of the 22 bits) fits many callsigns: take the one heard last, like WSJT-X. */
+static const char* lookup_short_hash(uint32_t hash, int bits)
+{
+    int best = -1;
+    for (int i = 0; i < HASHTABLE_SIZE; ++i)
+        if (g_hashtable[i].callsign[0] != '\0' && ((g_hashtable[i].hash & 0x3FFFFFu) >> (22 - bits)) == hash
+            && (best < 0 || g_hashtable[i].heard > g_hashtable[best].heard))
+            best = i;
+    return best < 0 ? "..." : g_hashtable[best].callsign;
+}
+
+/* Two 28-bit callsigns. ft8_lib unpacks them only as part of a message: put them into a standard one. */
+static bool unpack_calls(uint32_t n28a, uint32_t n28b, char call_1[20], char call_2[20])
+{
+    char extra[20];
+    ftx_field_t types[FTX_MAX_MESSAGE_FIELDS];
+    ftx_message_t std;
+    ftx_message_init(&std);
+    put_bits(std.payload, 0, 28, n28a);
+    put_bits(std.payload, 29, 28, n28b);
+    put_bits(std.payload, 59, 15, NO_GRID);
+    put_bits(std.payload, 74, 3, 1);
+    return ftx_message_decode_std(&std, &g_hash_if, call_1, call_2, extra, types) == FTX_MESSAGE_RC_OK
+        && types[0] == FTX_FIELD_CALL && types[1] == FTX_FIELD_CALL;
+}
+
+static bool dxpedition_decode(const ftx_message_t* msg, char* text, size_t text_len)
+{
+    char fox[12], call_1[20], call_2[20];
+    strcpy(fox, lookup_short_hash(get_bits(msg->payload, 56, 10), 10)); /* before the two callsigns go into the table */
+    if (!unpack_calls(get_bits(msg->payload, 0, 28), get_bits(msg->payload, 28, 28), call_1, call_2))
+        return false;
+    snprintf(text, text_len, "%s RR73; %s <%s> %+03d", call_1, call_2, fox, 2 * (int)get_bits(msg->payload, 66, 5) - 30);
+    return true;
+}
+
+static uint32_t g_last_hash;
+static void keep_hash(const char* callsign, uint32_t hash)
+{
+    g_last_hash = hash;
+    hashtable_add(callsign, hash);
+}
+
+static bool dxpedition_encode(ftx_message_t* msg, const char* text)
+{
+    char call_1[12], call_2[12], fox[12];
+    int report, end = 0;
+    if (sscanf(text, "%11s RR73; %11s <%11[^>]> %d%n", call_1, call_2, fox, &report, &end) != 4 || text[end] != '\0'
+        || report < -30 || report > 32)
+        return false;
+    ftx_message_t std;
+    ftx_message_init(&std);
+    if (ftx_message_encode_std(&std, &g_hash_if, call_1, call_2, "") != FTX_MESSAGE_RC_OK || get_bits(std.payload, 28, 1)
+        || get_bits(std.payload, 57, 1))
+        return false; /* no room for /R and /P */
+    ftx_callsign_hash_interface_t hash_if = { .lookup_hash = hashtable_lookup, .save_hash = keep_hash };
+    ftx_message_t other;
+    ftx_message_init(&other);
+    if (ftx_message_encode_std(&other, &hash_if, "DE", fox, "") != FTX_MESSAGE_RC_OK)
+        return false;
+    ftx_message_init(msg);
+    put_bits(msg->payload, 0, 28, get_bits(std.payload, 0, 28));
+    put_bits(msg->payload, 28, 28, get_bits(std.payload, 29, 28));
+    put_bits(msg->payload, 56, 10, g_last_hash >> 12);
+    put_bits(msg->payload, 66, 5, (uint32_t)(report + 30) / 2);
+    put_bits(msg->payload, 71, 3, 1);
+    return true;
+}
+
+/* ---------- contest messages ---------- */
+static const char* const ARRL_SECTIONS[] = {
+    "AB", "AK", "AL", "AR", "AZ", "BC", "CO", "CT", "DE", "EB", "EMA", "ENY", "EPA", "EWA", "GA", "GH", "IA", "ID",
+    "IL", "IN", "KS", "KY", "LA", "LAX", "NS", "MB", "MDC", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE",
+    "NFL", "NH", "NL", "NLI", "NM", "NNJ", "NNY", "TER", "NTX", "NV", "OH", "OK", "ONE", "ONN", "ONS", "OR", "ORG",
+    "PAC", "PR", "QC", "RI", "SB", "SC", "SCV", "SD", "SDG", "SF", "SFL", "SJV", "SK", "SNJ", "STX", "SV", "TN",
+    "UT", "VA", "VI", "VT", "WCF", "WI", "WMA", "WNY", "WPA", "WTX", "WV", "WWA", "WY", "DX", "PE", "NB",
+};
+/* US states and Canadian provinces; X01 .. X99 follow */
+static const char* const RTTY_STATES[] = {
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA",
+    "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK",
+    "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "NB", "NS", "QC", "ON",
+    "MB", "SK", "AB", "BC", "NWT", "NF", "LB", "NU", "YT", "PEI", "DC", "DR", "FR", "GD", "GR", "OV", "ZH", "ZL",
+};
+#define COUNT(a) ((int)(sizeof(a) / sizeof((a)[0])))
+
+/* "WA9XYZ KA1ABC R 16A EMA": transmitters, class and section. Bits: 28, 28, R 1, transmitters 4, class 3, section 7. */
+static bool field_day_decode(const ftx_message_t* msg, char* text, size_t text_len)
+{
+    const uint8_t* p = msg->payload;
+    char call_1[20], call_2[20];
+    int transmitters = (int)get_bits(p, 57, 4) + (get_bits(p, 71, 3) == 4 ? 17 : 1);
+    int section = (int)get_bits(p, 64, 7);
+    if (section < 1 || section > COUNT(ARRL_SECTIONS) || !unpack_calls(get_bits(p, 0, 28), get_bits(p, 28, 28), call_1, call_2))
+        return false;
+    snprintf(text, text_len, "%s %s %s%d%c %s", call_1, call_2, get_bits(p, 56, 1) ? "R " : "", transmitters,
+             (char)('A' + get_bits(p, 61, 3)), ARRL_SECTIONS[section - 1]);
+    return true;
+}
+
+/* "TU; W9XYZ K1ABC R 579 MA" or, from outside the US and Canada, a serial number instead of the state.
+ * Bits: TU 1, 28, 28, R 1, report 3, number or state 13. */
+static bool rtty_roundup_decode(const ftx_message_t* msg, char* text, size_t text_len)
+{
+    const uint8_t* p = msg->payload;
+    char call_1[20], call_2[20], exchange[8];
+    int n = (int)get_bits(p, 61, 13);
+    int state = n - 8000;
+    if (n >= 1 && n < 8000)
+        snprintf(exchange, sizeof(exchange), "%04d", n);
+    else if (state >= 1 && state <= COUNT(RTTY_STATES))
+        strcpy(exchange, RTTY_STATES[state - 1]);
+    else if (state > COUNT(RTTY_STATES) && state <= COUNT(RTTY_STATES) + 99)
+        snprintf(exchange, sizeof(exchange), "X%02d", state - COUNT(RTTY_STATES));
+    else
+        return false;
+    if (!unpack_calls(get_bits(p, 1, 28), get_bits(p, 29, 28), call_1, call_2))
+        return false;
+    snprintf(text, text_len, "%s%s %s %s5%d9 %s", get_bits(p, 0, 1) ? "TU; " : "", call_1, call_2,
+             get_bits(p, 57, 1) ? "R " : "", (int)get_bits(p, 58, 3) + 2, exchange);
+    return true;
+}
+
+/* "<DL1ABC> <G4ABC/P> R 590003 IO91NP": report with serial number, and grid.
+ * Bits: hash 12, hash 22, R 1, report 3, serial number 11, grid 25. */
+static bool eu_vhf_decode(const ftx_message_t* msg, char* text, size_t text_len)
+{
+    const uint8_t* p = msg->payload;
+    uint32_t n = get_bits(p, 49, 25);
+    if (n >= 18u * 18 * 10 * 10 * 24 * 24)
+        return false;
+    char grid[7] = { 0 };
+    grid[5] = (char)('A' + n % 24), n /= 24;
+    grid[4] = (char)('A' + n % 24), n /= 24;
+    grid[3] = (char)('0' + n % 10), n /= 10;
+    grid[2] = (char)('0' + n % 10), n /= 10;
+    grid[1] = (char)('A' + n % 18), n /= 18;
+    grid[0] = (char)('A' + n);
+    snprintf(text, text_len, "<%s> <%s> %s%d%04d %s", lookup_short_hash(get_bits(p, 0, 12), 12),
+             lookup_short_hash(get_bits(p, 12, 22), 22), get_bits(p, 34, 1) ? "R " : "", 52 + (int)get_bits(p, 35, 3),
+             (int)get_bits(p, 38, 11), grid);
+    return true;
+}
+
+static bool decode_text(const ftx_message_t* msg, char* text, size_t text_len)
+{
+    ftx_message_offsets_t offsets;
+    switch (ftx_message_get_type(msg))
+    {
+    case FTX_MESSAGE_TYPE_DXPEDITION:
+        return dxpedition_decode(msg, text, text_len);
+    case FTX_MESSAGE_TYPE_ARRL_FD:
+        return field_day_decode(msg, text, text_len);
+    case FTX_MESSAGE_TYPE_ARRL_RTTY:
+        return rtty_roundup_decode(msg, text, text_len);
+    case FTX_MESSAGE_TYPE_WWROF: /* type 5: WSJT-X uses it for the EU VHF contest */
+        return eu_vhf_decode(msg, text, text_len);
+    default:
+        return ftx_message_decode(msg, &g_hash_if, text, &offsets) == FTX_MESSAGE_RC_OK;
+    }
+}
 
 /* ---------- SNR from the waterfall ---------- */
 static float wf_db(const ftx_waterfall_t* wf, int block, int time_sub, int freq_sub, int bin)
@@ -274,9 +469,8 @@ FTX_EXPORT int ftx_decode(const float* samples, int num_samples, int sample_rate
         slots[h] = &decoded[h];
         num_decoded++;
 
-        char text[FTX_MAX_MESSAGE_LENGTH + 8];
-        ftx_message_offsets_t offsets;
-        if (ftx_message_decode(&message, &g_hash_if, text, &offsets) != FTX_MESSAGE_RC_OK)
+        char text[72];
+        if (!decode_text(&message, text, sizeof(text)))
             continue; /* not a valid message (rare: CRC passed on garbage) */
         float freq_hz = (mon.min_bin + cand->freq_offset + (float)cand->freq_sub / mon.wf.freq_osr) / mon.symbol_period;
         float time_s = (cand->time_offset + (float)cand->time_sub / mon.wf.time_osr) * mon.symbol_period;
@@ -301,7 +495,7 @@ FTX_EXPORT int ftx_encode_tones(const char* text, int protocol, uint8_t* tones)
 {
     ftx_message_t msg;
     ftx_message_init(&msg);
-    if (ftx_message_encode(&msg, &g_hash_if, text) != FTX_MESSAGE_RC_OK)
+    if (!dxpedition_encode(&msg, text) && ftx_message_encode(&msg, &g_hash_if, text) != FTX_MESSAGE_RC_OK)
         return -1;
     if (protocol == 1)
     {

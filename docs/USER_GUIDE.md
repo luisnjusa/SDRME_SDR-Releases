@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.110-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.111-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -56,7 +56,7 @@ To listen to live radio signals, you need three simple things:
 SDRMe Spectrum is also available for 64-bit Linux PCs (`amd64` / `x86_64`) on the GitHub Releases page. See *Which computers are supported* above. On an old PC, choose a small **Bandwidth** if the sound stutters.
 
 - **Ubuntu, Debian & Mint**: install with `sudo apt install ./SDRME_SDR-<version>-linux-amd64.deb` (adds a desktop menu entry).
-- **Other distributions**: download `SDRME_SDR-<version>-linux-x86_64.AppImage`, make it executable (`chmod +x`), and launch it *(on Ubuntu 24.04 it may need `libfuse2t64`; if it closes immediately, start with `--no-sandbox`)*.
+- **Other distributions**: download `SDRME_SDR-<version>-x86_64.AppImage`, make it executable (`chmod +x`), and launch it *(on Ubuntu 24.04 it may need `libfuse2t64`; if it closes immediately, start with `--no-sandbox`)*.
 - **Drivers**: install the **SDRplay API for Linux** from [sdrplay.com/api](https://www.sdrplay.com/api/) for RSP1A/RSPdx, or add the one-time USB rule for an RTL-SDR or an Airspy (no Zadig needed on Linux; for an Airspy see *Using an Airspy* below). Settings and logs live in `~/.config/SDRME_SDR`.
 
 ---
@@ -90,7 +90,7 @@ Here is how the live screen looks in action:
 
 1. **Top Bar** — Always shows the **signal source** in use and its state (green: live, amber: connecting, red: failed, grey: off; point at it for the full name), hides or shows the left panel (**Ctrl+B**), opens your **Frequency Manager** (saved stations) and **SW Schedule** (shortwave broadcast directory), opens the **Recording ▾** menu (MP3 / Baseband WAV / Screen MP4), **Donate**, and **Settings**. Sound starts and stops automatically with your radio connection.
 2. **Left Control Rack** — Collapsible drawers for connecting your radio (**Signal Source**), picking modes and filters (**Demodulator**), cleaning up static (**Noise Filter**), selecting speakers (**Audio Output**), recording (**Audio / Baseband Recorder**), and connecting external ham apps (**CAT Control**). **Expand All / Collapse All** stays pinned at the top of the left panel as you scroll so you can tidy up in one click anytime.
-3. **Radio Faceplate** — The heart of everyday listening: giant frequency digits, Back/History/Forward (`Ctrl+Z`), **Direct** frequency entry, **Bookmark**, **Mode pills** (click **Digital** to reveal **FT8/FT4**, **ADS-B**, **HFDL**, **ALE**, and all other digital decoders), rotary **Tune** and **AF** volume knobs (**EQ** below Mute), live **S-Meter**, **Step** size bar, and 20 editable **Band** preset buttons.
+3. **Radio Faceplate** — The heart of everyday listening: giant frequency digits, Back/History/Forward (`Ctrl+Z`), **Direct** frequency entry, **Bookmark**, **Mode pills** (click **Digital** for the digital decoders, in the groups **HF** and **V/U**), rotary **Tune** and **AF** volume knobs (**EQ** below Mute), live **S-Meter**, **Step** size bar, and 20 editable **Band** preset buttons.
 4. **Live Spectrum & Waterfall** — The live view of the airwaves, with **Zoom**, **Floor**, **Range**, and **Auto** sliders neatly tucked along the right edge.
 5. **Bottom Decoders & Scopes** — Live text panels (**FT8 / FT4**, **CW Morse**, **RTTY**, **NAVTEX**, **DSC**, **PSK31**, **2G ALE**, **POCSAG Pagers**, **M17**, **Voice Transcription**) and **Audio Spectrum & Oscilloscope**. Everything stays pinned cleanly inside your monitor without main-page scrolling — and you can click **Pop out** on any text or map panel (**ADS-B**, **HFDL**) to open it in its own window and drag it to any monitor.
 
@@ -143,6 +143,7 @@ If you have never seen a waterfall display before, it is actually super intuitiv
 - **Yellow line & shaded box (VFO & Filter Passband)** — Shows exactly where you are tuned and how wide your listening "ear" is. **Drag the shaded edges left or right** directly on the spectrum to squeeze out an annoying neighboring station!
 - **Right edge of the left panel** — Drag it to make the left panel wider or narrower. Double-click it for the default width.
 - **Line between spectrum and waterfall** — Drag it up or down to make one bigger and the other smaller. Double-click it for the default size. The app remembers your choice.
+- **Line between the waterfall and the FT8 / FT4 panel** — Drag it up for longer decode lists, or down for a bigger spectrum. Double-click it for the default size. The app remembers your choice. For more room, fold **Audio Spectrum & Oscilloscope** or use **Pop out**.
 - **Right-edge sliders (`Zoom`, `Floor`, `Range`, `Auto`)**:
   - **Auto** — Click this anytime the colors look too dark or too washed out; it adjusts **Floor** and **Range** automatically.
   - **Zoom** (or hold **Ctrl + mouse wheel** over the spectrum) — Magnifies a narrow slice of the band all the way down to `500 Hz` wide so you can separate closely packed Morse or FT8 signals.
@@ -165,10 +166,21 @@ Use the illuminated **Mode pills** right underneath the frequency display:
 | **AM** | Local AM broadcast (`MW`), international shortwave, and **Airband** (`108–137 MHz`) | Click the bright center spike on the waterfall. On AM/MW stations broadcasting IBOC digital sidebands, **HD AM CH** buttons (`HD1`–`HD4`) appear (requires optional external `libnrsc5`, see [Installing External Codecs](#installing-external-codecs-ambe2-hd-radio--tetra)). Turn on **SW Schedule** to see shortwave broadcaster names! |
 | **NFM** | Local ham repeaters (`2m`, `1.25m`, `70cm`), NOAA weather (`162.4–162.55 MHz`), walkie-talkies (FRS/GMRS), marine & rail | Quick passband presets (`6.25`–`25 kHz`), automatic **CTCSS / PL tone scanner** display on VHF/UHF ham and GMRS channels, and **Auto** squelch so hiss goes quiet between transmissions. |
 | **LSB** | Amateur radio voice on lower shortwave bands (`160m`, `80m`, `40m` — below `10 MHz`) | If voices sound like Donald Duck or Darth Vader, nudge the dial slowly by `100 Hz` or switch between **LSB** and **USB**. |
-| **USB** | Amateur radio voice on upper shortwave bands (`20m`–`10m` — `10 MHz` and above), maritime/utility, and digital modes | Also used for **FT8 / FT4 / WSPR** and **DRM** (Wide USB). |
+| **USB** | Amateur radio voice on upper shortwave bands (`20m`–`10m` — `10 MHz` and above), maritime/utility, and digital modes | Also used for **FT8 / FT4 / WSPR** and for **DRM** with the external Dream program (Wide USB). The app also has its own **DRM** mode under **Digital**. |
 | **CW** | Morse code | Opens the live **CW Decoded Text** panel using the smart **Viterbi** decoder (copies weak and hand-sent Morse cleanly; switch to **Fast** for zero delay). |
-| **Digital** | Switches the pill row to digital voice, text, maritime & aviation decoders | Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **ALE** (2G HF link log), **HFDL** (HF aircraft data link + Global Map + KML export + flight lookup), **ADS-B** (1090 MHz radar + flight lookup), **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, **POCSAG**, and the picture modes **SSTV** and **WEFAX**. Press **‹ Digital** to return. |
-| **FT8/FT4** | Worldwide weak-signal amateur radio text modes (inside **Digital**) | One click switches to USB, closes voice/CW panels, temporarily disables noise filters, and opens the **FT8 / FT4 Digital Modes** panel. |
+| **Digital** | Switches the pill row to digital voice, text, maritime & aviation decoders | Two groups, **HF** and **V/U** (see below). Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **ALE** (2G HF link log), **HFDL** (HF aircraft data link + Global Map + KML export + flight lookup), **ADS-B** (1090 MHz radar + flight lookup), **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, **POCSAG**, digital broadcast radio (**DRM**), and the picture modes **SSTV** and **WEFAX**. Press **‹ Digital** to return. |
+| **FT8/FT4** | Worldwide weak-signal amateur radio text modes (inside **Digital > HF**) | One click switches to USB, closes voice/CW panels, temporarily disables noise filters, and opens the **FT8 / FT4 Digital Modes** panel. |
+
+### Digital modes: HF and V/U
+
+After you click **Digital**, the slide switch under it selects one of two groups:
+
+- **HF** (below 30 MHz): **FT8/FT4**, **RTTY**, **CW**, **PSK31**, **NAVTEX**, **DSC**, **ALE**, **HFDL**, **DRM**, **FreeDV**, **WEFAX**, **SSTV**.
+- **V/U** (30 MHz and above): **DMR**, **YSF**, **P25**, **NXDN**, **D-STAR**, **M17**, **TETRA**, **ADS-B**, **POCSAG**, **SSTV**.
+
+![The Digital mode pills: the HF group on 7.132 MHz and the V/U group on 145.8 MHz](guide/snap-digital-hf-vu.png)
+
+The group changes by itself when you tune across 30 MHz. Click the switch to see the other group; it stays until you tune across 30 MHz again. The switch only shows other buttons, it never changes the mode. **SSTV** is in both groups, because satellites send pictures on the 2 m band. While **FT8/FT4** is on, the **HF** group stays, also on 6 m and 2 m.
 
 > **Frequency lists:** When you pick a frequency in the list of a digital mode (**NAVTEX**, **DSC**, **ALE**, **HFDL**, **SSTV**, **WEFAX**), the radio tunes to it and the spectrum and waterfall center on it.
 
@@ -342,10 +354,17 @@ The RSP1A and RSP1B have one antenna socket, so no **Antenna** row is shown. Tip
 1. Click **Digital**, then **FT8/FT4** inside the Digital mode pill row on the radio faceplate.
    - The app automatically closes Voice Transcription and CW text, saves and disables all noise filters and squelch, switches to **USB** (`100–3100 Hz`), tunes to **FT8** on your current band (or **40m FT8 — 7.074 MHz** if you were on FM or AM), and opens the **FT8 / FT4 Digital Modes** panel pinned at the bottom.
 2. Pick any **Band** button (`160` through `70`) and **Mode** (`FT8`, `FT4`, `WSPR`, etc.).
-3. Watch the green progress bar at the bottom right: every 15 seconds (for FT8), newly decoded stations appear in **Band Activity** (green lines are stations calling `CQ`; red lines mention your callsign).
-4. **Check the clock indicator** in the status bar: FT8 needs your PC clock within about `±1 second` of UTC. If it turns amber, open Windows *Settings > Time & language > Sync now*.
+3. Watch the green progress bar at the bottom right as it fills smoothly: every 15 seconds (for FT8), newly decoded stations appear in **Band Activity** (green lines are stations calling `CQ`; red lines mention your callsign).
+4. **Check the clock indicator** in the status bar: FT8 needs the time within about `±1 second` of UTC. The app compares your PC clock with internet time servers. If the PC clock is wrong by 0.3 seconds or more, an amber line tells you and the panel corrects its own time, so FT8 still works.
+   - The clock of your PC is not changed, so set it too: on Windows open *Settings > Time & language > Date & time > Sync now*; on Linux switch on automatic date and time.
+   - To check at once, open the panel **Settings** and click **Sync** next to the **NTP** box. **Correct a wrong PC clock** switches the correction on or off.
+   - The check needs the internet. Without it, the PC clock counts.
 
 > **Built-in vs. extra modes:** **FT8** and **FT4** work right out of the box with nothing else installed. If you also have the free **WSJT-X** software installed on your PC, SDRMe Spectrum automatically finds it and unlocks **JT65, JT9, JT4, Q65, FST4, FST4W**, and **WSPR** too!
+
+> **DXpeditions (Fox and Hound):** a rare station can answer two callers in one message, such as `K1ABC RR73; W9XYZ <KH1/KH7Z> -08`: the contact with `K1ABC` is complete, and `W9XYZ` gets the report `-08` from `KH1/KH7Z`. `<...>` means the rare station's callsign was not heard in full yet. DXpeditions often use their own frequency instead of the band button's, so tune to the one they announce, in **USB**. The newer **SuperFox** signal is not decoded yet.
+>
+> **Contests:** in ARRL Field Day, RTTY Roundup and EU VHF contests the messages carry the contest exchange. `W9XYZ K1ABC R 17B EMA` means 17 transmitters, class B, section EMA; `TU; W9XYZ K1ABC 579 MA` means report 579 from Massachusetts, and `TU;` thanks the station before.
 
 ### Sharing Live Spots (GridTracker 2, PSK Reporter & WSPRnet)
 
@@ -368,7 +387,7 @@ Some signals carry pictures instead of sound. **SSTV** is how radio amateurs, an
 
 ### Receiving a picture
 
-1. Click **Digital**, then **SSTV** or **WEFAX**. A window opens on top of the app. Drag it to any place, also to another monitor. Close it with its **X**; pictures are still received and saved. If the window is closed or behind the app, click **SSTV** or **WEFAX** again. In a web browser, allow pop-ups for the page if it asks.
+1. Click **Digital**, then **SSTV** or **WEFAX** (WEFAX is in the **HF** group). A window opens on top of the app. Drag it to any place, also to another monitor. Close it with its **X**; pictures are still received and saved. If the window is closed or behind the app, click **SSTV** or **WEFAX** again. In a web browser, allow pop-ups for the page if it asks.
 2. Pick a frequency in the **Tune** list. For SSTV it has the known HF, VHF and UHF frequencies, then the satellites. Good starting points: **20 m 14.230 USB** (or **11 m 27.700 USB**) for SSTV and the station nearest to you for WEFAX.
 3. Wait. When a picture starts, it appears **line by line**. The mode, speed and size are found for you, even if you tune in late.
 4. When it is finished it is **saved by itself** in your **Pictures** folder, under **SSTV** or **WEFAX**. **Folder** opens it.
@@ -427,8 +446,36 @@ SDRMe Spectrum includes built-in aviation and HF link decoders that run right in
 2. The floating radar window plots live aircraft over a map with range rings, trails, and altitude colors. Set lost-aircraft retention to **2m**, **10m**, **30m**, **1h**, or a **Custom** duration.
 3. Click any aircraft in the table or on the map to open its public flight card showing **photo**, **ICAO hex**, **registration**, **aircraft type**, **owner/airline**, GPS-verified **origin → destination route**, and links to **ADS-B Exchange** and **FlightAware**.
 
+### Aircraft in 3D
+Click **3D** in the title row to see the aircraft in the air above the map, as in Google Earth; **Radar** goes back to the range rings. The app remembers your choice.
+
+| To do this | Use |
+|---|---|
+| Move over the map | Drag with the left mouse button |
+| Rotate and tilt | Drag with the right mouse button, or hold **Shift** and drag. Sideways rotates, up looks towards the horizon |
+| Zoom | Mouse wheel, or **+** and **-** |
+| Tilt without the mouse | The two arrow buttons |
+| Turn north up again | The red arrow; it always points north |
+| Back to your station | The target button |
+| See the whole earth | The globe button |
+
+- **Height:** each aircraft has a line down to the place below it. Aircraft are drawn 3 times higher than real, so that differences are easy to see. The **↕** button changes this to 10 times or to the real height (1×).
+- **Tracks:** the colored line behind an aircraft is the way it flew in the last 10 minutes. Click an aircraft to select it, as on the radar: its track turns white, with a curtain down to the ground.
+- **Pictures:** from far away you see NASA pictures of the earth (they come with the app, no internet needed), from close by the background map that you chose. The moon button shows where it is night now. The ground is flat: mountains have no height.
+- **More room:** click **List** to hide the aircraft list.
+
+If the message *This map service does not allow its map in the 3D view* appears, choose another map in the list, or use the radar view. This can happen with an own map address.
+
+### Aircraft in Google Earth
+Click **Google Earth** in the title row of the ADS-B window:
+- **Open live in Google Earth** starts Google Earth and shows the aircraft in 3D at their real height, with their tracks, updated every 2 seconds. Keep the ADS-B window open while you watch. This needs the free program **Google Earth Pro** on the same computer; if it is missing, the app shows the link to it. Google offers the program for download until 25 June 2027.
+- **Save KML file** saves all aircraft with a known position and their tracks, as they are now. Google Earth Pro and many other map programs open this file, and you can import it at earth.google.com.
+- **Live on the web** does the same at earth.google.com in Chrome or Edge on the same computer, without installing anything, updated every 5 seconds. It saves a small file, *SDRMe ADS-B live web.kml*. Open it at earth.google.com as a local KML file, and click **Allow** if the browser asks about this device. Keep the ADS-B window open while you watch; it shows when Google Earth is reading the aircraft. If the website asks to save changes to the file, click **Cancel**: it is not needed. This file and the data for the website do not contain the position of your station, but the aircraft show roughly in which region you are.
+
+The heights are those the aircraft send, measured by air pressure, so an aircraft on a runway can float a little above the ground or be hidden below it. **The saved KML file and the live view in Google Earth Pro also show the position of your station.** Remember this before you give a file to someone else.
+
 ### Choosing the Background Map
-The list in the title row of the ADS-B radar and the HFDL map sets the map behind the aircraft. Both use the same choice, and the app remembers it. The maps need an internet connection.
+The list in the title row of the ADS-B radar and the HFDL map sets the map behind the aircraft, also in the ADS-B 3D view. Both use the same choice, and the app remembers it. The maps need an internet connection.
 - **Dark (OpenStreetMap)** — the standard map.
 - **Streets (OpenStreetMap)** — roads and towns in their usual colors, slightly darkened so that labels stay readable.
 - **Terrain (OpenTopoMap)** — mountains and height lines.
@@ -453,7 +500,7 @@ Select **Digital > ALE** and pick a channel from the preset dropdown (or tune an
 ## Digital Voice, Pagers & Voice Transcription
 
 ### Digital Voice & Pagers
-Click the **Digital** pill under the frequency display to reveal all built-in digital decoders:
+Click the **Digital** pill under the frequency display to reveal the built-in digital decoders. The voice and pager modes are in the **V/U** group, **FreeDV** and **DRM** in the **HF** group:
 - **P25** (Public safety) — Leave modulation on **Auto** (handles both C4FM and LSM simulcast automatically) and leave **Auto-follow CC** on to automatically follow trunked voice calls across Phase 1 and Phase 2 channels.
 - **D-STAR, M17, FreeDV, P25 Phase 1 & YSF VW** — Built-in voice decoding works out of the box (expired or open, patent-free codecs). Callsigns, talkgroups, and IDs appear in the status strip underneath the dial.
 - **FreeDV on HF** — Try **14.236 MHz** or **7.174 MHz**, always USB. Leave **FreeDV mode** on **Auto**: it finds RADE V2 (what FreeDV 3.0 stations send), RADE V1, 700D, 700E and 1600. The station's callsign appears in **Heard** after 5 to 10 seconds in RADE V2, or at the end of an over in RADE V1.
@@ -463,6 +510,20 @@ Click the **Digital** pill under the frequency display to reveal all built-in di
 
 ### TETRA voice in the desktop app
 See [Installing External Codecs (AMBE+2, HD Radio & TETRA)](#installing-external-codecs-ambe2-hd-radio--tetra) below for the full step-by-step instructions covering **TETRA**, **AMBE+2**, and **HD Radio (`libnrsc5`)** — or click **Setup / Install…** right in the amber banner when you select the mode.
+
+### DRM Digital Radio
+
+DRM (Digital Radio Mondiale) is digital broadcasting on long, medium and short wave. On the waterfall a DRM station is a flat, even block, usually 9 or 10 kHz wide, without the bright line of an AM station in the middle.
+
+1. Tune to the published frequency of the station. The VFO belongs in the **middle** of the block.
+2. Press **Digital**, then **DRM**. After a few seconds the DRM panel (left side, under the mode buttons) shows the name of the station.
+3. The first time, click **Install the AAC codec...** in the panel. See [AAC for DRM Radio](#aac-for-drm-radio).
+
+- **Centre on the station** appears when the VFO is not in the middle. Click it to tune exactly.
+- **The five lights** show how far decoding gets: Time, Frame, FAC (channel information), SDC (station information) and Audio. Green is good.
+- **Name but no sound?** The signal is too weak. Sound usually needs an SNR of about 15 dB, and some stations need more. Try another antenna, less local noise or another time of day.
+- **Several programmes?** Buttons with their names appear in the panel.
+- **Only one receiver** in one window can decode DRM at a time.
 
 ### Live Voice Transcription & Offline Translation
 Want live closed-captions for voice channels (or offline translation from English, Spanish, French, German, Portuguese, and 20+ other languages)?
@@ -563,7 +624,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   4. **Tip if Contour's driver utility is installed:** Contour's background tray app may send keyboard shortcuts at the same time SDRMe Spectrum reads the USB wheel directly. To prevent duplicate inputs, either **pause/quit Contour's tray app** while running SDRMe Spectrum, or create a blank/do-nothing application profile for `SDRME_SDR` inside Contour's utility.
 - **What the app remembers** — Almost everything! Your last frequency, mode, custom band buttons, per-band memories, frequency history, ShuttlePRO settings, bookmarks, color palettes, theme, S-Meter, Noise Filter, gains, and FT8 settings come right back next time you open the app. *(Bias-T and Mute always reset safely off.)*
 - **Export / Import Settings** — Copy your entire setup (bookmarks, palettes, custom bands, ShuttlePRO mappings, preferences) between the browser version, the desktop app, or another PC in one `.json` file.
-- **CAT Control & DRM** — Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to **Dream** for DRM shortwave radio.
+- **CAT Control & DRM** — Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to the **Dream** program. For DRM radio in the app itself see [DRM Digital Radio](#drm-digital-radio).
 - **About** — Shows your version, checks for updates, and has buttons for the **Release notes** (what changed in each version), **Downloads** and **Report a problem**. In the desktop app they are also in the **Help** menu.
 - **Roadmap** — Open **Settings > Roadmap** to explore an interactive map of every feature in SDRMe Spectrum and what is planned next.
 
@@ -658,7 +719,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 
 ## Installing External Codecs (AMBE+2, HD Radio & TETRA)
 
-For licensing and patent reasons, SDRMe Spectrum does **not** bundle **AMBE+2**, **HD Radio (`libnrsc5`)**, or the **ETSI TETRA** speech codec. Whenever you select one of those modes without its codec installed, an amber/rose banner appears directly below the frequency display with a **Setup / Install…** button that opens the guided **External Codecs Setup** dialog (also available under **Settings > Licences > External Codecs Setup…**). It works in both the desktop app and `npm run dev`.
+For licensing and patent reasons, SDRMe Spectrum does **not** bundle **AMBE+2**, **HD Radio (`libnrsc5`)**, the **ETSI TETRA** speech codec, or **AAC** for DRM radio. Whenever you select one of those modes without its codec installed, an amber/rose banner appears directly below the frequency display with a **Setup / Install…** button that opens the guided **External Codecs Setup** dialog (also available under **Settings > Licences > External Codecs Setup…**). It works in both the desktop app and `npm run dev`.
 
 When a build finishes, the codec turns on by itself in a few seconds. You do not need to disconnect your radio, and you can close **External Codecs Setup** while it builds. Only the terminal window must stay open.
 
@@ -703,14 +764,24 @@ ETSI's reference speech codec licence does not allow redistribution, so it is bu
 
 ---
 
+### AAC for DRM Radio
+
+DRM stations send their sound as AAC or xHE-AAC. Both are covered by patents, so the decoder library is built once on your own PC from the published source code (FDK AAC). Its licence gives no patent rights; in some countries using it may need a licence from the patent holders. Names, texts and signal quality work without it.
+
+1. Click **Install the AAC codec...** in the DRM panel, or **Help > AAC for DRM Radio...** in the desktop app.
+2. If step 1 is not green, click **Install Free C Compiler** and wait until it is.
+3. Click **Build AAC** and leave the window that opens until it says **Done!** (one to two minutes). The sound turns on by itself.
+
+You already have a 64-bit `libfdk-aac`? Open **Advanced** and select it there.
+
 ## Licence & Getting Help
 
 The **SDRME_SDR Hardware Bridge** (`bridge/`) is free software under the **GNU General Public License v3.0 or later** (`LICENSE`), with its full source code on [GitHub](https://github.com/luisnjusa/SDRME_SDR-Releases/tree/main/bridge). The **SDRMe Spectrum app** (UI, browser decoders, and local server) is a separate program provided free for personal use while its source code remains private (`LICENSE-APP.txt`); it contains no third-party GPL code and communicates with the bridge only over local loopback connections.
 
-None of **ETSI TETRA**, **AMBE+2** (`3600x2450`), or precompiled **HD Radio (`libnrsc5`)** are shipped in SDRME_SDR. You may supply your own external `libmbe` DLL / `.so` (**Help > External AMBE+2 Vocoder...**) or `libnrsc5` DLL / `.so` (**Help > External HD Radio (nrsc5)...**, or build it with `bridge/nrsc5/build_nrsc5.sh`) and select it from the matching panel. Map backgrounds on the ADS-B Radar and HFDL Global Map come from **OpenStreetMap** (`© OpenStreetMap contributors`), **OpenTopoMap** (`CC-BY-SA`) or **NASA GIBS**, as you choose. **Third-party notices** in **Settings > Licences** (desktop app: **Help > Licences and Credits**) lists every open-source library, online data service, map attribution, and patent note.
+None of **ETSI TETRA**, **AMBE+2** (`3600x2450`), **AAC / xHE-AAC** (DRM radio), or precompiled **HD Radio (`libnrsc5`)** are shipped in SDRME_SDR. You may supply your own external `libmbe` DLL / `.so` (**Help > External AMBE+2 Vocoder...**) or `libnrsc5` DLL / `.so` (**Help > External HD Radio (nrsc5)...**, or build it with `bridge/nrsc5/build_nrsc5.sh`) and select it from the matching panel. Map backgrounds on the ADS-B Radar and HFDL Global Map come from **OpenStreetMap** (`© OpenStreetMap contributors`), **OpenTopoMap** (`CC-BY-SA`) or **NASA GIBS**, as you choose. **Third-party notices** in **Settings > Licences** (desktop app: **Help > Licences and Credits**) lists every open-source library, online data service, map attribution, and patent note.
 
-**New versions:** the app looks for one at every start and every hour, and shows an **Update** button in the top bar. To look at once, click **Check for Updates** in **Settings > About**.
+**New versions:** the app looks for one at every start and every hour, and shows an **Update** button in the top bar. To look at once, click **Check for Updates** in **Settings > About**. It offers the file for your system: the installer on Windows, the `.deb` (Ubuntu, Debian, Mint) or the AppImage (other distributions) on Linux.
 
 Questions, ideas, or bug reports? Click **Report a problem** in **Settings > About**, or visit [github.com/luisnjusa/SDRME_SDR-Releases](https://github.com/luisnjusa/SDRME_SDR-Releases). To see what changed in each version, read the [Release Notes](https://github.com/luisnjusa/SDRME_SDR-Releases/blob/main/RELEASE_NOTES.md).
 
-If **SDRMe Spectrum** is useful at your station, you can support ongoing development with a [PayPal donation](https://www.paypal.com/donate/?business=TBENEEKDSCDQE&amount=15&no_recurring=0&item_name=Independent+IT+professional+with+a+love+for+radio+and+telecommunications.+Your+contribution+helps+me+continue+my+work.+Thanks%21&currency_code=USD). Thank you!
+If **SDRMe Spectrum** is useful at your station, you can support ongoing development. Click **Donate** in the top bar or in **Settings > About** (desktop app: also **Help > Support / Donate...**). A small window opens with the ways to donate, such as **Donate with PayPal**, which opens the PayPal page in your browser; **Maybe later** closes it. The window never opens by itself. Donations are voluntary: they are not a purchase or a licence fee. Thank you!

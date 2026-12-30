@@ -12,6 +12,8 @@ Changelog (UTC):
 - 2026-12-28T19:56:00Z: KiwiSDR licence review: server, kiwiclient and Dyatlov listed as references; note about the list data
 - 2026-12-28T20:08:00Z: world-atlas / Natural Earth (map of the KiwiSDR receivers)
 - 2026-12-29T09:00:00Z: NASA Blue Marble and Black Marble pictures (Live Contact Map), shipped with the app
+- 2026-12-29T19:00:00Z: ADS-B 3D view (NASA pictures, Natural Earth); Google Earth Pro, when installed by the user
+- 2026-12-29T23:45:00Z: Next version (branch feature/drm-decoder, not released yet): built-in DRM (Digital Radio Mondiale) decoder with AAC and xHE-AAC (`npm run test:drm-decoder`)
 -->
 # Third-party notices and licences
 
@@ -30,7 +32,7 @@ This page states facts about the licences. It is not legal advice.
 - **Keep these licence files with the app.** The hardware bridge (GPL-3.0-or-later) and RTL-SDR Blog driver (GPL-2.0-or-later)
   require that anyone who gets the app can also get their source code. Where to get it is listed under *Source code of
   the GPL and LGPL parts*.
-- **Never ship the TETRA voice codec, an AMBE+2 vocoder, or precompiled `libnrsc5`.** Each user downloads and builds the
+- **Never ship the TETRA voice codec, an AMBE+2 vocoder, an AAC library, or precompiled `libnrsc5`.** Each user downloads and builds the
   ETSI TETRA codec on their own PC. **AMBE+2** (`3600x2450`, used by DMR, YSF DN/V-D1, NXDN, P25 Phase 2) is **not**
   shipped in SDRME_SDR due to DVSI's US patent `US 8,359,197 B2` (listed as active until May 2028); users may load their
   own external `mbelib` / `mbelib-neo` shared library if permitted by local law. **HD Radio (`libnrsc5`)** is likewise
@@ -46,8 +48,8 @@ This page states facts about the licences. It is not legal advice.
 | React, React DOM, scheduler | User interface | MIT | `npm-bundled-notices.txt` |
 | Lucide icons (lucide-react) | Icons | ISC | `npm-bundled-notices.txt` |
 | satellite.js | Satellite orbits (SGP4) for the SSTV Doppler correction | MIT | `npm-bundled-notices.txt` |
-| world-atlas (Natural Earth) | World map of the KiwiSDR receivers: land, borders and country names; coasts and borders in the Live Contact Map; shipped with the app (https://www.naturalearthdata.com) | ISC (package); map data public domain | `npm-bundled-notices.txt` |
-| NASA Blue Marble and Black Marble | Pictures of the earth by day and by night in the Live Contact Map of the FT8 / FT4 panel (GIBS layers BlueMarble_ShadedRelief_Bathymetry and VIIRS_Black_Marble), shipped with the app. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). NASA does not endorse this app | NASA open data ([data use guidance](https://www.earthdata.nasa.gov/learn/use-data/data-use-policy)), with acknowledgement | |
+| world-atlas (Natural Earth) | World map of the KiwiSDR receivers: land, borders and country names; coasts and borders in the Live Contact Map and in the ADS-B 3D view; shipped with the app (https://www.naturalearthdata.com) | ISC (package); map data public domain | `npm-bundled-notices.txt` |
+| NASA Blue Marble and Black Marble | Pictures of the earth by day and by night in the Live Contact Map of the FT8 / FT4 panel and in the ADS-B 3D view (GIBS layers BlueMarble_ShadedRelief_Bathymetry and VIIRS_Black_Marble), shipped with the app. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). NASA does not endorse this app | NASA open data ([data use guidance](https://www.earthdata.nasa.gov/learn/use-data/data-use-policy)), with acknowledgement | |
 | GeoNames city list | City names and positions for the location in the SSTV window; shortened from the full list (https://www.geonames.org, through the npm package all-the-cities, MIT) | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | |
 | marked | Shows the User Guide in Settings > Help | MIT | `npm-bundled-notices.txt` |
 | LAME MP3 encoder (lamejs) | MP3 recording | LGPL-3.0 | `LGPL-3.0.txt`, `GPL-3.0.txt` |
@@ -78,6 +80,8 @@ Notes:
 | codec2 1.2.0 (libcodec2.dll) | FreeDV 700D / 700E / 1600; M17 voice (Codec 2 3200 / 1600) | LGPL-2.1 | https://github.com/drowe67/codec2 commit `06d4c11e`; separate DLL, replaceable |
 | RADE (librade.dll) with Opus 1.6.1 | FreeDV RADE V1 / V2 | BSD-2-Clause (RADE), BSD-3-Clause (Opus) | https://github.com/freedv/rade_c commit `28d4483a` |
 | RADE text decoder (rade_text.py port) | RADE callsigns | BSD-2-Clause | freedv-gui `src/rade_text.cpp` |
+| Dream DRM receiver (libsdrmedrm.dll) | Built-in DRM decoder, in its own process of the bridge | GPL-2.0-or-later | https://github.com/Drm-tools/dream commit `17871660`; changes and build script: `bridge/drm/build_drm_lib.sh`, `bridge/drm/src/`. Its Journaline decoder (non-commercial licence) is left out |
+| inside libsdrmedrm.dll: FFTW 3.3.10 | Fourier transforms of the DRM decoder | GPL-2.0-or-later | https://www.fftw.org; the same script downloads and links it |
 | ft8_lib (libftx.dll) | FT8 / FT4 panel: built-in FT8 / FT4 decoder | MIT | https://github.com/kgoba/ft8_lib commit `9fec6ca3`; wrapper `bridge/wsjtx/ftx_wrapper.c`, rebuild with `bridge/wsjtx/build_ftx_lib.sh` |
 | SoapySDR and SoapyRemote (libsoapyremote.dll) | Network SDR: SoapyRemote client | BSL-1.0 | https://github.com/pothosware/SoapySDR commit `1cf5a539` and https://github.com/pothosware/SoapyRemote commit `bd10a2e4`; changes in `bridge/soapysdr/src/`, rebuild with `bridge/soapysdr/build_soapy_remote.sh` |
 | libairspyhf 1.8.1 (airspyhf.dll) | Airspy HF+ / HF+ Discovery | BSD-3-Clause | https://github.com/airspy/airspyhf commit `eebf116c`; rebuild with `bridge/airspy/build_airspy.sh` |
@@ -86,7 +90,7 @@ Notes:
 | RTL-SDR Blog driver (rtlsdr.dll) | RTL-SDR Blog V3 / V4 | GPL-2.0-or-later | https://github.com/rtlsdrblog/rtl-sdr-blog, the release the installer build downloaded |
 
 **Linux AppImage / .deb (v0.2.83-alpha)** ("Linux build: system libraries from Ubuntu 22.04" in Settings > Licences) ship the same parts built for Linux (`libcodec2.so`,
-`librade.so`, `libftx.so`, `libsoapyremote.so`, `libairspyhf.so`, `libairspy.so`, from the same commits) plus:
+`librade.so`, `libsdrmedrm.so`, `libftx.so`, `libsoapyremote.so`, `libairspyhf.so`, `libairspy.so`, from the same commits) plus:
 
 | Part | Used for | Licence | Source |
 |---|---|---|---|
@@ -98,7 +102,7 @@ Notes:
 
 Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apache-2.0.txt`, `RADE-BSD-2-Clause.txt`,
 `Opus-BSD-3-Clause.txt`, `RADE-text-BSD-2-Clause.txt`, `ft8_lib-MIT.txt`, `BSL-1.0.txt`, `libairspyhf-BSD-3-Clause.txt`, `libairspy-BSD-MIT.txt` in [licenses/](licenses/). The bridge folder also keeps
-`nrsc5\LICENSE-nrsc5.txt` + `GPL-3.0.txt` and `freedv\LICENSE-*.txt` and `wsjtx\LICENSE-ft8_lib.txt` and `soapysdr\LICENSE-soapysdr.txt` and `airspy\LICENSE-*.txt` next to the libraries.
+`nrsc5\LICENSE-nrsc5.txt` + `GPL-3.0.txt` and `freedv\LICENSE-*.txt` and `drm\LICENSE-*.txt` and `wsjtx\LICENSE-ft8_lib.txt` and `soapysdr\LICENSE-soapysdr.txt` and `airspy\LICENSE-*.txt` next to the libraries.
 
 ## Installed, downloaded or accessed online by you (not shipped)
 
@@ -108,9 +112,11 @@ Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apach
 | ETSI TETRA speech codec (EN 300 395-2) | TETRA voice | ETSI licence terms | Built on your PC from ETSI's zip (**Help > Install TETRA codec**). Git-ignored and never in the installer. Do not share the built codec |
 | External AMBE+2 vocoder (mbelib / mbelib-neo, user-supplied) | Optional AMBE+2 voice (DMR, YSF DN/V-D1, NXDN, P25 Phase 2) | ISC (code); DVSI US patent 8,359,197 B2 until May 2028 | Not shipped. Users supply their own compiled `libmbe` DLL / `.so` (or build locally via **Help > External AMBE+2 Vocoder...**) if permitted by local law |
 | nrsc5 (libnrsc5, user-supplied) | Optional HD Radio decoder (FM and AM / MW IBOC) | GPL-3.0-or-later | Not shipped. Users supply their own compiled `libnrsc5` DLL / `.so` (or build locally with `bridge/nrsc5/build_nrsc5.sh`) via **Help > External HD Radio (nrsc5)...** or the WFM / AM HD panel. HD Radio / HDC belong to Xperi |
+| FDK AAC 2.0.3 (libfdk-aac, user-supplied) | AAC and xHE-AAC sound of DRM stations | Fraunhofer FDK AAC licence (no patent licence) | Not shipped. Each user builds it from the published source code (**Help > AAC for DRM Radio...**, `bridge/aac_codec/build_aac_codec.py`) or selects their own library. Git-ignored and never in the installer. Do not share it together with SDRME_SDR |
 | OpenStreetMap tiles | Background maps Dark and Streets for ADS-B Radar & HFDL Global Map | OpenStreetMap ODbL (map data), OSM Foundation tile usage policy | Loaded live online (not shipped) from tile.openstreetmap.org. Attribution: *© OpenStreetMap contributors*. The app shows the tiles with dark colours (Dark) or darkened (Streets). [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/); [report a map error](https://www.openstreetmap.org/fixthemap) |
 | OpenTopoMap tiles | Background map Terrain for ADS-B Radar & HFDL Global Map, when chosen | CC-BY-SA 3.0 (map data: OpenStreetMap ODbL, SRTM) | Loaded live online (not shipped). Attribution: *Map data: © OpenStreetMap contributors, SRTM \| Map style: © [OpenTopoMap](https://opentopomap.org/about) ([CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))*. The app shows the tiles darkened |
 | NASA GIBS satellite imagery | Background map Satellite (Blue Marble) for ADS-B Radar & HFDL Global Map, when chosen | NASA open data ([data use guidance](https://www.earthdata.nasa.gov/learn/use-data/data-use-policy)), with acknowledgement | Loaded live online (not shipped). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). NASA does not endorse this app |
+| Google Earth (Pro and web) | Shows the ADS-B aircraft live when the user clicks **Open live in Google Earth** or **Live on the web**; the KML files point to two symbols on Google's server | Proprietary, [Google Earth terms](https://www.google.com/help/terms_maps/) | Not shipped and not needed: a separate program that the user installs, or the website earth.google.com. The app sends nothing to Google by itself. With **Live on the web**, the website in the user's browser reads the aircraft from the app, without the position of the station. Google Earth itself loads its maps and the symbols |
 | ADSBdb, HexDB and adsb.lol | Public aircraft metadata, photo & route lookup (ADS-B / HFDL) | Public aviation lookup APIs | Queried live on demand; cached locally in memory |
 | Wikidata and Wikimedia Commons | Ship details & photos for ship numbers (MMSI) in the DSC log | Wikidata: CC0 1.0. Photos: the licence shown with each one (mostly Creative Commons) | Queried live when you click a ship number; the photo's author and licence are shown with it. The MarineTraffic and VesselFinder buttons only open their web pages; no data is read from them. Not affiliated |
 | KiwiSDR public list and receivers | KiwiSDR web receivers as a signal source | Online service; each receiver belongs to its owner, who sets the rules | The app connects only to the receiver you choose, after **Connect**. The list is the public data file of the map of public KiwiSDRs, <http://rx.linkfanel.net/> (Dyatlov map maker by Pierre Ynard), which is made from the list on kiwisdr.com. No licence or terms of use for this data were found (checked 2026-12-28), so it is not shipped with the app: your own copy is loaded when you open the drop-down and kept 30 minutes. The owner sees your IP address and frequency. The client in the bridge was written for SDRME_SDR; it contains no code of the projects below (see *Used as references only*). KiwiSDR is a project of its own; not affiliated |
@@ -121,7 +127,7 @@ Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apach
 | Whisper speech models | Voice Transcription | MIT (OpenAI) | Downloaded on first use |
 | Argos Translate models | Offline translation | Varies per language pair | Downloaded on first use; each package states its licence |
 | Web fonts: Inter, IBM Plex Sans, Roboto, JetBrains Mono | UI fonts | SIL Open Font License 1.1 | Loaded from Google Fonts when online |
-| Dream DRM receiver | External DRM decoder | GPL-2.0 | A separate program |
+| Dream DRM receiver (program) | External DRM decoder fed by Wide USB | GPL-2.0-or-later | A separate program; the built-in DRM decoder does not need it |
 
 ## Used as references only (no code in SDRME_SDR)
 
@@ -154,6 +160,9 @@ cross-checked against these projects. No code from these GPL / AGPL reference pr
   Google Patents notes that its status is an assumption, not a legal conclusion; continuations, fees and term
   adjustments can change real dates. So the only listed active patent is AMBE+2 in the US, until May 2028. You are
   responsible for following the patent law where you use the software.
+- **AAC, xHE-AAC** (sound of DRM radio): covered by patents of several companies, licensed by pools such as Via Licensing
+  Alliance. SDRME_SDR does **not** ship an AAC decoder. The FDK AAC licence says that it gives no patent rights. You are
+  responsible for following the patent law where you use it.
 - **M17, FreeDV**: use Codec 2 and RADE, open-source codecs designed to be free of patent licensing (M17 voice is
   decoded by the same libcodec2 that ships for FreeDV).
 - **HD Radio / HDC**: HD Radio is a trademark of Xperi, which owns the HDC codec. nrsc5 decodes HDC without a licence
@@ -167,6 +176,8 @@ These parts come from other projects, which publish their source code at no char
 - **nrsc5** (optional user-supplied HD Radio): https://github.com/theori-io/nrsc5 (`bridge/nrsc5/build_nrsc5.sh`, `bridge/nrsc5/nrsc5.py` wrapper). Not bundled in SDRME_SDR.
 - **RTL-SDR Blog driver**: https://github.com/rtlsdrblog/rtl-sdr-blog/releases (Linux: commit
   `81c394da3c97542734d16899d8b34c2fb62d76ba`).
+- **Dream** (DRM): https://github.com/Drm-tools/dream, commit `17871660bf17cb3ff9c1f00a12454e85800e98cf`, with **FFTW** 3.3.10
+  (https://www.fftw.org/fftw-3.3.10.tar.gz). Our changes: `bridge/drm/`.
 - **codec2** (FreeDV, M17): https://github.com/drowe67/codec2, commit `06d4c11e`.
 - **lamejs** (MP3): https://github.com/shijinyu/lamejs (`@breezystack/lamejs 1.2.7`, fork of `zhuker/lamejs`, based on LAME).
 - **Linux system libraries**: the Ubuntu 22.04 (jammy) source packages named above (`apt-get source <package>`).

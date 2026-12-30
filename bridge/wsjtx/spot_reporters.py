@@ -10,6 +10,7 @@ Both reporters are opt-in (disabled by default), require a valid receiver callsi
 Maidenhead locator, and strictly ignore off-air I/Q WAV playback and manual re-decodes.
 
 Changelog (UTC):
+- 2026-12-29T19:20:00Z: ARRL RTTY Roundup messages that start with "TU;".
 - 2026-12-18T19:30:00Z: Created (v0.2.86-alpha, PSK Reporter & WSPRnet spot reporting).
 """
 from __future__ import annotations
@@ -156,6 +157,8 @@ def extract_call_and_grid(mode: str, message: str) -> tuple[str, str] | None:
         return call, grid if is_valid_grid(grid) else ""
 
     raw_tokens = msg.split()
+    if raw_tokens[0].upper() == "TU;":  # "TU; W9XYZ K1ABC 579 MA": thanks to the last station, then the next one
+        raw_tokens = raw_tokens[1:]
     if len(raw_tokens) < 2:
         return None
 

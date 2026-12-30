@@ -200,8 +200,43 @@ Changelog (UTC):
 - 2026-12-29T10:00:00Z: Next version (branch feature/window-position-map-sources, not released yet): Live Contact Map: the globe follows the window size; band, mode and frequency on the map
 - 2026-12-29T11:00:00Z: Next version (branch feature/window-position-map-sources, not released yet): Live Contact Map: another band or mode clears the map
 - 2026-12-29T07:45:00Z: Released as v0.2.110-alpha (PR 106): version numbers; the "next version" texts now name the version
+- 2026-12-29T08:15:00Z: Docs only (no release, no code change): smooth FT8 / FT4 cycle bar added to the future ideas (OPEN-ITEMS.md, roadmap)
+- 2026-12-29T18:10:00Z: Docs only (no release, no code change): VFO Knob support added to the future ideas (OPEN-ITEMS.md, roadmap)
+- 2026-12-29T19:30:00Z: Next version (branch feature/ft8-fox-messages-smooth-bar, not released yet): FT8 shows DXpedition (Fox) messages, the cycle bar glides; SuperFox added to the future ideas
+- 2026-12-29T19:45:00Z: Next version (branch feature/ft8-fox-messages-smooth-bar, not released yet): the built-in FT8 / FT4 decoder shows Field Day, RTTY Roundup and EU VHF contest messages
+- 2026-12-29T19:00:00Z: Next version (branch feature/adsb-globe-google-earth, not released yet): ADS-B aircraft in a 3D view and live in Google Earth, KML file, 10 minute tracks (`npm run test:adsb-earth`)
+- 2026-12-29T20:00:00Z: Next version (branch feature/ft8-fox-messages-smooth-bar, not released yet): FT8 / FT4 corrects a wrong PC clock for its own time, with a message and a Sync button
+- 2026-12-29T20:30:00Z: Next version (branch feature/ft8-panel-resize, not released yet): the border between the spectrum and the FT8 / FT4 panel can be dragged; the status row and the cycle bar keep their place
+- 2026-12-29T20:52:00Z: Docs only (no release, no code change): ADALM-Pluto support added to the future ideas (OPEN-ITEMS.md, roadmap)
+- 2026-12-29T17:00:00Z: Next version (branch fix/linux-update-download, not released yet): the update notice offers the .deb and AppImage on Linux instead of the Windows installer
+- 2026-12-29T21:10:00Z: Next version (branch feature/donate-window, not released yet): Donate opens a window with a short text and the ways to donate, instead of PayPal directly
+- 2026-12-29T23:45:00Z: Next version (branch feature/drm-decoder, not released yet): built-in DRM (Digital Radio Mondiale) decoder with AAC and xHE-AAC (`npm run test:drm-decoder`)
+- 2026-12-30T02:00:00Z: Next version (branch feature/digital-hf-vu-groups, not released yet): the Digital mode pills are in two groups, HF and V/U, picked by the tuned frequency (`npm run test:mode-pills`)
+- 2026-12-30T02:30:00Z: Released as v0.2.111-alpha (PRs 108 to 116): version numbers; the "next version" texts now name the version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.111-alpha (2026-12-30) — DRM Digital Radio, ADS-B in 3D, Google Earth & More FT8 Messages
+
+- **New: DRM digital radio.** Pick **DRM** under **Digital** and tune to a DRM station on long, medium or short wave, with the VFO in the middle of its block. The DRM panel shows the name of the station, its texts, the language and the signal quality. Both sound formats, AAC and xHE-AAC, are supported.
+- **DRM sound needs one install.** AAC is covered by patents, so the decoder library is not included. Click **Install the AAC codec...** in the DRM panel, or **Help > AAC for DRM Radio...**, and follow the two steps. It takes one or two minutes, and the sound then turns on by itself.
+- **Good to know about DRM:** a weak station often shows its name but plays only part of the time. One receiver can decode DRM at a time.
+- **Digital mode buttons in two groups.** **Digital** now shows two rows of larger text instead of three crowded ones, with an **HF - V/U** slide switch under it, like on a real radio. The group follows the frequency: below 30 MHz **HF**, from 30 MHz **V/U**. You can also switch by hand. **SSTV** is in both groups.
+- **New: aircraft in 3D.** Click **3D** in the title row of the ADS-B window. The view flies from space down to your station and shows the aircraft at their height, with a line to the ground and their tracks. Drag to move, drag with the right mouse button (or **Shift**) to rotate and tilt, and use the mouse wheel to zoom. The aircraft you click also gets a curtain below its track. Heights are drawn 3 times higher than real, so that differences are easy to see; the **↕** button changes this to 1 or 10 times.
+- **New: aircraft live in Google Earth.** **Google Earth > Open live in Google Earth** shows the aircraft in 3D at their real height, updated every 2 seconds. It needs the free program Google Earth Pro on the same computer.
+- **New: aircraft live at earth.google.com.** **Google Earth > Live on the web** saves a small file that you open on the website of Google Earth, in Chrome or Edge on the same computer. The website then asks for the aircraft every 5 seconds, and nothing has to be installed. The position of your station is not in it.
+- **New: save aircraft as a KML file.** **Google Earth > Save KML file** saves all aircraft with their tracks, for Google Earth and other map programs. The file also has the position of your station.
+- **Longer aircraft tracks.** They now show the last 10 minutes instead of less than one minute, with the height of each point.
+- **More room for the map.** **List** hides the aircraft list, in the radar and in the 3D view.
+- **Fixed: buttons of the ADS-B window could be cut off in a narrow window.** They now go to a second row.
+- **Fixed: FT8 messages of DXpeditions were missing.** In Fox and Hound mode a DXpedition often answers two stations in one message, such as `K1ABC RR73; W9XYZ <KH1/KH7Z> -08`. The built-in decoder received these messages but did not show them. Now they are in the lists, on the Live Contact Map and in GridTracker. With WSJT-X installed and **Engine: Auto** they were shown before too. **SuperFox**, the newer DXpedition signal, is still not decoded; it is on the list of future ideas.
+- **Fixed: contest messages in FT8 / FT4 were missing.** The built-in decoder now also shows the messages of ARRL Field Day, ARRL RTTY Roundup and EU VHF contests, for example `TU; W9XYZ K1ABC R 579 MA`. They also appear on the Live Contact Map and, if you switched them on, in the reports to PSK Reporter.
+- **Improved: the FT8 / FT4 cycle bar glides.** The green bar that counts the 15 seconds (FT4: 7.5) moves smoothly instead of in small steps.
+- **New: FT8 / FT4 with a wrong PC clock.** When the clock of the PC is off by 0.3 seconds or more, the FT8 / FT4 panel tells you and corrects its own time, so decoding goes on. The clock of the PC itself is not changed. The new **Sync** button next to the time server address in the panel settings checks the time at once. In a small window the panel now scrolls when its settings are open, instead of covering the audio display.
+- **New: resize the FT8 / FT4 panel at its top border.** Drag the line between the waterfall and the panel up or down. Double-click it for the default size. The small handle below the lists is gone.
+- **Fixed: the bottom row of the FT8 / FT4 panel moved.** The green bar and the texts now keep their place when the state changes between **Receiving** and **Decoding**.
+- **Fixed (Linux): the update notice offered the Windows installer.** **Settings > About** now offers the files for your system: the `.deb` (Ubuntu, Debian, Mint) and the AppImage (other distributions) on Linux, the installer on Windows. On other systems the button opens the download page. Versions up to v0.2.110-alpha still show the Windows file on Linux, so download this version once from the [Releases page](https://github.com/luisnjusa/SDRME_SDR-Releases/releases).
+- **Changed: Donate opens a small window first.** It has a short text and a **Donate with PayPal** button; **Maybe later** closes it. It opens only when you click **Donate** in the top bar or in **Settings > About**, or **Help > Support / Donate...** in the desktop app, never by itself. Donations stay voluntary: they are not a purchase or a licence fee.
 
 ## v0.2.110-alpha (2026-12-29) — Live Contact Map, Window Position, Map Choice & What's New
 

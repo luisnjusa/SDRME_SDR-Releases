@@ -4,7 +4,7 @@ Used by `bridge/wsjtx_server.py` (the WSJT-X decoder process, v0.2.81-alpha, ws:
 
 | File | What | Source | Licence |
 |---|---|---|---|
-| `win64/libftx.dll` | ft8_lib FT8 / FT4 decoder + `ftx_wrapper.c` (WSJT-style SNR, callsign hash table) | https://github.com/kgoba/ft8_lib, commit `9fec6ca39886edbf96f4f5e71edc76da5074e871` | MIT (`LICENSE-ft8_lib.txt`) |
+| `win64/libftx.dll` | ft8_lib FT8 / FT4 decoder + `ftx_wrapper.c` (WSJT-style SNR, callsign hash table, DXpedition and contest messages) | https://github.com/kgoba/ft8_lib, commit `9fec6ca39886edbf96f4f5e71edc76da5074e871` | MIT (`LICENSE-ft8_lib.txt`) |
 | `ftx_lib.py` | ctypes loader, decode depths, DT correction, test signal synthesis | SDRME_SDR | GPL-3.0-or-later |
 | `wsjtx_engines.py` | Mode table, WSJT-X `jt9` / `wsprd` runner and output parsers | SDRME_SDR | GPL-3.0-or-later |
 | `wsjtx_udp.py` | WSJT-X UDP protocol (magic `0xADBCCBDA`, schema 2) for GridTracker2 / JTAlert | SDRME_SDR, written from `NetworkMessage.hpp` | GPL-3.0-or-later |

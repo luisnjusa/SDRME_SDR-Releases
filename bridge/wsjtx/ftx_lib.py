@@ -7,6 +7,7 @@ the WSJT-X waveform), used by the tests and by scripts/make_wsjtx_test.py.
 Library search order: $SDRME_FTX_LIB_DIR, <PyInstaller bundle>/wsjtx, bridge/wsjtx/<win64|linux64|macos>.
 
 Changelog (UTC):
+- 2026-12-29T19:30:00Z: make_period takes ready-made symbols.
 - 2026-12-17T01:00:00Z: Created (v0.2.81-alpha, WSJT-X style digital modes).
 """
 
@@ -177,9 +178,9 @@ def synthesize(tones: list[int], mode: str, f0: float, rate: int = SAMPLE_RATE, 
 
 
 def make_period(signals: list[tuple[str, float, float, float]], mode: str = "FT8", seconds: float | None = None,
-                seed: int = 1) -> np.ndarray:
+                seed: int = 1, tones=None) -> np.ndarray:
     """One T/R period of 12 kHz audio with signals [(message, freq Hz, snr dB in 2500 Hz, dt s)] in white noise.
-    The noise has unit power in 2500 Hz, the WSJT-X SNR reference."""
+    The noise has unit power in 2500 Hz, the WSJT-X SNR reference. tones(message): channel symbols, instead of encode_tones."""
     period = seconds or (15.0 if mode == "FT8" else 7.5)
     n = int(period * SAMPLE_RATE)
     rng = np.random.default_rng(seed)
@@ -187,7 +188,7 @@ def make_period(signals: list[tuple[str, float, float, float]], mode: str = "FT8
     x = rng.normal(0.0, noise_sigma, n)
     t0 = PROTOCOLS[mode][4]
     for msg, f0, snr, dt in signals:
-        w = synthesize(encode_tones(msg, mode), mode, f0) * math.sqrt(2 * 10 ** (snr / 10))
+        w = synthesize(tones(msg) if tones else encode_tones(msg, mode), mode, f0) * math.sqrt(2 * 10 ** (snr / 10))
         start = int(round((t0 + dt) * SAMPLE_RATE))
         end = min(n, start + len(w))
         if start < 0:

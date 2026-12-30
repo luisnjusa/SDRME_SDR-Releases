@@ -19,6 +19,7 @@ Changelog (UTC):
 - 2026-12-22T03:00:00Z: SoapyRemote client library (libsoapyremote).
 - 2026-12-22T21:30:00Z: Airspy HF+ and R2 / Mini libraries.
 - 2026-12-28T19:19:00Z: KiwiSDR client (kiwi_sdr).
+- 2026-12-29: DRM decoder: bundles drm_server.py and libsdrmedrm; the AAC library stays with the user (not bundled).
 - 2026-12-27: HD Radio (nrsc5) moved to external user-supplied model (not bundled).
 - 2026-12-27: v0.2.104-alpha: Windows uses official PSF-signed Python 3.12 Embeddable runtime instead
   of PyInstaller to eliminate antivirus false positives.
@@ -45,7 +46,7 @@ DIST_DIR = os.path.join(BUILD, "bridge-dist", "sdrme-bridge")
 EMBED_PY_VERSION = "3.12.10"
 EMBED_PY_ZIP_NAME = f"python-{EMBED_PY_VERSION}-embed-amd64.zip"
 EMBED_PY_URL = f"https://www.python.org/ftp/python/{EMBED_PY_VERSION}/{EMBED_PY_ZIP_NAME}"
-EMBED_SUBDIRS = ("tetra_codec", "ambe2_codec", "nrsc5", "freedv", "wsjtx", "soapysdr", "airspy", "rtlsdr")
+EMBED_SUBDIRS = ("tetra_codec", "ambe2_codec", "nrsc5", "freedv", "drm", "aac_codec", "wsjtx", "soapysdr", "airspy", "rtlsdr")
 
 
 def _run_self_tests(cmd_prefix, label):
@@ -107,6 +108,8 @@ def build_windows_embeddable():
         "app/ambe2_codec",
         "app/nrsc5",
         "app/freedv",
+        "app/drm",
+        "app/aac_codec",
         "app/wsjtx",
         "app/soapysdr",
         "import site",
@@ -159,7 +162,7 @@ def build_windows_embeddable():
             ):
                 _copy_if_file(src_f, os.path.join(dst_sub, fname))
 
-    # Copy native win64 DLLs (never bundle nrsc5, tetra_codec/bin, or ambe2_codec/bin)
+    # Copy native win64 DLLs (never bundle nrsc5, tetra_codec/bin, ambe2_codec/bin or aac_codec/bin)
     print("[build_bridge] HD Radio (nrsc5): external user-supplied library (not bundled)")
 
     # RTL-SDR Blog V3/V4 (optional; CI downloads via bridge/rtlsdr/fetch_rtlsdr_dll.py)
@@ -200,6 +203,10 @@ def build_windows_embeddable():
     if fdv_missing:
         sys.exit(f"[build_bridge] bridge/freedv/win64/{', '.join(fdv_missing)} missing: git pull, or rebuild with bridge/freedv/build_freedv_libs.sh")
 
+    drm_src = os.path.join(BRIDGE, "drm", "win64", "libsdrmedrm.dll")
+    if not _copy_if_file(drm_src, os.path.join(app_dir, "drm", "win64", "libsdrmedrm.dll")):
+        sys.exit(f"[build_bridge] {drm_src} is missing: git pull, or rebuild with bridge/drm/build_drm_lib.sh")
+
     ftx_src = os.path.join(BRIDGE, "wsjtx", "win64", "libftx.dll")
     if not _copy_if_file(ftx_src, os.path.join(app_dir, "wsjtx", "win64", "libftx.dll")):
         sys.exit(f"[build_bridge] {ftx_src} is missing: git pull, or rebuild with bridge/wsjtx/build_ftx_lib.sh")
@@ -230,6 +237,8 @@ def build_pyinstaller():
         "--paths", os.path.join(BRIDGE, "ambe2_codec"),
         "--paths", os.path.join(BRIDGE, "nrsc5"),
         "--paths", os.path.join(BRIDGE, "freedv"),
+        "--paths", os.path.join(BRIDGE, "drm"),
+        "--paths", os.path.join(BRIDGE, "aac_codec"),
         "--paths", os.path.join(BRIDGE, "wsjtx"),
         "--paths", os.path.join(BRIDGE, "soapysdr"),
         "--hidden-import", "cat_control",
@@ -245,6 +254,9 @@ def build_pyinstaller():
         "--hidden-import", "freedv_server",
         "--hidden-import", "freedv_libs",
         "--hidden-import", "rade_text",
+        "--hidden-import", "drm_server",
+        "--hidden-import", "drm_lib",
+        "--hidden-import", "build_aac_codec",
         "--hidden-import", "wsjtx_server",
         "--hidden-import", "ftx_lib",
         "--hidden-import", "wsjtx_engines",
@@ -330,6 +342,16 @@ def build_pyinstaller():
         sys.exit("[build_bridge] bridge/freedv/win64/*.dll are missing: git pull, or rebuild with bridge/freedv/build_freedv_libs.sh")
     else:
         print(f"[build_bridge] No FreeDV libraries in bridge/freedv/{plat} (bash bridge/freedv/build_freedv_libs.sh --native)")
+
+    drm = os.path.join(BRIDGE, "drm", plat, "libsdrmedrm" + fdv_ext)
+    if os.path.isfile(drm):
+        cmd += ["--add-binary", f"{drm}{os.pathsep}drm"]
+        for extra in ("README.md", "LICENSE-dream.txt", "LICENSE-fftw.txt"):
+            cmd += ["--add-data", f"{os.path.join(BRIDGE, 'drm', extra)}{os.pathsep}drm"]
+    elif os.name == "nt":
+        sys.exit("[build_bridge] bridge/drm/win64/libsdrmedrm.dll is missing: git pull, or rebuild with bridge/drm/build_drm_lib.sh")
+    else:
+        print(f"[build_bridge] No DRM library in bridge/drm/{plat} (bash bridge/drm/build_drm_lib.sh --native)")
 
     ftx = os.path.join(BRIDGE, "wsjtx", plat, "libftx" + fdv_ext)
     if os.path.isfile(ftx):

@@ -63,6 +63,10 @@ STATUS_PERIOD_S = 0.5
 ALLOWED_ORIGIN_HOSTS = ("localhost", "127.0.0.1", "[::1]")
 NTP_SERVERS = ("pool.ntp.org", "time.windows.com", "time.google.com")
 NTP_INTERVAL_S = 600.0
+NTP_RETRY_S = 60.0      # after a check without a result
+NTP_CONFIRM_S = 0.3     # from this offset on a second server is asked
+NTP_AGREE_S = 0.25
+CLOCK_STEP_S = 0.1
 MIN_COVERAGE = 0.6        # a period with less audio than this (fraction) is not decoded
 MAX_REPLAY = 500          # decodes kept for GridTracker's Replay request
 
@@ -81,16 +85,19 @@ def lower_process_priority() -> None:
 
 # ---------- PC clock check (SNTP) ----------
 class ClockCheck:
-    """Measures the PC clock offset against an NTP server every 10 minutes (FT8 needs the clock within ~1 s)."""
+    """Measures the PC clock offset against NTP servers every 10 minutes (FT8 needs the clock within ~1 s). It never sets
+    the PC clock; the app corrects its own time with the result."""
 
     def __init__(self):
         self.offset_s: float | None = None
         self.server: str | None = None
-        self.checked_at: float | None = None
+        self.checked_at: float | None = None  # time.monotonic()
         self.error: str | None = None
+        self.checks = 0
         self.servers = list(NTP_SERVERS)
         self._lock = threading.Lock()
         self._thread: threading.Thread | None = None
+        self._pc_minus_mono: float | None = None  # when the offset was measured
 
     @staticmethod
     def query(server: str, timeout: float = 2.0) -> float:
@@ -101,8 +108,10 @@ class ClockCheck:
             s.sendto(pkt, (server, 123))
             data, _ = s.recvfrom(512)
             t3 = time.time()
-        if len(data) < 48:
-            raise OSError("short NTP reply")
+        if len(data) < 48 or data[0] & 7 != 4:
+            raise OSError("not an NTP reply")
+        if data[0] >> 6 == 3 or not 1 <= data[1] <= 15:
+            raise OSError("the server has no valid time")
 
         def ts(off):
             sec, frac = struct.unpack(">II", data[off:off + 8])
@@ -122,30 +131,67 @@ class ClockCheck:
 
     def run_once(self) -> None:
         errors = []
+        results: list[tuple[float, str]] = []
+        found = None
         for srv in self.servers:
             try:
                 off = self.query(srv)
-                with self._lock:
-                    self.offset_s, self.server, self.checked_at, self.error = off, srv, time.time(), None
-                return
-            except OSError as e:
+            except (OSError, ValueError) as e:  # ValueError: not a usable host name
                 errors.append(f"{srv}: {e}")
+                continue
+            if abs(off) < NTP_CONFIRM_S:
+                found = (off, srv)
+                break
+            # the PC clock looks wrong: another server must agree before the time is corrected
+            if any(abs(off - o) < NTP_AGREE_S for o, _ in results):
+                found = next((o, n) for o, n in results if abs(off - o) < NTP_AGREE_S)
+                break
+            results.append((off, srv))
+        if found is None and len(results) == 1:
+            found = results[0]  # the only one that answered
         with self._lock:
-            self.checked_at, self.error = time.time(), "; ".join(errors) or "no NTP server answered"
+            self.checked_at = time.monotonic()
+            self.checks += 1
+            if found:
+                self.offset_s, self.server = found
+                self.error = None
+                self._pc_minus_mono = time.time() - time.monotonic()
+            elif results:
+                self.offset_s = None
+                self.error = "the time servers do not agree"
+            else:
+                self.error = "; ".join(errors) or "no NTP server answered"
 
-    def maybe_start(self) -> None:
-        due = self.checked_at is None or time.time() - self.checked_at > NTP_INTERVAL_S
-        if due and (self._thread is None or not self._thread.is_alive()):
+    def _checking(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
+
+    def check_now(self) -> None:
+        if not self._checking():
             self._thread = threading.Thread(target=self.run_once, daemon=True, name="ntp")
             self._thread.start()
+
+    def maybe_start(self) -> None:
+        if self._checking():
+            return
+        with self._lock:
+            # somebody set the PC clock (or the PC slept): the old result no longer fits
+            if self.offset_s is not None and abs(time.time() - time.monotonic() - self._pc_minus_mono) > CLOCK_STEP_S:
+                self.offset_s = None
+                self.checked_at = None
+            wait = NTP_RETRY_S if self.offset_s is None else NTP_INTERVAL_S
+            due = self.checked_at is None or time.monotonic() - self.checked_at > wait
+        if due:
+            self.check_now()
 
     def status(self) -> dict:
         with self._lock:
             return {
                 "offsetMs": None if self.offset_s is None else round(self.offset_s * 1000),
                 "server": self.server,
-                "ageS": None if self.checked_at is None else round(time.time() - self.checked_at),
+                "ageS": None if self.checked_at is None else round(time.monotonic() - self.checked_at),
                 "error": self.error,
+                "checking": self._checking(),
+                "checks": self.checks,
             }
 
 
@@ -625,6 +671,8 @@ async def handle(ws) -> None:
                 start = session.last_complete_period()
                 if start is not None:
                     pending.append((start, True))
+            elif kind == "clockCheck":
+                CLOCK.check_now()
             elif kind == "erase":
                 GT.erase()
             elif kind == "engines":

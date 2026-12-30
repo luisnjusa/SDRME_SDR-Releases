@@ -1,10 +1,10 @@
 <!--
 Changelog (UTC):
-- 2026-12-29T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.110-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
+- 2026-12-30T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.111-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.110-alpha` (2026-12-29) · **Progress:** **79 live** / **28 planned** (**74%** across 10 core subsystems)
+**Current version:** `v0.2.111-alpha` (2026-12-30) · **Progress:** **80 live** / **30 planned** (**73%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -25,7 +25,7 @@ flowchart TB
   classDef platNode fill:#151933,stroke:#818cf8,stroke-width:2px,color:#f1f5f9;
 
   subgraph S1["01 · RF FRONT-END"]
-    rf_source["<b>Signal Sources & SDR Hardware</b><br/>16 live · +5 planned"]
+    rf_source["<b>Signal Sources & SDR Hardware</b><br/>16 live · +6 planned"]
   end
 
   subgraph S2["02 · TUNING & SPECTRUM"]
@@ -35,14 +35,14 @@ flowchart TB
 
   subgraph S3["03 · DEMODULATION & DSP"]
     analog_demod["<b>Analog Demodulators & HD Radio</b><br/>5 live · +2 planned"]
-    digital_decoders["<b>Digital Voice & Data Decoders</b><br/>15 live · +6 planned"]
+    digital_decoders["<b>Digital Voice & Data Decoders</b><br/>16 live · +6 planned"]
     audio_dsp["<b>Noise Filter, Squelch & Audio Out</b><br/>7 live"]
   end
 
   subgraph S4["04 · INTELLIGENCE, SCHEDULES & I/O"]
     voice_stt["<b>Voice Transcription & Translation</b><br/>6 live · +2 planned"]
     schedules_mem["<b>Frequency Manager & EiBi Schedule</b><br/>4 live · +2 planned"]
-    record_cat["<b>Recording & External CAT Control</b><br/>2 live · +2 planned"]
+    record_cat["<b>Recording & External CAT Control</b><br/>2 live · +3 planned"]
   end
 
   subgraph S5["05 · PLATFORM & NEXT HORIZONS"]
@@ -77,7 +77,7 @@ flowchart TB
 
 ## Stage-by-Stage Capability & Roadmap Matrix
 
-### Stage 1 · RF Front-End (16/21 Live · 76%)
+### Stage 1 · RF Front-End (16/22 Live · 73%)
 *Hardware capture, simulator & baseband I/Q input*
 
 #### Signal Sources & SDR Hardware
@@ -104,7 +104,8 @@ flowchart TB
 | 🟡 Planned | **Icom IC-R8600 (USB I/Q)** | — | Planned · Signal Source | Use the Icom IC-R8600 as a live source over its I/Q OUT USB port, up to 4.48 MHz wide. Researched only; needs a tester with the radio. |
 | 🟡 Planned | **RX888 MkII** | — | Planned · Signal Source | Use the RX888 MkII through Network SDR (Soapy) first, then directly over USB 3.0: HF up to about 64 MHz, later VHF / UHF. Researched only; needs a tester with the radio. |
 | 🟡 Planned | **Microtelecom Perseus SDR** | — | Planned · Signal Source | 14-bit direct-sampling HF receiver (10 kHz – 30 MHz, 48 kSPS – 2.0 MSPS). Usable today via SoapySDRServer + SoapyPerseus; native USB bridge driver and preselector/attenuator UI planned. |
-| 🟡 Planned | **Full RSP Family, HackRF & Pluto** | — | Planned · RF Front-End | Remaining SDRplay controls (RSP1B LNA table, RSPduo dual-tuner / diversity mode), plus HackRF and Pluto connected directly by USB. |
+| 🟡 Planned | **Full RSP Family & HackRF** | — | Planned · RF Front-End | Remaining SDRplay controls (RSP1B LNA table, RSPduo dual-tuner / diversity mode), plus HackRF connected directly by USB. |
+| 🟡 Planned | **ADALM-Pluto (up to 6 GHz)** | — | Planned · Signal Source | Future enhancement: the PlutoSDR as a normal radio option, receive only, with tuning up to 6 GHz (the app stops at 2 GHz today). A user with the radio offered a driver and testing. |
 
 ### Stage 2 · Tuning & Spectrum (16/20 Live · 80%)
 *VFOs, multi-receiver slicing, FFT & 3D waterfall*
@@ -119,7 +120,7 @@ flowchart TB
 | ✅ Live | **Editable RF Band Buttons & Regional Plans** | `v0.2.94` | Top VFO faceplate → Band rows & Settings → Band Buttons | Customizable tactile Band preset buttons under Step (up to 30) with per-band memory, one-click ITU Region 2 / UK-Europe Region 1 (4m, PMR, 9 kHz MW) / Asia-Pacific Region 3 starter plans, and Reset to Default. |
 | ✅ Live | **Contour ShuttlePRO v2 / ShuttleXpress Wheel** | `v0.2.94` | Settings → ShuttlePRO | Native USB WebHID tuning wheel support (Desktop app, Chrome, Edge; disabled by default): inner jog wheel, spring-loaded outer shuttle ring (-7..+7), Live Hardware Monitor, 15 programmable buttons, and Reset to Default. |
 | ✅ Live | **Frequency History (Ctrl+Z / Ctrl+Y)** | `v0.2.84` | Top VFO faceplate → above Direct / Bookmark | Step back (Ctrl+Z) and forward (Ctrl+Y / Ctrl+Shift+Z) across up to 50 recently tuned stations (frequency, mode, filter, step) with compact Back / History / Forward buttons and a recent-station dropdown above Direct. |
-| ✅ Live | **Mode Pills under the VFO** | `v0.2.73` | Top VFO faceplate → under the frequency | One-click pills under the frequency readout: Digital, AM, NFM, WFM, LSB, USB, CW; Digital swaps to a 3×7 grid of all 19 decoders (FT8/FT4, RTTY, NAVTEX, DSC, PSK31, ALE, HFDL, SSTV, WEFAX, ADS-B, POCSAG, FreeDV, DMR, YSF, P25, NXDN, M17, D-STAR, TETRA). Lit amber on the current mode, always in sync with the Demodulator. |
+| ✅ Live | **Mode Pills under the VFO** | `v0.2.73` | Top VFO faceplate → under the frequency | One-click pills under the frequency readout: Digital, AM, NFM, WFM, LSB, USB, CW; Digital swaps to the decoders in two groups with a switch, HF (FT8/FT4, RTTY, CW, PSK31, NAVTEX, DSC, ALE, HFDL, DRM, FreeDV, WEFAX, SSTV) and V/U (DMR, YSF, P25, NXDN, D-STAR, M17, TETRA, ADS-B, POCSAG, SSTV), picked by the tuned frequency. Lit amber on the current mode, always in sync with the Demodulator. |
 | ✅ Live | **3D Hardware S-Meters (6 Styles)** | `v0.2.61` | Settings → Appearance → S-Meter | Choose Digital LED Bar, Analog Amber, Analog Vintage (FT-101), Analog Horizontal (Ivory & Warm Glow), or Slim Bar — all calibrated to S9 = −54 dBFS. |
 | ✅ Live | **Frequency Display Styles (5 Looks)** | `v0.2.71` | Settings → Appearance → Frequency Display | Classic dark window, or a vintage backlit Amber LCD, Light Amber LCD, Green LCD or glowing Teal VFD for the frequency readout; set on its own, so any display mixes with any S-meter. |
 | ✅ Live | **Spectrum Bevel** | `v0.2.80` | Settings → Appearance → Spectrum Bevel | Recessed bevel frame with rounded corners around the spectrum and waterfall; paint-only overlay that never resizes the display or blocks clicks; follows the theme; on by default. |
@@ -139,7 +140,7 @@ flowchart TB
 | 🟡 Planned | **Spectrum / Waterfall in Its Own Window** | — | Planned · Display | Pop out the spectrum and waterfall to another monitor, and Back. Needs care so that drawing on a large monitor never causes audio gaps. |
 | 🟡 Planned | **Signal History Plotter & 3D Orbit** | — | Planned · Display | Dedicated Signal History window plotting 50 ms RSSI/SNR fading curves with CSV export, plus interactive 3D camera yaw orbit and FFT window choices. |
 
-### Stage 3 · Demodulation & DSP (27/35 Live · 77%)
+### Stage 3 · Demodulation & DSP (28/36 Live · 78%)
 *Analog modes, digital voice/data decoders & audio cleanup*
 
 #### Analog Demodulators & HD Radio
@@ -166,18 +167,19 @@ flowchart TB
 | ✅ Live | **Viterbi CW Decoder (Fast / Viterbi switch)** | `v0.2.82` | Demodulator → CW strip → Decoder: Fast / Viterbi | Probabilistic Morse decoder: a Viterbi search over the Morse code tree keeps every possible reading and prints the most likely letters about 16 dots later. Copies weak, fading and hand-sent CW far better (20 WPM at -3 dB: 1 % errors vs 16 %), learns the fist, re-times new stations, prints no junk in noise. Fast (threshold) decoder kept as an option. |
 | ✅ Live | **SSTV & WEFAX Pictures** | `v0.2.96` | Digital pills → SSTV / WEFAX | Pictures line by line in their own window: 20 SSTV modes on HF and FM, and WEFAX weather charts with automatic start, speed, size and stop. Automatic slant with manual correction, weak-signal detector that keeps thin chart lines, auto save to Pictures or a folder per mode, and Doppler correction for FM satellites from orbit data. v0.2.98: SSTV keeps receiving through deep fades, sender ID from CW ID or FSK ID, and a footer with time, frequency, mode and sender on saved pictures. |
 | ✅ Live | **Decoder Text: Bigger Text & Own Windows** | `v0.2.79` | Message Log / Voice Transcription header → A- A+ · Pop out | Every decoded-text box (CW, POCSAG, M17 Log, Voice Transcription, future decoder logs) has A- / A+ text size (10-32 px, Ctrl + wheel) and Pop out into its own window, remembered per panel; the docked box never changes height, so the spectrum never moves. |
-| ✅ Live | **FT8 / FT4, WSPR & Weak-Signal Modes + GridTracker / PSK Reporter / WSPRnet** | `v0.2.86` | Digital pills → FT8/FT4 | Live Contact Map: a flat map or a globe with who calls whom (v0.2.110-alpha). Receive-only FT8 / FT4 panel pinned cleanly at the bottom (Band Activity, Rx Frequency, band / mode buttons, UTC clock, cycle bar). FT8 / FT4 built in (ft8_lib); JT65, JT9, JT4, Q65, FST4, FST4W, WSPR through an installed WSJT-X (jt9 / wsprd). Sends WSJT-X UDP to GridTracker 2 and optionally uploads live spots to PSK Reporter (IPFIX/UDP) and WSPRnet (HTTP); NTP clock check. |
+| ✅ Live | **FT8 / FT4, WSPR & Weak-Signal Modes + GridTracker / PSK Reporter / WSPRnet** | `v0.2.86` | Digital pills → FT8/FT4 | Live Contact Map: a flat map or a globe with who calls whom (v0.2.110-alpha). Receive-only FT8 / FT4 panel pinned cleanly at the bottom (Band Activity, Rx Frequency, band / mode buttons, UTC clock that corrects a wrong PC clock, smooth cycle bar, height set by dragging its border). FT8 / FT4 built in (ft8_lib), with DXpedition (Fox and Hound) and contest messages; JT65, JT9, JT4, Q65, FST4, FST4W, WSPR through an installed WSJT-X (jt9 / wsprd). Sends WSJT-X UDP to GridTracker 2 and optionally uploads live spots to PSK Reporter (IPFIX/UDP) and WSPRnet (HTTP); NTP clock check. |
 | ✅ Live | **FreeDV HF Digital Voice (RADE + Codec 2)** | `v0.2.65` | Demodulator → FreeDV mode | FreeDV RADE V2 / V1 and classic 700D / 700E / 1600 on HF: Auto runs RADE V2, RADE V1 and the classic modes side by side, plays the one in sync, shows SNR and the sent callsign. codec2 + rade_c run in their own low-priority process so the radio audio never glitches. |
 | ✅ Live | **M17 Digital Voice (Codec 2)** | `v0.2.76` | Demodulator → M17 mode | M17 open ham digital voice (4FSK 4800 sym/s): SRC / DST callsigns, CAN, META text / GNSS, SMS packets in the M17 Log, late entry from the LICH; Codec 2 3200 / 1600 voice decoded in the FreeDV process so the bridge audio never glitches. |
 | ✅ Live | **RTTY, NAVTEX, Maritime DSC & PSK31** | `v0.2.89` | Digital pills → RTTY / NAVTEX / DSC / PSK31 | Built-in HF text and maritime decoders with AFC, auto polarity (NORM/REV), and quick-tune frequency preset dropdowns into the shared Message Log. |
-| ✅ Live | **ADS-B 1090 MHz Radar & Flight Lookup** | `v0.2.101` | Digital pills → ADS-B | Live 1090 MHz Mode S / Extended Squitter decoder at 2.0 MSPS (auto-tunes and runs LNA/RF gain optimization in v0.2.102), choice of background map (OpenStreetMap dark or streets, terrain, satellite, own address), custom retention (2m/10m/30m/1h/Custom), and public flight lookup card (photo, registration, model, operator, GPS-verified route, ADS-Bx & FlightAware links). |
+| ✅ Live | **ADS-B 1090 MHz Radar & Flight Lookup** | `v0.2.101` | Digital pills → ADS-B | Live 1090 MHz Mode S / Extended Squitter decoder at 2.0 MSPS (auto-tunes and runs LNA/RF gain optimization in v0.2.102), choice of background map (OpenStreetMap dark or streets, terrain, satellite, own address), aircraft in a 3D view to rotate and tilt, live in Google Earth (Pro or web) and as a KML file, custom retention (2m/10m/30m/1h/Custom), and public flight lookup card (photo, registration, model, operator, GPS-verified route, ADS-Bx & FlightAware links). |
 | ✅ Live | **2G ALE & HFDL Global Map + KML** | `v0.2.102` | Digital pills → ALE / HFDL | MIL-STD-188-141A 2G ALE decoder (8-FSK 125 Bd, Golay FEC) and ARINC 635 HFDL decoder (1800 Bd BPSK/PSK4/PSK8, verified on live signals) with interactive 16-station Global Map, Tune dropdown, Google Earth KML 2.2 export, and ADS-B-style public flight lookup card. |
 | ✅ Live | **Signal Identifier (Auto-ID + HF Modes)** | `v0.2.102` | Demodulator → Identify signal | Identifies WFM/NFM/AM/SSB/CW, Link-11, STANAG 4285, HFDL, 2G ALE, WEFAX (including weak charts), CODAR, OTHR, RTTY/SITOR/NAVTEX/DSC/HF 2-FSK, BPSK31, FT8/FT4, and digital voice modes — with off-center HF auto-centering and one-click Switch. |
 | 🟡 Planned | **RadioID Lookup & DMR Talker Alias** | — | Planned · Digital Voice | Offline RadioID.net database callsign lookup for DMR/P25/NXDN numeric IDs plus over-the-air DMR Talker Alias decoding. |
-| 🟡 Planned | **Built-in DRM30 (xHE-AAC)** | — | Planned · Planned Modes | Native bridge integration of Dream / drm-receiver with user-installed FDK-AAC for direct HF DRM30 audio, station labels, and Journaline text. |
+| ✅ Live | **Built-in DRM30 (AAC & xHE-AAC)** | `v0.2.111` | Digital pills → DRM | Digital Radio Mondiale on LW, MW and SW: station name, texts, programmes and signal quality from the Dream receiver in its own process; stereo sound with a user-built FDK AAC library (not bundled). |
 | 🟡 Planned | **VHF ACARS, VDL Mode 2 & FLEX Pagers** | — | Planned · Planned Modes | VHF airband data decoders (ACARS, VDL Mode 2) and US 929–932 MHz FLEX pagers (ADS-B and HFDL are live in v0.2.101/v0.2.102). |
 | 🟡 Planned | **AIS Ship Tracking** | — | Planned · Planned Modes | Future enhancement: AIS decoder on VHF 161.975 / 162.025 MHz (9600 bps GMSK) with ship name, position and course. Not the same as DSC (live); it can use the same ship lookup. |
 | 🟡 Planned | **MSK144 Meteor Scatter** | — | Planned · Planned Modes | Future enhancement: MSK144 meteor scatter pings on 6 m / 2 m (FT8/FT4/WSPR live since v0.2.81; RTTY/NAVTEX/DSC/PSK31 live since v0.2.89). |
+| 🟡 Planned | **SuperFox (FT8 DXpeditions)** | — | Planned · Planned Modes | Future enhancement: decode the SuperFox signal (1.5 kHz wide, WSJT-X 2.7 and newer) that DXpeditions use to work up to nine stations at once. The older Fox and Hound messages are decoded. |
 | 🟡 Planned | **mbelib-neo Bad-Frame & DVSI Dongle** | — | Planned · Vocoders & Codecs | TIA-spec adaptive bad-frame smoothing, BER muting, AMBE tone frames, optional USB-3000/3003 hardware dongle support, and neural MBE enhancement. |
 
 #### Noise Filter, Squelch & Audio Out
@@ -192,7 +194,7 @@ flowchart TB
 | ✅ Live | **Pulse Blanker (comb noise)** | `v0.2.100` | Left panel → Noise Filter → PB | Removes the short, repeating pulses of power supplies and power lines, which show as evenly spaced lines. Finds them with the stations taken out, so strong stations do not hide them. Works with every radio and with I/Q WAV recordings. |
 | ✅ Live | **Voice Tone & Multi-Device Output** | `v0.2.54` | Left panel → Audio Output & Digital Audio row | Natural vs Classic digital voice phase synthesis, stereo Web Audio worklet playback, and selectable output devices (speakers, headphones, virtual audio cables). |
 
-### Stage 4 · Intelligence, Schedules & I/O (12/18 Live · 67%)
+### Stage 4 · Intelligence, Schedules & I/O (12/19 Live · 63%)
 *Local AI transcription, EiBi, memories, recording & CAT*
 
 #### Voice Transcription & Translation
@@ -227,6 +229,7 @@ flowchart TB
 | ✅ Live | **CAT Control (TS-2000 & rigctld)** | `v0.2.31` | Left panel → CAT Control | Emulates Kenwood TS-2000 over virtual COM pairs (com0com / VSPE) and Hamlib rigctld TCP so N1MM, FLDigi, and WSJT-X track and tune SDRME. |
 | 🟡 Planned | **Scheduled Recordings** | — | Planned · Recorder | Future enhancement: record a station at a set time, once or repeated, as MP3 audio or baseband I/Q WAV written to disk (I/Q playback with seek is live since v0.2.69). |
 | 🟡 Planned | **CAT S-Meter, Passband & Offline CAT** | — | Planned · CAT Control | Report live S-meter and filter width over CAT, mute on PTT, and allow CAT bridge mode during offline I/Q file playback. |
+| 🟡 Planned | **VFO Knob (TCI)** | — | Planned · CAT Control | Future enhancement: tune with the VFO Knob over TCI, a network protocol. Off by default and set up by the user; Windows and Linux, with macOS in mind. |
 
 ### Stage 5 · Platform & Next Milestones (8/13 Live · 62%)
 *Themes, desktop builds, satellites & Phase 2 native app*
@@ -263,7 +266,7 @@ Roughly from easiest to hardest:
 | 6 | **VDL Mode 2** | 136 MHz Airband | Hard | D8PSK 10.5 ksym/s, Reed-Solomon, AVLC / ACARS-over-AVLC. |
 | 7 | **STANAG 4285 Full Decode** | HF NATO / Utility | Hard | DFE + Viterbi async ITA-2/ASCII (Identify Signal detection is live since v0.2.102). |
 | 8 | **MSK144 & deeper FT8** | 6 m / 2 m meteor scatter, HF | Hard | Future enhancement: MSK144 pings and FT8 signal subtraction (FT8/FT4/WSPR live since v0.2.81). |
-| 9 | **Built-in DRM30 (xHE-AAC) & Satellites Tab** | HF / VHF / UHF / L-Band | Very Hard | Bridge-hosted Dream/drm-receiver + FDK-AAC, plus full Satellites pass list, sky/world map, APRS & Meteor-M LRPT. |
+| 9 | **Satellites Tab** | VHF / UHF / L-Band | Very Hard | Full Satellites pass list, sky/world map, APRS & Meteor-M LRPT. |
 
 ## Keeping This Roadmap Updated
 

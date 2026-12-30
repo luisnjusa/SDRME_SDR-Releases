@@ -6,6 +6,7 @@ Changelog (UTC):
   PPM slicing, CRC-24 verification with 1-bit error correction, DF17/DF18 Extended Squitter decoding
   (callsign, category, baro/GNSS altitude, ground velocity/heading/vertical rate, global & local CPR
   latitude/longitude), DF4/5/11/20/21 altitude & squawk extraction, and live aircraft tracking.
+- 2026-12-29T19:00:00Z: The trail covers 10 minutes (was under a minute) and has the altitude of each point.
 """
 
 from __future__ import annotations
@@ -22,6 +23,10 @@ try:
 except ImportError:
     np = None  # type: ignore
     HAS_NUMPY = False
+
+# Trail of an aircraft: a point at most every 5 s, 10 minutes in all
+TRAIL_STEP_SEC = 5.0
+TRAIL_POINTS = 120
 
 # Mode S CRC-24 generator polynomial: x^24 + x^23 + x^22 + x^21 + x^20 + x^19 + x^18 + x^17 +
 # x^16 + x^15 + x^14 + x^13 + x^12 + x^10 + x^3 + 1 = 0x1FFF409
@@ -722,6 +727,7 @@ class AdsbDecoder:
                     "msg_count": 0,
                     "last_seen": ts,
                     "trail": [],
+                    "_trail_ts": 0.0,
                     "_cpr_even": None,
                     "_cpr_odd": None,
                 }
@@ -778,10 +784,12 @@ class AdsbDecoder:
                         ac["lat"] = round(lat, 5)
                         ac["lon"] = round(lon, 5)
                         trail = ac["trail"]
-                        if not trail or abs(trail[-1][0] - ac["lat"]) > 0.0005 or abs(trail[-1][1] - ac["lon"]) > 0.0005:
-                            trail.append([ac["lat"], ac["lon"]])
-                            if len(trail) > 40:
-                                del trail[:-40]
+                        moved = not trail or abs(trail[-1][0] - ac["lat"]) > 0.0005 or abs(trail[-1][1] - ac["lon"]) > 0.0005
+                        if moved and ts - ac["_trail_ts"] >= TRAIL_STEP_SEC:
+                            trail.append([ac["lat"], ac["lon"], ac["altitude_ft"]])
+                            ac["_trail_ts"] = ts
+                            if len(trail) > TRAIL_POINTS:
+                                del trail[:-TRAIL_POINTS]
 
         return decoded
 

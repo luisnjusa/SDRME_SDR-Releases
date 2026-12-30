@@ -28,6 +28,8 @@ Changelog (UTC):
 - 2026-12-28: self-test fails when numpy needs a newer processor than SSE3 (the bridge stopped on older PCs).
 - 2026-12-28: Linux: secure downloads (codec sources) also work on systems that keep their certificates in another
   folder than the build system (Fedora, openSUSE).
+- 2026-12-29: `sdrme-bridge drm-server [--port 8769]` runs the DRM decoder (drm_server.py), `build-aac-codec` builds the
+  user's own AAC library for its sound; self-test loads the bundled libsdrmedrm; same strict rule.
 - 2026-12-22T21:30:00Z: self-test also loads both bundled Airspy libraries; same strict rule.
 """
 
@@ -66,12 +68,15 @@ def self_test():
 
     import airspy_driver
     import ambe2_codec  # noqa: F401
+    import build_aac_codec  # noqa: F401
     import build_ambe2_codec  # noqa: F401
     import build_tetra_codec  # noqa: F401
     import cat_control  # noqa: F401
     import hd_radio
     import rsp1a_ws_bridge
     import rtlsdr_driver
+    import drm_lib
+    import drm_server  # noqa: F401
     import freedv_libs
     import freedv_server  # noqa: F401
     import ftx_lib
@@ -82,6 +87,11 @@ def self_test():
     # [2026-12-14T22:48:00Z] Original: _, rtlsdr_err = rtlsdr_driver.load_rtlsdr_library()
     rtlsdr_lib, rtlsdr_path = rtlsdr_driver.find_rtlsdr_library()
     fdv = freedv_libs.library_status()
+    drm_error = None
+    try:
+        drm_lib.DrmReceiver().close()   # starts and ends its thread, not just the load
+    except RuntimeError as exc:
+        drm_error = str(exc)
     ftx = ftx_lib.library_status()
     soapy = soapy_lib.library_status()
     airspy = {kind: airspy_driver.library_status(kind) for kind in (airspy_driver.HF, airspy_driver.R2)}
@@ -106,6 +116,7 @@ def self_test():
         "rtlsdrPath": rtlsdr_path,
         "freedvCodec2": fdv["codec2"],
         "freedvRade": fdv["rade"],
+        "drm": drm_error is None,
         "ftx": ftx["ftxVersion"],
         "soapyRemote": soapy["version"],
         "soapyRemoteNoServer": soapy_error,
@@ -125,6 +136,9 @@ def self_test():
     # HD Radio (libnrsc5) is external / user-supplied (not bundled), so a missing library must not fail self-test.
     if strict and not (fdv["codec2"] and fdv["rade"]):
         print(f"FreeDV libraries missing: {fdv['codec2Error'] or ''} {fdv['radeError'] or ''}", file=sys.stderr)
+        sys.exit(1)
+    if strict and drm_error:
+        print(f"DRM library missing or not working: {drm_error}", file=sys.stderr)
         sys.exit(1)
     # [2026-12-18] Original (v0.2.81): sys.platform == "win32" only; strict also covers the Linux CI build
     if strict and not ftx["ftx"]:
@@ -155,6 +169,15 @@ def run():
 
         freedv_server.main(sys.argv[2:])
         return
+    if len(sys.argv) > 1 and sys.argv[1] == "drm-server":
+        import drm_server  # bridge/drm_server.py; bridge/drm is on PyInstaller's search path
+
+        drm_server.main(sys.argv[2:])
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "build-aac-codec":
+        import build_aac_codec  # bridge/aac_codec is on PyInstaller's search path (desktop/build_bridge.py)
+
+        sys.exit(build_aac_codec.main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "wsjtx-server":
         import wsjtx_server  # bridge/wsjtx_server.py; bridge/wsjtx is on PyInstaller's search path
 
