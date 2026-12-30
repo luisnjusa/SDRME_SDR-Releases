@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 Changelog (UTC):
+- 2026-12-30T05:10:00Z: Hermes Lite 2 and other openHPSDR Protocol 1 radios on the network, receive only (--hpsdr auto | host,
+  bridge/hpsdr_driver.py): hw_family "hpsdr", settings hpsdr_gain_db, hpsdr_att_db, hpsdr_filter_board.
 - 2026-12-28T21:58:00Z: a crash or a hang in a radio library writes where it happened to the log (faulthandler).
 - 2026-12-28T21:20:00Z: --exit-with-parent (Linux / macOS): the bridge ends when the app that started it is gone, so it does not keep
   the radio, the network server and port 8765. rtl_tcp: the greeting is read completely and checked.
@@ -260,6 +262,12 @@ try:
     import airspy_driver as _airspy
 except ImportError:
     _airspy = None
+
+# [2026-12-30T05:10:00Z] Hermes Lite 2 / openHPSDR Protocol 1 over the network
+try:
+    import hpsdr_driver as _hpsdr
+except ImportError:
+    _hpsdr = None
 
 # [2026-12-15T22:00:00Z] v0.2.64-alpha: wideband noise blanker, gain optimizer, ADC resolution table
 try:
@@ -3148,7 +3156,9 @@ class Rsp1aController:
         use_rtl_tcp=None,
         use_spyserver=None,
         use_soapy_remote=None,
+        use_hpsdr=None,
     ):
+        self.use_hpsdr = use_hpsdr
         self.use_rsp_tcp = use_rsp_tcp
         self.use_rtl_tcp = use_rtl_tcp
         self.use_spyserver = use_spyserver
@@ -3162,7 +3172,7 @@ class Rsp1aController:
         self.requested_driver = str(driver or "auto").lower()
         self.requested_device_index = int(device_index) if device_index is not None else 0
         self.requested_device_serial = (device_serial or "").strip() or None
-        self.hw_family = "sdrplay"  # "sdrplay" | "rtlsdr" | "airspy"
+        self.hw_family = "sdrplay"  # "sdrplay" | "rtlsdr" | "airspy" | "hpsdr"
         self._rtl_u8_lut = None
 
         self.target_ws_rate = decimate_to
@@ -3222,6 +3232,9 @@ class Rsp1aController:
 
     def _is_airspy(self) -> bool:
         return self.hw_family == "airspy"
+
+    def _is_hpsdr(self) -> bool:
+        return self.hw_family == "hpsdr"
 
     def iq_rate(self) -> int:
         """[2026-12-22T21:30:00Z] Rate of the IQDC stream, as WidebandDspProcessor._process_ddc makes it."""
@@ -3308,7 +3321,7 @@ class Rsp1aController:
             return
         nd = self.native_driver
         is_rtl = self._is_rtlsdr()
-        no_lna = is_rtl or self._is_airspy()  # no SDRplay LNA states
+        no_lna = is_rtl or self._is_airspy() or self._is_hpsdr()  # no SDRplay LNA states
         active_span = int(nd.span_rate) if nd else int(self.span_rate)
         active_freq = int(nd.center_freq) if nd else int(self.center_freq)
         active_if = nd.if_type if nd else 0
@@ -3403,8 +3416,8 @@ class Rsp1aController:
                 "message": "Optimize gain needs the built-in SDRplay or RTL-SDR driver (not rsp_tcp / rtl_tcp / SoapySDR).",
             })
             return
-        if self._is_airspy():
-            self._send_json({"type": "gain_opt", "state": "error", "message": "Optimize gain is not available for Airspy radios."})
+        if self._is_airspy() or self._is_hpsdr():
+            self._send_json({"type": "gain_opt", "state": "error", "message": "Optimize gain is not available for this radio."})
             return
         self._gain_opt_running = True
         self._gain_opt_abort = False
@@ -3614,6 +3627,20 @@ class Rsp1aController:
         self._take_native_tuning()
         return self.device_name
 
+    def _open_hpsdr(self):
+        """[2026-12-30T05:10:00Z] use_hpsdr: "auto" (find it) or the radio's address"""
+        if _hpsdr is None:
+            raise RuntimeError("bridge/hpsdr_driver.py could not be loaded.")
+        host, port = None, _hpsdr.DEFAULT_PORT
+        if self.use_hpsdr != "auto":
+            host, port = parse_host_port(self.use_hpsdr, port)
+        drv = _hpsdr.NativeHpsdrDriver(WidebandDspProcessor, target_ws_rate=self.target_ws_rate, host=host, port=port)
+        self.device_name, self.serial = drv.open(self._broadcast_bytes, on_telemetry=self._broadcast_adc_telemetry)
+        self.native_driver = drv
+        self.hw_family = "hpsdr"
+        self._take_native_tuning()
+        return self.device_name
+
     def _take_native_tuning(self):
         nd = self.native_driver
         self.center_freq, self.vfo_freq = int(nd.center_freq), int(nd.vfo_freq)
@@ -3621,6 +3648,9 @@ class Rsp1aController:
         self.span_decim = int(nd.span_decim)
 
     def open_device(self):
+        if self.use_hpsdr:
+            return self._open_hpsdr()
+
         # 1. Explicit rtl_tcp relay mode (RTL-SDR over TCP)
         if self.use_rtl_tcp:
             host, port = parse_host_port(self.use_rtl_tcp, 1234) if parse_host_port else (self.use_rtl_tcp.split(":")[0], int(self.use_rtl_tcp.split(":")[1]))
@@ -4022,7 +4052,7 @@ class Rsp1aController:
 
         # [2026-12-14T21:15:00Z] Native RTL-SDR V3/V4 driver handles its own bandwidth, gain, direct sampling, PPM, Bias-T
         # [2026-12-22T21:30:00Z] and so does the Airspy driver
-        if self.native_driver and (self._is_rtlsdr() or self._is_airspy()):
+        if self.native_driver and (self._is_rtlsdr() or self._is_airspy() or self._is_hpsdr()):
             self.native_driver.update_config(data)
             self._take_native_tuning()
             return
@@ -4198,6 +4228,13 @@ class Rsp1aController:
         nd = self.native_driver
         if (self._is_airspy() or self._is_rtlsdr()) and getattr(nd, "bias_t", False):
             self.handle_command({"bias_t": False})
+        if self._is_hpsdr() and nd is not None:
+            nd.pause()
+
+    def client_joined(self):
+        """[2026-12-30T05:10:00Z] An app window connected: a network radio that was released starts again."""
+        if self._is_hpsdr() and self.native_driver is not None:
+            self.native_driver.resume()
 
     def close(self):
         self.running = False
@@ -4593,6 +4630,7 @@ async def run_server(args):
         use_rtl_tcp=args.rtl_tcp,
         use_spyserver=args.spyserver,
         use_soapy_remote=args.soapy_remote,
+        use_hpsdr=args.hpsdr,
         decimate_to=args.ws_rate,
         driver=args.driver,
         device_index=args.device_index,
@@ -4609,6 +4647,9 @@ async def run_server(args):
         print(f"KIWI_ENDED: {args.kiwi}: {exc}", file=sys.stderr, flush=True)
         sys.exit(3)
     except Exception as exc:
+        if args.hpsdr and str(exc).startswith("HPSDR_"):
+            print(str(exc), file=sys.stderr, flush=True)
+            sys.exit(3)
         if network is None or "SOAPY_LIBRARY_MISSING" in str(exc):
             raise
         reason = " ".join(str(exc).split()) or type(exc).__name__
@@ -4754,6 +4795,7 @@ async def run_server(args):
 
     async def handler(ws):
         ctrl.clients.add(ws)
+        ctrl.client_joined()
         print(f"[RSP1A Bridge] Web client connected ({len(ctrl.clients)} active)", flush=True)
         await ws.send(json.dumps({
             "type": "device_info",
@@ -4896,6 +4938,8 @@ def main():
     parser.add_argument("--rtl-tcp", default=None, help="Optional rtl_tcp host:port relay mode")
     parser.add_argument("--spyserver", default=None, help="Optional Airspy SpyServer host:port client mode")
     parser.add_argument("--soapy-remote", default=None, help="Optional SoapyRemote host:port client mode")
+    parser.add_argument("--hpsdr", default=None,
+                        help="Optional Hermes Lite 2 / openHPSDR Protocol 1 radio: its address, or auto to find it")
     parser.add_argument("--kiwi", default=None, help="Optional KiwiSDR web receiver host:port client mode")
     parser.add_argument("--kiwi-user", default="", help="Name the owner of the KiwiSDR sees (optional)")
     parser.add_argument("--exit-with-parent", action="store_true",

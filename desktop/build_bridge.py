@@ -19,6 +19,7 @@ Changelog (UTC):
 - 2026-12-22T03:00:00Z: SoapyRemote client library (libsoapyremote).
 - 2026-12-22T21:30:00Z: Airspy HF+ and R2 / Mini libraries.
 - 2026-12-28T19:19:00Z: KiwiSDR client (kiwi_sdr).
+- 2026-12-30T05:10:00Z: Hermes Lite 2 / openHPSDR driver (hpsdr_driver).
 - 2026-12-29: DRM decoder: bundles drm_server.py and libsdrmedrm; the AAC library stays with the user (not bundled).
 - 2026-12-27: HD Radio (nrsc5) moved to external user-supplied model (not bundled).
 - 2026-12-27: v0.2.104-alpha: Windows uses official PSF-signed Python 3.12 Embeddable runtime instead
@@ -264,6 +265,7 @@ def build_pyinstaller():
         "--hidden-import", "spot_reporters",
         "--hidden-import", "network_sdr",
         "--hidden-import", "kiwi_sdr",
+        "--hidden-import", "hpsdr_driver",
         "--hidden-import", "soapy_lib",
         "--collect-submodules", "websockets",
         "--collect-submodules", "serial",

@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/luisnjusa/SDRME_SDR-Releases/releases">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.111--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Release%20(v0.2.112--alpha)-0284c7?style=for-the-badge&logo=github" alt="Download Latest Release" />
   </a>
   <a href="docs/USER_GUIDE.md">
     <img src="https://img.shields.io/badge/Read-Beginner's%20User%20Manual-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Beginner's User Manual" />
@@ -51,8 +51,8 @@ Grab the latest standalone desktop installer from the **[Releases page](https://
 
 | Platform | Download | How to Install |
 |---|---|---|
-| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.111-alpha-x64.exe` *(installer)* or `SDRME_SDR-0.2.111-alpha-win-x64-portable.zip` *(portable)* | Run the installer (*More info → Run anyway* if SmartScreen prompts), or unzip the portable archive and run `SDRME_SDR.exe` — no installer needed. |
-| **Linux (64-bit / x86_64: Ubuntu 22.04+, Debian 12+, Mint 21+)** | `SDRME_SDR-0.2.111-alpha-x86_64.AppImage` / `SDRME_SDR-0.2.111-alpha-linux-amd64.deb` | Make the AppImage executable and run it, or install the `.deb` package on Ubuntu / Debian / Mint. |
+| **Windows 10 / 11 (64-bit)** | `SDRME_SDR-Setup-0.2.112-alpha-x64.exe` *(installer)* or `SDRME_SDR-0.2.112-alpha-win-x64-portable.zip` *(portable)* | Run the installer (*More info → Run anyway* if SmartScreen prompts), or unzip the portable archive and run `SDRME_SDR.exe` — no installer needed. |
+| **Linux (64-bit / x86_64: Ubuntu 22.04+, Debian 12+, Mint 21+)** | `SDRME_SDR-0.2.112-alpha-x86_64.AppImage` / `SDRME_SDR-0.2.112-alpha-linux-amd64.deb` | Make the AppImage executable and run it, or install the `.deb` package on Ubuntu / Debian / Mint. |
 
 ### Minimum & Recommended PC Requirements
 
@@ -117,9 +117,12 @@ After clicking **Connect** under **Signal Source → SDR Live**, an **Antenna** 
 
 ## Highlights at a Glance
 
-- **DRM Digital Radio (new)** — Listen to Digital Radio Mondiale stations on long, medium and short wave, with their name and texts, in AAC and xHE-AAC. The sound needs your own AAC library, built once with a few clicks (see *Optional External Codecs*).
-- **Aircraft in 3D and in Google Earth (new)** — Turn and tilt the ADS-B map, see every aircraft at its height, or follow them live in Google Earth.
-- **HF - V/U switch (new)** — The Digital mode buttons are in two groups, and the tuned frequency picks the right one.
+- **Which Short Wave Bands Work Now (new)** — Click **Propagation**: every band from 160 to 10 m has a face, and one button tunes to the best one. **Details** shows the next 24 hours, a world map, the sun and storms. Data: *NOAA SWPC* and *HamQSL.com (N0NBH)*; city names: *GeoNames (CC BY 4.0)*. Your location stays on your computer.
+- **Frequency Manager as a Table (new)** — Click a column title to sort your stations or the band plan. Every panel window opens where you last placed it, on any monitor.
+- **Hermes Lite 2 (new, receive only)** — Connects over the network, without a driver. *(Tested with a simulated radio only so far; reports from owners are welcome.)*
+- **DRM Digital Radio** — Listen to Digital Radio Mondiale stations on long, medium and short wave, with their name and texts, in AAC and xHE-AAC. The sound needs your own AAC library, built once with a few clicks (see *Optional External Codecs*).
+- **Aircraft in 3D and in Google Earth** — Turn and tilt the ADS-B map, see every aircraft at its height, or follow them live in Google Earth.
+- **HF - V/U switch** — The Digital mode buttons are in two groups, and the tuned frequency picks the right one.
 - **Live Contact Map** — In the FT8 / FT4 panel, click **Map** to see who calls whom on a flat world map or a globe with NASA pictures. It works without internet.
 - **Opens Where You Left It** — The app and its extra windows come back at the same place, on the same monitor. After an upgrade, **What's new** lists what changed in each version.
 - **Spectrum & Waterfall** — 60 FPS WebGL2 GPU waterfall, **3D Spectrum** view, deep zoom down to `500 Hz`, Peak Hold, custom palettes, and UTC/Local time stamps.

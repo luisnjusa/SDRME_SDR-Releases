@@ -73,6 +73,7 @@ def self_test():
     import build_tetra_codec  # noqa: F401
     import cat_control  # noqa: F401
     import hd_radio
+    import hpsdr_driver  # noqa: F401
     import rsp1a_ws_bridge
     import rtlsdr_driver
     import drm_lib

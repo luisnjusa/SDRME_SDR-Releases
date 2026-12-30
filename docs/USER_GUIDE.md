@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.111-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.112-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -17,6 +17,7 @@ To listen to live radio signals, you need three simple things:
    - **RTL-SDR Blog V3 or V4** — compact, affordable USB dongle (`500 kHz – 1.766 GHz`; the V4 tunes shortwave and AM natively, while the V3 switches to Direct Sampling automatically below `24 MHz`).
    - **Airspy HF+, HF+ Discovery, R2, or Mini** — connected directly by USB (libraries included; see *Using an Airspy* below).
    - **Network SDR** — connect over your home network to `rtl_tcp`, `rsp_tcp`, **SpyServer**, or **SoapyRemote** (see *Using a Radio on Another Device* below).
+   - **Hermes Lite 2** — connected with a network cable, receive only (v0.2.112-alpha, not tested with a real radio yet; see *Using a Hermes Lite 2* below).
    - **Not supported natively yet (researched / planned):** **Icom IC-R8600**, **RX888 MkII**, and **Microtelecom Perseus SDR** (Perseus works today via `SoapySDRServer` + `SoapyPerseus`; see **Settings > Roadmap**).
    - **No radio? KiwiSDR web receivers** — listen to shortwave over the internet through receivers that other people share (see *Listening Through a KiwiSDR* below).
    - *(No radio plugged in yet? You can still explore the whole app right now using the built-in **RF Simulator** under **Settings > RF Simulator**, or by playing back an **I/Q WAV** recording.)*
@@ -88,7 +89,7 @@ Here is how the live screen looks in action:
 
 ![SDRMe Spectrum main screen showing the left control rack, radio faceplate, live spectrum, waterfall, and audio scopes](guide/snap-main-overview.png)
 
-1. **Top Bar** — Always shows the **signal source** in use and its state (green: live, amber: connecting, red: failed, grey: off; point at it for the full name), hides or shows the left panel (**Ctrl+B**), opens your **Frequency Manager** (saved stations) and **SW Schedule** (shortwave broadcast directory), opens the **Recording ▾** menu (MP3 / Baseband WAV / Screen MP4), **Donate**, and **Settings**. Sound starts and stops automatically with your radio connection.
+1. **Top Bar** — Always shows the **signal source** in use and its state (green: live, amber: connecting, red: failed, grey: off; point at it for the full name), hides or shows the left panel (**Ctrl+B**), opens your **Frequency Manager** (saved stations) and **SW Schedule** (shortwave broadcast directory), opens the **Recording ▾** menu (MP3 / Baseband WAV / Screen MP4), **Propagation** (which short wave bands work now), **Donate**, and **Settings**. Sound starts and stops automatically with your radio connection.
 2. **Left Control Rack** — Collapsible drawers for connecting your radio (**Signal Source**), picking modes and filters (**Demodulator**), cleaning up static (**Noise Filter**), selecting speakers (**Audio Output**), recording (**Audio / Baseband Recorder**), and connecting external ham apps (**CAT Control**). **Expand All / Collapse All** stays pinned at the top of the left panel as you scroll so you can tidy up in one click anytime.
 3. **Radio Faceplate** — The heart of everyday listening: giant frequency digits, Back/History/Forward (`Ctrl+Z`), **Direct** frequency entry, **Bookmark**, **Mode pills** (click **Digital** for the digital decoders, in the groups **HF** and **V/U**), rotary **Tune** and **AF** volume knobs (**EQ** below Mute), live **S-Meter**, **Step** size bar, and 20 editable **Band** preset buttons.
 4. **Live Spectrum & Waterfall** — The live view of the airwaves, with **Zoom**, **Floor**, **Range**, and **Auto** sliders neatly tucked along the right edge.
@@ -192,12 +193,14 @@ The group changes by itself when you tune across 30 MHz. Click the switch to see
 
 Whenever you find a station you want to visit again, click the small **Bookmark** ribbon right next to the **Direct** button (it lights up cyan once saved).
 
-![Frequency Manager floating window showing saved stations, search, sorting, and XML/CSV import/export](guide/snap-freq-manager.png)
+![Frequency Manager floating window showing saved stations in a table with sortable columns, search, and XML/CSV import/export](guide/snap-freq-manager.png)
 
-- Click the arrow **▾** in the top bar for a quick dropdown, or **Frequency Manager** for the full window. It is a window of its own, so you can drag it to any monitor.
-- Switch between two dedicated tabs at the top: **Memory Bank Editor** (your saved stations) and **Band Plan Editor** (edit band entries and toggle **highlight on spectrum** overlays so bands shade directly across the live FFT).
+- Click **Frequency Manager** in the top bar. It is a window of its own, so you can drag it to any monitor. It opens where you left it, with the same size.
+- Your stations are in a **table**, one line each. **Click a row to tune** to it. **Click a column title to sort** by Bank, Name, Frequency, Mode, Filter or Notes, and click it again to reverse the order. The arrow shows which column is in use. If a text is cut off, point at it to read all of it.
+- The **pencil** at the end of a row edits it, the **bin** deletes it (after a second click on **Delete**).
+- Switch between two dedicated tabs at the top: **Memory Bank Editor** (your saved stations) and **Band Plan Editor** (edit band entries and toggle **highlight on spectrum** overlays so bands shade directly across the live FFT). The band plan is the same kind of table: click a title to sort, a row to tune, and the **eye** to show or hide a band on the spectrum.
 - Every bookmark remembers the **frequency, mode, filter width, and notes**.
-- Organize entries across **Memory Banks 1–9**, sort by Frequency, Name, System, or Bank, and tick **Show on spectrum** (or press **Marks** above the spectrum) to pin magenta labels onto your live waterfall.
+- Organize entries across **Memory Banks 1–9** and tick **Show on spectrum** (or press **Marks** above the spectrum) to pin magenta labels onto your live waterfall.
 - **Import CSV (RadioReference & RepeaterBook):** Load CSV exports straight from RadioReference or RepeaterBook into any memory bank in one click.
 - **Backup / share your stations:** Click **Import XML** / **Export XML** at the bottom of the Frequency Manager to import or save a 9-bank XML memories file (`SDRME_memories.xml`) with all banks intact. All SDRMe exports and recordings use the `SDRME_` filename prefix.
 - **Coming later — memory scanner:** the app cannot scan your saved stations by itself yet. A scanner that steps through a list and stops on active signals is on the wish list (see **Settings > Roadmap**).
@@ -213,6 +216,32 @@ Shortwave radio carries international stations from around the world, and they c
 3. Click the **SW** button in the spectrum toolbar to place live station labels right on top of the active carriers on the waterfall — click any label to tune straight to it!
 4. **Custom CSV schedules:** Click **Import file** to load custom EiBi-format CSVs (for example, the included `docs/maritime-dsc-navtex-schedule.csv` with all MF/HF DSC & NAVTEX channels). If a schedule is already loaded, the app prompts you to **Merge (Keep Existing)** or **Replace All** so your EiBi database is never accidentally overwritten.
    - **Updating the maritime file:** **Merge** keeps rows that are already loaded, also old ones with wrong times. Click **Download** again first, then import the new file and choose **Merge**.
+
+---
+
+## Which Short Wave Bands Work Now (Propagation)
+
+Short wave comes back to earth from a mirror high in the sky, and the sun changes that mirror all day long. Click **Propagation** in the top bar to see what works right now:
+
+![Propagation window](guide/snap-propagation.png)
+
+1. The first time, type your **city** and press **OK**. A Maidenhead grid or coordinates work too. If you already typed your grid for FT8 / FT4 or your location for SSTV, it is used by itself. Your place stays on your computer.
+2. Look at the **faces**: green smiles (**Good**), yellow is **So-so**, orange is **Weak**, and grey is **Asleep**: that band is quiet now.
+3. Click **Listen on ...**, or any face, to tune to that band.
+4. The line at the bottom tells you which band gets good **next**, and at what time.
+
+In the picture, a line that comes down reaches somebody: **Near** is up to about 1000 km (600 miles), **Far away** is about 3000 km (1900 miles) and more. A grey line into space means that nobody hears it there.
+
+**Details** shows more, still in pictures:
+
+- **Sun power**, **Magnetic storm** and **Solar flare**: three dials. Green is good for short wave.
+- **The next 24 hours**: every band, hour by hour, for far or near stations. Point at a box to read it.
+- **The world right now**: the lighter the blue, the higher the bands that work there. The dark side is night.
+- **Storm forecast, 3 days**, and the ratings of **HamQSL** as a second opinion.
+- **Tell me when a big solar flare or a magnetic storm comes**: shows a message in the app (off until you switch it on). The app then asks for new data every 5 minutes.
+- **Show this window when the app starts** (off until you switch it on).
+
+**Good to know:** this is an estimate from the season, the time, your place and the sun. Your antenna and the noise at your home count too, and nobody can promise a band. Without internet the window still works with the values that are normal for the season; without a place it shows the HamQSL ratings for the whole world. While you listen through a **KiwiSDR**, the bands are those at that receiver when its position is known.
 
 ---
 
@@ -241,7 +270,7 @@ When connected to a real radio under **Signal Source > SDR Live**, you will see 
 - **Starting out (recommended):** Leave **IF AGC** and **LNA Auto** turned **On** (for SDRplay), or **Tuner AGC** **On** (for RTL-SDR). The app manages signal levels for you automatically.
 - **One-click Optimize:** Click **Optimize** in **RF Front-End Tools** and the app automatically measures your band and picks the cleanest gain setting with the best signal-to-noise ratio.
 - **Seeing an `OVERLOAD` warning?** That just means a very strong nearby transmitter (like a local FM tower) is pushing too much signal into the radio. Turn **LNA State** up a notch (more attenuation) on SDRplay, or lower **Tuner RF Gain** on RTL-SDR, and try turning on the **MW / FM** or **DAB Notch** filters.
-- **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR; an Airspy, SpyServer or KiwiSDR shows its own list). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
+- **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR; an Airspy, Hermes Lite 2, SpyServer or KiwiSDR shows its own list). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
 - **Bias-T** — Sends DC power up the coax cable for an external active amplifier/LNA. Leave **Off** unless you specifically own a Bias-T powered amplifier (it always resets safely to Off when disconnecting or restarting).
 
 ### Using a Radio on Another Device (Network SDR)
@@ -313,6 +342,23 @@ echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="03eb", ATTR{idProduct}=="800c", MODE="0
 SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="60a1", MODE="0660", GROUP="plugdev", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/52-sdrme-airspy.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
+
+### Using a Hermes Lite 2
+
+This part is new and was tested with a simulated radio only. The app only receives. It never makes the radio transmit.
+
+1. Connect the radio to your router with a network cable and switch it on. The PC must be on the same network.
+2. Close any other program that uses the radio. Only one at a time can use it.
+3. In **Signal Source > SDR Live**, set **Hardware** to **Hermes Lite 2 / HPSDR (network)**.
+4. Leave the address box empty and click **Connect**. The app looks for the radio by itself.
+
+- **Not found?** Wait 10 seconds after switching the radio on and try again. If Windows asks whether SDRME_SDR may use the network, allow it. Switch a VPN off. You can also type the radio's IP address, which your router shows in its device list.
+- **What it receives:** up to `38.4 MHz`, so shortwave and `10 m`, but not FM radio or VHF.
+- **Bandwidth:** `384 kHz` or `192 kHz`.
+- **RF Gain:** start at `20 dB`. If **ADC OVERLOAD** shows, lower it. For weak signals on the higher bands, raise it.
+- **Filter board:** leave it on. It only matters with an N2ADR filter board, whose filters then follow the frequency.
+- **"network lost"** means that parts of the signal did not arrive. Use a network cable instead of Wi-Fi.
+- **Other HPSDR radios**, such as Hermes and older ANAN models, may work the same way. They have an **Attenuator** instead of the gain: raise it when the radio is overloaded. An ANAN G2 does not work.
 
 ### Using an Upconverter (Ham It Up, SpyVerter)
 
@@ -549,7 +595,8 @@ Want live closed-captions for voice channels (or offline translation from Englis
 1. Click **Digital**, then **NAVTEX**, and pick a frequency in the **Tune** box next to the log's title. Leave the polarity on **AUTO**.
 2. Wait for **NAVTEX SYNC**. Text appears while a station sends a message. Stations send at fixed times, so an empty log often means that nobody is sending now.
 3. **SYNC with no text** is normal: the station sends an idle pattern between messages.
-4. A `*` is a character that was lost to fading or noise. A complete bulletin also gets its own entry with the station and subject.
+4. Text lines follow each other without blank lines, whatever line ends the station sends. A blank line is a new paragraph. The first two lines after tuning in can still have one.
+5. A `*` is a character that was lost to fading or noise. A complete bulletin also gets its own entry with the station and subject.
 
 ### Text & Map Panels in Their Own Windows
 Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **RTTY**, **NAVTEX**, **DSC**, **PSK31**, **2G ALE**, **POCSAG**, **M17 Log**) includes:
@@ -559,7 +606,7 @@ Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **R
 
 The **Frequency Manager**, **SW Schedule**, **SSTV / WEFAX** pictures, **ADS-B 1090 MHz Radar**, and **HFDL Global Map** also open in their own window (or pop out to any monitor). If a window is behind the app, click the same button again. Close it with its **X**.
 
-A window opens over the app. Drag it to the monitor you want. The app remembers its size and transparency, and which panels were popped out. Windows that are open when you close the app come back at the same place, on the same monitor, at the next start. If that monitor is not connected, they open on the main one. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks. Chrome and Edge also ask once if the page may manage windows on all your displays, after you moved a window to another monitor: click **Allow**, otherwise the windows come back on the monitor of the browser.
+The first time, a window opens over the app. Drag it to the monitor you want. The app remembers its place, monitor, size and transparency, also after you close the window or the app, and which panels were popped out. If that monitor is not connected, the window opens on the main one. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks. Chrome and Edge also ask once if the page may manage windows on all your displays, after you moved a window to another monitor: click **Allow**, otherwise the windows come back on the monitor of the browser.
 
 The **main window** of the desktop app opens where you closed it: same size, same place, same monitor, and maximised if it was. If that monitor is not connected, it opens on the main one.
 
@@ -610,6 +657,7 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   - **6 S-Meter Styles** — Digital LED Bar, Analog Amber, Vintage FT-101, Horizontal Ivory, Horizontal Warm Glow, and Digital Slim Bar.
   - **5 Frequency Display Styles** — Classic Dark, Amber LCD, Light Amber LCD, Teal VFD, and Green LCD.
   - **Spectrum Bevel** — Toggle the recessed radio bezel around the waterfall on or off.
+  - **Button Click Sound** — A short click when you press a button of the radio panel, like on a real radio, with an on / off switch and a **volume** control. On by default. Menus, links, dialogs and panel windows are silent. It plays on the default speakers of your computer, and is never part of a recording or of the radio's sound.
 - **Band Buttons (Band Plan Editor)** — Open **Settings > Band Buttons** (or click the small pencil icon beside **Band** on the faceplate) to customize every Band preset button:
   - Edit each button's **Label**, **Description**, **Start / Default / End MHz**, **Mode**, and **Tuning Step**, reorder or sort by frequency, or add/remove buttons (up to 30).
   - Switch quickly with built-in regional starter plans: **US / Americas (ITU Region 2 Default)**, **UK / Europe (ITU Region 1 — includes 4m 70 MHz, PMR 446, and 9 kHz MW)**, or **Asia-Pacific (ITU Region 3)**.

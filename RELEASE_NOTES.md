@@ -213,8 +213,29 @@ Changelog (UTC):
 - 2026-12-29T23:45:00Z: Next version (branch feature/drm-decoder, not released yet): built-in DRM (Digital Radio Mondiale) decoder with AAC and xHE-AAC (`npm run test:drm-decoder`)
 - 2026-12-30T02:00:00Z: Next version (branch feature/digital-hf-vu-groups, not released yet): the Digital mode pills are in two groups, HF and V/U, picked by the tuned frequency (`npm run test:mode-pills`)
 - 2026-12-30T02:30:00Z: Released as v0.2.111-alpha (PRs 108 to 116): version numbers; the "next version" texts now name the version
+- 2026-12-30T03:00:00Z: Next version (branch feature/hf-propagation-window, not released yet): Propagation window, which short wave bands work now (`npm run test:propagation`)
+- 2026-12-30T05:30:00Z: Next version (branch feature/frequency-manager-table, not released yet): Frequency Manager as sortable tables, one button without the drop-down, panel windows open where they were last (`npm run test:freq-table`)
+- 2026-12-30T05:50:00Z: Next version (same branch): click sound on the buttons of the radio panel, with a switch and a volume control in Settings > Appearance (`npm run test:click-sound`)
+- 2026-12-30T05:45:00Z: Next version (branch feature/hermes-lite-2, not released yet): Hermes Lite 2 and other openHPSDR Protocol 1 radios on the network, receive only (`npm run test:hpsdr`)
+- 2026-12-30T06:35:00Z: Next version (branch test/all-open-changes, not released yet): NAVTEX prints one new line per line end, no blank line after every text line (`npm run test:text-decoders`)
+- 2026-12-30T06:50:00Z: Released as v0.2.112-alpha (PRs 118, 119, 120 and the NAVTEX line spacing): version numbers; the "next version" texts now name the version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.112-alpha (2026-12-30) — Which Short Wave Bands Work Now, Frequency Manager as a Table & Hermes Lite 2
+
+- **New: which short wave bands work now?** Click **Propagation** in the top bar. A picture shows how far your signals reach, and every band from 160 to 10 m has a face: green smiles, grey sleeps. **Listen on ...** tunes to the best band. Type your city once; it stays on your computer.
+- **Details in pictures.** The next 24 hours for every band, a world map with day and night, dials for the sun, magnetic storms and solar flares, a storm forecast for 3 days, and the HamQSL ratings as a second opinion.
+- **Optional alert** for big solar flares and magnetic storms. Switch it on under **Propagation > Details**.
+- **Frequency Manager like a spreadsheet.** Your saved stations are now a table with one line per station and the columns Bank, Name, Frequency, Mode, Filter and Notes. Click a column title to sort by it, and click it again to reverse the order. The **Band Plan Editor** is the same kind of table. Both remember the order.
+- **One Frequency Manager instead of two.** The small arrow next to **Frequency Manager** is gone. It opened a second, almost equal list. The button opens the window.
+- **Panel windows open where you left them.** The Frequency Manager, SW Schedule, decoder panels, maps and other panel windows now remember their place and size also after you close them, on any monitor. Before, only windows that were still open when the app closed kept their place.
+- **Buttons click.** The buttons of the radio panel make a short click, like on a real radio. **Settings > Appearance > Button Click Sound** has a volume control and turns it off. It plays on the default speakers of the computer and is never in a recording.
+- **New: Hermes Lite 2, receive only, not yet tested with a real radio.** Set **Hardware** to **Hermes Lite 2 / HPSDR (network)** and click **Connect**. The app finds the radio on your network, without a driver. It shows 192 or 384 kHz of spectrum up to 38.4 MHz, with a gain slider, an overload warning and support for the N2ADR filter board.
+- **Receive only.** The app never makes the radio transmit.
+- **Other openHPSDR radios** with Protocol 1, such as Hermes and older ANAN models, may work with the same option. Radios with Protocol 2 only (ANAN G2) do not.
+- **Hermes Lite 2 owners: please tell us how it works.** So far it was tested only with a simulated radio.
+- **Fixed: blank lines in the NAVTEX log.** Some stations end their lines in a different way, and the log then showed an empty line after every line of text. Each line end is now one new line; blank lines between paragraphs stay.
 
 ## v0.2.111-alpha (2026-12-30) — DRM Digital Radio, ADS-B in 3D, Google Earth & More FT8 Messages
 

@@ -1,10 +1,10 @@
 <!--
 Changelog (UTC):
-- 2026-12-30T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.111-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
+- 2026-12-30T23:50:00Z: Generated docs/ROADMAP.md & docs/roadmap-infographic.svg (v0.2.112-alpha) from src/data/roadmapData.ts via npm run gen:roadmap.
 -->
 # SDRME_SDR — Visual Roadmap & System Infographic
 
-**Current version:** `v0.2.111-alpha` (2026-12-30) · **Progress:** **80 live** / **30 planned** (**73%** across 10 core subsystems)
+**Current version:** `v0.2.112-alpha` (2026-12-30) · **Progress:** **83 live** / **30 planned** (**73%** across 10 core subsystems)
 
 > **Interactive view inside the app:** Open **Settings → Roadmap** in SDRME_SDR to click any subsystem or sub-function, filter Live vs. Planned, search, inspect where each feature lives, or switch to the zoomable **Infographic Poster** view.
 
@@ -25,11 +25,11 @@ flowchart TB
   classDef platNode fill:#151933,stroke:#818cf8,stroke-width:2px,color:#f1f5f9;
 
   subgraph S1["01 · RF FRONT-END"]
-    rf_source["<b>Signal Sources & SDR Hardware</b><br/>16 live · +6 planned"]
+    rf_source["<b>Signal Sources & SDR Hardware</b><br/>17 live · +6 planned"]
   end
 
   subgraph S2["02 · TUNING & SPECTRUM"]
-    tuning["<b>VFO, Multi-Receiver & S-Meters</b><br/>10 live · +1 planned"]
+    tuning["<b>VFO, Multi-Receiver & S-Meters</b><br/>11 live · +1 planned"]
     spectrum["<b>FFT Spectrum, Waterfall & 3D</b><br/>6 live · +3 planned"]
   end
 
@@ -41,7 +41,7 @@ flowchart TB
 
   subgraph S4["04 · INTELLIGENCE, SCHEDULES & I/O"]
     voice_stt["<b>Voice Transcription & Translation</b><br/>6 live · +2 planned"]
-    schedules_mem["<b>Frequency Manager & EiBi Schedule</b><br/>4 live · +2 planned"]
+    schedules_mem["<b>Frequency Manager & EiBi Schedule</b><br/>5 live · +2 planned"]
     record_cat["<b>Recording & External CAT Control</b><br/>2 live · +3 planned"]
   end
 
@@ -77,7 +77,7 @@ flowchart TB
 
 ## Stage-by-Stage Capability & Roadmap Matrix
 
-### Stage 1 · RF Front-End (16/22 Live · 73%)
+### Stage 1 · RF Front-End (17/23 Live · 74%)
 *Hardware capture, simulator & baseband I/Q input*
 
 #### Signal Sources & SDR Hardware
@@ -105,9 +105,10 @@ flowchart TB
 | 🟡 Planned | **RX888 MkII** | — | Planned · Signal Source | Use the RX888 MkII through Network SDR (Soapy) first, then directly over USB 3.0: HF up to about 64 MHz, later VHF / UHF. Researched only; needs a tester with the radio. |
 | 🟡 Planned | **Microtelecom Perseus SDR** | — | Planned · Signal Source | 14-bit direct-sampling HF receiver (10 kHz – 30 MHz, 48 kSPS – 2.0 MSPS). Usable today via SoapySDRServer + SoapyPerseus; native USB bridge driver and preselector/attenuator UI planned. |
 | 🟡 Planned | **Full RSP Family & HackRF** | — | Planned · RF Front-End | Remaining SDRplay controls (RSP1B LNA table, RSPduo dual-tuner / diversity mode), plus HackRF connected directly by USB. |
+| ✅ Live | **Hermes Lite 2 / openHPSDR (network)** | `v0.2.112` | Left panel → Signal Source → SDR Live → Hardware → Hermes Lite 2 / HPSDR | Receive only, over the network cable: found by itself, 192 or 384 kHz up to 38.4 MHz, gain, N2ADR filter board. Tested with a simulated radio only so far, not with a real one. |
 | 🟡 Planned | **ADALM-Pluto (up to 6 GHz)** | — | Planned · Signal Source | Future enhancement: the PlutoSDR as a normal radio option, receive only, with tuning up to 6 GHz (the app stops at 2 GHz today). A user with the radio offered a driver and testing. |
 
-### Stage 2 · Tuning & Spectrum (16/20 Live · 80%)
+### Stage 2 · Tuning & Spectrum (17/21 Live · 81%)
 *VFOs, multi-receiver slicing, FFT & 3D waterfall*
 
 #### VFO, Multi-Receiver & S-Meters
@@ -124,6 +125,7 @@ flowchart TB
 | ✅ Live | **3D Hardware S-Meters (6 Styles)** | `v0.2.61` | Settings → Appearance → S-Meter | Choose Digital LED Bar, Analog Amber, Analog Vintage (FT-101), Analog Horizontal (Ivory & Warm Glow), or Slim Bar — all calibrated to S9 = −54 dBFS. |
 | ✅ Live | **Frequency Display Styles (5 Looks)** | `v0.2.71` | Settings → Appearance → Frequency Display | Classic dark window, or a vintage backlit Amber LCD, Light Amber LCD, Green LCD or glowing Teal VFD for the frequency readout; set on its own, so any display mixes with any S-meter. |
 | ✅ Live | **Spectrum Bevel** | `v0.2.80` | Settings → Appearance → Spectrum Bevel | Recessed bevel frame with rounded corners around the spectrum and waterfall; paint-only overlay that never resizes the display or blocks clicks; follows the theme; on by default. |
+| ✅ Live | **Button Click Sound** | `v0.2.112` | Settings → Appearance → Button Click Sound | Short key click on the buttons of the radio panel, with a volume control; plays on the default device, never in recordings; on by default. |
 | 🟡 Planned | **Per-RX Routing, Drag & Scan** | — | Planned · Receivers strip | Drag RX2–RX6 markers on the spectrum, route each receiver to its own audio device or L/R channel, record per-RX, and add priority channel scanning. |
 
 #### FFT Spectrum, Waterfall & 3D
@@ -194,7 +196,7 @@ flowchart TB
 | ✅ Live | **Pulse Blanker (comb noise)** | `v0.2.100` | Left panel → Noise Filter → PB | Removes the short, repeating pulses of power supplies and power lines, which show as evenly spaced lines. Finds them with the stations taken out, so strong stations do not hide them. Works with every radio and with I/Q WAV recordings. |
 | ✅ Live | **Voice Tone & Multi-Device Output** | `v0.2.54` | Left panel → Audio Output & Digital Audio row | Natural vs Classic digital voice phase synthesis, stereo Web Audio worklet playback, and selectable output devices (speakers, headphones, virtual audio cables). |
 
-### Stage 4 · Intelligence, Schedules & I/O (12/19 Live · 63%)
+### Stage 4 · Intelligence, Schedules & I/O (13/20 Live · 65%)
 *Local AI transcription, EiBi, memories, recording & CAT*
 
 #### Voice Transcription & Translation
@@ -214,9 +216,10 @@ flowchart TB
 
 | Status | Feature | Since | Where in SDRME | Summary |
 |---|---|---|---|---|
-| ✅ Live | **Frequency Manager & Marks** | `v0.2.46` | Top bar → Frequency Manager & Spectrum → Marks | Frequency Manager in its own window with separate Memory Bank Editor and Band Plan Editor tabs, one-click bookmarking beside the VFO, filter-edge recall, sorting, and magenta spectrum bookmark markers. |
+| ✅ Live | **Frequency Manager & Marks** | `v0.2.46` | Top bar → Frequency Manager & Spectrum → Marks | Frequency Manager in its own window with Memory Bank and Band Plan Editor tables that sort by any column, one-click bookmarking beside the VFO, filter-edge recall, and magenta spectrum bookmark markers. |
 | ✅ Live | **XML Memory Banks Sync** | `v0.2.55` | Frequency Manager → Import / Export XML | Import and export 9-bank XML memory files preserving memory banks, slots, modes, and filter widths. |
 | ✅ Live | **Shortwave Schedule (EiBi)** | `v0.2.61` | Top bar → SW Schedule & EiBi strip | Downloads seasonal EiBi sked CSV, highlights live on-air stations on an amber VFO-strip pill, plots lime SW labels on the FFT, and browses On Air Now. |
+| ✅ Live | **HF Propagation Window** | `v0.2.112` | Top bar → Propagation | Shows which short wave bands work now with a face for each band, the next 24 hours, a world map, solar flux, storms and flares from NOAA and HamQSL data, and an optional alert. |
 | ✅ Live | **Tabbed Band Plan Editor, Highlights & CSV Import** | `v0.2.102` | Frequency Manager → Band Plan Editor / Import CSV | Dedicated Memory Bank Editor & Band Plan Editor tabs inside Frequency Manager, editable regional band entries with live spectrum band-highlight overlays, and RadioReference / RepeaterBook CSV import. |
 | 🟡 Planned | **Memory Scanner & Load Meter** | — | Planned · Frequency Manager | Scan up to 500 memories per list with save / load of lists; each memory holds frequency, 30-character name, mode, squelch, attenuator / gain, antenna (1–3) and a 1–30 s hang time. Includes a processor load indicator for running several receivers. |
 | 🟡 Planned | **Propagation Hints, HFCC & DX Cluster** | — | Planned · Schedules & Memories | Bearing/distance day-night propagation hints from EiBi transmitter sites, HFCC/AOKI schedules, and live DX Cluster spots on the spectrum. |
@@ -245,7 +248,7 @@ flowchart TB
 | ✅ Live | **Windows Desktop App (Electron)** | `v0.2.62` | GitHub Releases → SDRME_SDR-Setup.exe | Standalone Windows installer bundling the SDRplay/RTL-SDR/Airspy/Network SDR bridge (`rtlsdr.dll`, `libairspy`, `libairspyhf`, `libsoapyremote`), `codec2` + `rade_c` (FreeDV/M17), and `ft8_lib` (FT8/FT4), plus Help menu setup/info for external TETRA, AMBE+2, HD Radio (`libnrsc5`), and GPU Whisper STT. |
 | ✅ Live | **Friendly Error Pop-Up & Technical Log** | `v0.2.63` | Settings → Technical Log & Help menu | Translates raw USB/libusb/Python bridge tracebacks into a plain-language pop-up dialog with step-by-step recovery actions while routing full timestamped diagnostics to sdrme_technical.log (accessible in Settings → Technical Log, Help menu, or on disk). |
 | 🟡 Planned | **LAN & Remote Network Access** | — | Planned · Network & Remote Access | Opt-in LAN mode with passcode auth, single-port WebSocket & helper proxying (IQ bridge, Whisper STT, FreeDV, FT8/FT4), optional local HTTPS for AudioWorklet on other PCs/tablets, and multi-client tuner lock / viewer mode. |
-| ✅ Live | **Multi-Monitor Pop-Out Windows** | `v0.2.98` | Panel header → Pop out | Pop out opens a panel in its own window for any monitor: decoded text, Voice Transcription, FT8/FT4, SSTV / WEFAX pictures, Frequency Manager and SW Schedule. Windows open over the app and keep their size; those open when the app closes come back on the same monitor. A slider shows the live spectrum behind them, blurred. |
+| ✅ Live | **Multi-Monitor Pop-Out Windows** | `v0.2.98` | Panel header → Pop out | Pop out opens a panel in its own window for any monitor: decoded text, Voice Transcription, FT8/FT4, SSTV / WEFAX pictures, Frequency Manager and SW Schedule. Windows open where they were last, with the same size and on the same monitor. A slider shows the live spectrum behind them, blurred. |
 | 🟡 Planned | **Satellites Tab (TLE, Doppler, LRPT)** | — | Planned · Major Feature | Dedicated Satellites tab with pass lists, polar sky/world map, APRS and Meteor-M LRPT. Orbit data, next pass, automatic Doppler and SSTV pictures already work in the SSTV window (v0.2.96). |
 | 🟡 Planned | **Saved Workspace Layouts** | — | Planned · UI & Workspace | One-click workspace presets (Default, DX / Contest, Digital Voice, Signal History, Satellites) restoring panel visibility and positions. |
 | ✅ Live | **Linux Desktop App (AppImage / .deb)** | `v0.2.83` | GitHub Releases · SDRME_SDR-<version>-linux-*.AppImage / .deb | Test build for 64-bit PC Linux (amd64 only, no Raspberry Pi / ARM64 yet): an AppImage for any distro and a .deb for Ubuntu / Debian / Mint, built by GitHub Actions on ubuntu-22.04 with the bridge, HD Radio, FreeDV / M17, FT8 / FT4 and RTL-SDR Blog V3 / V4 libraries inside. Next: Linux SDRplay check, TETRA and Voice Transcription set-up, udev rule in the .deb, arm64 for the Raspberry Pi. |
