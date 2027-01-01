@@ -24,6 +24,7 @@ Changelog (UTC):
 - 2026-12-27: HD Radio (nrsc5) moved to external user-supplied model (not bundled).
 - 2026-12-27: v0.2.104-alpha: Windows uses official PSF-signed Python 3.12 Embeddable runtime instead
   of PyInstaller to eliminate antivirus false positives.
+- 2027-01-01: Follow my radio (radio_link): bundles Hamlib's rigctld program.
 
 Usage (repo root or desktop/):
     pip install -r bridge/requirements.txt
@@ -47,7 +48,9 @@ DIST_DIR = os.path.join(BUILD, "bridge-dist", "sdrme-bridge")
 EMBED_PY_VERSION = "3.12.10"
 EMBED_PY_ZIP_NAME = f"python-{EMBED_PY_VERSION}-embed-amd64.zip"
 EMBED_PY_URL = f"https://www.python.org/ftp/python/{EMBED_PY_VERSION}/{EMBED_PY_ZIP_NAME}"
-EMBED_SUBDIRS = ("tetra_codec", "ambe2_codec", "nrsc5", "freedv", "drm", "aac_codec", "wsjtx", "soapysdr", "airspy", "rtlsdr")
+EMBED_SUBDIRS = ("tetra_codec", "ambe2_codec", "nrsc5", "freedv", "drm", "aac_codec", "wsjtx", "soapysdr", "airspy", "rtlsdr", "hamlib")
+HAMLIB_WIN64 = ("rigctld.exe", "libhamlib-4.dll", "libusb-1.0.dll", "libgcc_s_seh-1.dll", "libwinpthread-1.dll")
+HAMLIB_LICENSES = ("LGPL-2.1.txt", "GPL-2.0.txt", "GPL-3.0.txt", "GCC-Runtime-Library-Exception.txt", "winpthreads-MIT-BSD-3-Clause.txt")
 
 
 def _run_self_tests(cmd_prefix, label):
@@ -62,7 +65,7 @@ def _run_self_tests(cmd_prefix, label):
         print(chk.stderr, file=sys.stderr)
         sys.exit(
             "[build_bridge] A bundled module is missing "
-            "(numpy / websockets / pyserial / FreeDV / FT8 / SoapyRemote / RTL-SDR / Airspy)."
+            "(numpy / websockets / pyserial / FreeDV / FT8 / SoapyRemote / RTL-SDR / Airspy / Hamlib)."
         )
 
 
@@ -212,6 +215,13 @@ def build_windows_embeddable():
     if not _copy_if_file(ftx_src, os.path.join(app_dir, "wsjtx", "win64", "libftx.dll")):
         sys.exit(f"[build_bridge] {ftx_src} is missing: git pull, or rebuild with bridge/wsjtx/build_ftx_lib.sh")
 
+    ham_missing = [name for name in HAMLIB_WIN64
+                   if not _copy_if_file(os.path.join(BRIDGE, "hamlib", "win64", name), os.path.join(app_dir, "hamlib", "win64", name))]
+    if ham_missing:
+        sys.exit(f"[build_bridge] bridge/hamlib/win64/{', '.join(ham_missing)} missing: git pull, or get them with bridge/hamlib/build_hamlib.sh")
+    for name in HAMLIB_LICENSES:
+        _copy_if_file(os.path.join(LICENSES, name), os.path.join(app_dir, "hamlib", name))
+
     # Python's own PSF-2.0 licence text (already in embeddable zip as LICENSE.txt; also mirror to licenses/)
     if not _copy_if_file(os.path.join(DIST_DIR, "LICENSE.txt"), os.path.join(DIST_DIR, "licenses", "LICENSE.txt")):
         for name in ("LICENSE.txt", "LICENSE"):
@@ -243,8 +253,10 @@ def build_pyinstaller():
         "--paths", os.path.join(BRIDGE, "wsjtx"),
         "--paths", os.path.join(BRIDGE, "soapysdr"),
         "--hidden-import", "cat_control",
+        "--hidden-import", "radio_link",
         "--hidden-import", "hd_radio",
         "--hidden-import", "adsb_decoder",
+        "--hidden-import", "datalink_tap",
         "--hidden-import", "nrsc5",
         "--hidden-import", "rtlsdr_driver",
         "--hidden-import", "airspy_driver",
@@ -364,6 +376,18 @@ def build_pyinstaller():
         sys.exit("[build_bridge] bridge/wsjtx/win64/libftx.dll is missing: git pull, or rebuild with bridge/wsjtx/build_ftx_lib.sh")
     else:
         print(f"[build_bridge] No FT8/FT4 library in bridge/wsjtx/{plat} (bash bridge/wsjtx/build_ftx_lib.sh --native)")
+
+    ham_names = HAMLIB_WIN64 if os.name == "nt" else ("rigctld",)
+    ham_files = [os.path.join(BRIDGE, "hamlib", plat, name) for name in ham_names]
+    if all(os.path.isfile(f) for f in ham_files):
+        for f in ham_files:
+            cmd += ["--add-binary", f"{f}{os.pathsep}hamlib"]
+        for f in [os.path.join(BRIDGE, "hamlib", "README.md")] + [os.path.join(LICENSES, name) for name in HAMLIB_LICENSES]:
+            cmd += ["--add-data", f"{f}{os.pathsep}hamlib"]
+    elif os.name == "nt":
+        sys.exit("[build_bridge] bridge/hamlib/win64 is not complete: git pull, or get the files with bridge/hamlib/build_hamlib.sh")
+    else:
+        print(f"[build_bridge] No rigctld in bridge/hamlib/{plat}: no Follow my radio (bash bridge/hamlib/build_hamlib.sh --native)")
 
     for name in ("LICENSE.txt", "LICENSE"):
         py_lic = os.path.join(sys.base_prefix, name)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Changelog (UTC):
+- 2027-01-01T20:00:00Z: Follow my radio (bridge/radio_link.py): a real radio on the same frequency and mode; cat_radio_models.
 - 2026-12-30T05:10:00Z: Hermes Lite 2 and other openHPSDR Protocol 1 radios on the network, receive only (--hpsdr auto | host,
   bridge/hpsdr_driver.py): hw_family "hpsdr", settings hpsdr_gain_db, hpsdr_att_db, hpsdr_filter_board.
 - 2026-12-28T21:58:00Z: a crash or a hang in a radio library writes where it happened to the log (faulthandler).
@@ -206,6 +207,7 @@ if HAS_NUMPY:
 # [2026-12-10T05:30:00Z] CAT control (Kenwood TS-2000 on COM ports + rigctld TCP); stdlib + optional pyserial
 try:
     import cat_control as _cat
+    import radio_link
     from cat_control import CatManager, list_serial_ports
     HAS_CAT = True
 except Exception as _cat_err:  # pragma: no cover
@@ -234,6 +236,15 @@ except Exception as _adsb_err:  # pragma: no cover
         _adsb = None
         HAS_ADSB = False
         print(f"[RSP1A Bridge] ADS-B unavailable: {_adsb_err}", file=sys.stderr)
+# Channels of VHF ACARS and VDL Mode 2 for the app's decoder (bridge/datalink_tap.py)
+try:
+    import datalink_tap as _datalink
+except Exception:  # pragma: no cover
+    try:
+        from bridge import datalink_tap as _datalink  # type: ignore
+    except Exception as _datalink_err:
+        _datalink = None
+        print(f"[RSP1A Bridge] Aircraft data link unavailable: {_datalink_err}", file=sys.stderr)
 
 # Optional external user-supplied AMBE+2 vocoder loader (bridge/ambe2_codec.py; ships no AMBE+2 code/binaries)
 try:
@@ -1523,6 +1534,8 @@ class WidebandDspProcessor:
         self.hd_tap = None
         # [2026-12-25T22:25:00Z] ADS-B 1090 MHz decoder (adsb_decoder.AdsbDecoder) fed with wideband blocks, or None
         self.adsb_tap = None
+        # Aircraft data link channels (datalink_tap.DatalinkTap) fed with wideband blocks, or None
+        self.datalink_tap = None
         # [2026-12-15T22:00:00Z] Wideband impulse blanker (full-rate stream) and the spectrum noise floor (median bin, dBFS)
         self.nb = WidebandNoiseBlanker() if HAS_RF_TOOLS else None
         self.noise_floor_db = None
@@ -1837,6 +1850,11 @@ class WidebandDspProcessor:
                     adsb.push(c_raw.copy() if nb_active else c_raw, hw_rate, center_freq)
                 except Exception:
                     pass
+
+            # Aircraft data link: before the noise blanker, which would cut holes into the short bursts
+            link = self.datalink_tap
+            if link is not None and link.enabled:
+                link.push(c_raw.copy() if nb_active else c_raw, hw_rate, center_freq)
 
             # [2026-12-26T17:21:00Z] HD Radio: tap BEFORE wideband noise blanker so WNB zeroing strong AM/FM carriers
             # cannot splatter impulse noise across the NRSC-5 OFDM subcarriers (only copies c_raw when WNB is active)
@@ -3491,16 +3509,24 @@ class Rsp1aController:
 
             self._send_json({"type": "gain_opt", "state": "running", "step": 0, "steps": len(steps), "hw_family": "rtlsdr" if is_rtl else "sdrplay"})
             opt = GainOptimizer(apply, measure, settle_s=0.6, progress=progress, should_abort=should_abort)
-            result = opt.run(steps)
+            # [2027-01-01T20:30:00Z] issue #125: name the step as the gain slider does, and say what was switched off
+            result = opt.run(steps, None if is_rtl else (lambda s: f"LNA {int(s)}"))
             if not result.get("ok"):
+                if self._gain_opt_abort:
+                    raise RuntimeError("Stopped. The gain is back to what it was.")
                 raise RuntimeError(result.get("message", "Optimize gain failed."))
             chosen = result["chosen"]
+            auto_off = ""
+            if is_rtl and saved["rtl_tuner_agc"]:
+                auto_off = " Tuner AGC is now off, so this gain stays."
+            elif not is_rtl and saved["lna_auto"]:
+                auto_off = " LNA Auto is now off, so this step stays."
             msg = {
                 "type": "gain_opt",
                 "state": "done",
                 "rows": result.get("rows", []),
                 "chosen": chosen,
-                "message": result.get("message", ""),
+                "message": result.get("message", "") + auto_off,
                 "snr_gain_db": result.get("snr_gain_db"),
                 "hw_family": "rtlsdr" if is_rtl else "sdrplay",
             }
@@ -4025,6 +4051,13 @@ class Rsp1aController:
         for dsp in (getattr(self.native_driver, "dsp", None) if self.native_driver else None, self.fallback_dsp):
             if dsp is not None:
                 dsp.adsb_tap = adsb
+
+    def set_datalink_tap(self, link):
+        """Connects the aircraft data link channels to whichever DSP engine is running."""
+        self.datalink_tap = link
+        for dsp in (getattr(self.native_driver, "dsp", None) if self.native_driver else None, self.fallback_dsp):
+            if dsp is not None:
+                dsp.datalink_tap = link
 
     def handle_command(self, data):
         # [2026-12-15T22:00:00Z] v0.2.64-alpha: Optimize gain, wideband noise blanker, IF AGC setpoint
@@ -4721,6 +4754,8 @@ async def run_server(args):
     if adsb:
         ctrl.set_adsb_tap(adsb)
         print("[RSP1A Bridge] ADS-B: Mode S 1090 MHz decoder ready", flush=True)
+    datalink = _datalink.DatalinkTap(ctrl._broadcast_bytes) if _datalink else None
+    ctrl.set_datalink_tap(datalink)
 
     def _adsb_state():
         if adsb:
@@ -4743,6 +4778,14 @@ async def run_server(args):
             "python_version": sys.version.split()[0],
         })
 
+    def _radio_models_msg():
+        """Radios for Follow my radio (Hamlib's list)."""
+        try:
+            return json.dumps({"type": "cat_radio_models", "models": radio_link.list_models(),
+                               "version": radio_link.hamlib_version(), "error": ""})
+        except radio_link.LinkError as exc:
+            return json.dumps({"type": "cat_radio_models", "models": [], "version": "", "error": str(exc)})
+
     def _handle_cat(cmd):
         name = cmd.get("cmd")
         if not cat:
@@ -4751,8 +4794,10 @@ async def run_server(args):
             cat.configure(cmd)
             return json.dumps({"type": "cat_status", **cat.status()})
         if name == "cat_state":
-            cat.update_from_app(cmd.get("freq"), cmd.get("mode"))
+            cat.update_from_app(cmd.get("freq"), cmd.get("mode"), cmd.get("freq_user"), cmd.get("mode_user"))
             return None
+        if name == "cat_radio_models":
+            return _radio_models_msg()
         if name == "cat_list_ports":
             return _cat_ports_msg()
         return None
@@ -4792,7 +4837,7 @@ async def run_server(args):
     async def _cat_status_loop():
         while True:
             await asyncio.sleep(1.0)
-            if cat and cat.enabled and ctrl.clients:
+            if cat and cat.active and ctrl.clients:
                 st = await asyncio.to_thread(cat.status)
                 ctrl._broadcast_bytes(json.dumps({"type": "cat_status", **st}))
 
@@ -4860,6 +4905,10 @@ async def run_server(args):
                         else:
                             await ws.send(json.dumps(_adsb_state()))
                         continue
+                    if cmd.get("cmd") == "datalink_config":
+                        if datalink:
+                            datalink.configure(cmd)
+                        continue
                     if cmd.get("cmd") == "set_aux_vfos":
                         ctrl.set_aux_vfos(cmd.get("vfos", []))
                         continue
@@ -4881,6 +4930,8 @@ async def run_server(args):
             ctrl.clients.discard(ws)
             if not ctrl.clients:
                 ctrl.bias_off()
+                if datalink:
+                    datalink.configure({"enabled": False})
                 if adsb and adsb.enabled:
                     adsb.configure({"enabled": False})
                     if ctrl.native_driver and ctrl.hw_family == "sdrplay":

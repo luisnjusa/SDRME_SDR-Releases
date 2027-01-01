@@ -2,6 +2,7 @@
 Changelog (UTC):
 - 2026-12-23T03:05:00Z: Created: the bridge is published on SDRME_SDR-Releases as source code
 - 2026-12-29T23:45:00Z: Next version (branch feature/drm-decoder, not released yet): built-in DRM (Digital Radio Mondiale) decoder with AAC and xHE-AAC (`npm run test:drm-decoder`)
+- 2027-01-01T20:00:00Z: Next version (branch feature/follow-my-radio, not released yet): Follow my radio, a real radio and SDRMe on the same frequency and mode, both ways, for about 300 radios (`npm run test:radio-link`)
 -->
 # SDRME_SDR bridge: source code
 
@@ -31,6 +32,7 @@ You need Python 3.12. Run the commands in the folder that contains `bridge` and 
 | `wsjtx` | FT8 / FT4 | `bash bridge/wsjtx/build_ftx_lib.sh --win64` |
 | `soapysdr` | SoapyRemote | `bash bridge/soapysdr/build_soapy_remote.sh --win64` |
 | `airspy` | Airspy | `bash bridge/airspy/build_airspy.sh --win64` |
+| `hamlib` | Hamlib's rigctld (Follow my radio) | `bash bridge/hamlib/build_hamlib.sh --win64` |
 | `rtlsdr` | RTL-SDR Blog driver | `python bridge/rtlsdr/fetch_rtlsdr_dll.py` (Linux: `bash bridge/rtlsdr/build_rtlsdr_linux.sh`) |
 
 Optional user-supplied codec (not bundled in `resources\bridge\_internal`): build `libnrsc5` for HD Radio yourself with `bash bridge/nrsc5/build_nrsc5.sh --win64` (or `--native` on Linux / macOS).

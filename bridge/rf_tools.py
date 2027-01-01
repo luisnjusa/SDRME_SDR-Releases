@@ -167,7 +167,7 @@ class GainOptimizer:
         self.sleep = sleep
         self.should_abort = should_abort or (lambda: False)
 
-    def run(self, steps):
+    def run(self, steps, label=None):
         ordered = sorted(steps, key=lambda s: s[1])  # least gain first
         rows = []
         for i, (setting, gain_db) in enumerate(ordered):
@@ -189,10 +189,15 @@ class GainOptimizer:
                 self.progress(i + 1, len(ordered), row)
             if overload or peak >= self.STOP_ADC_PEAK:
                 break  # more gain only overloads further
-        return self.choose(rows)
+        return self.choose(rows, label)
 
     @classmethod
-    def choose(cls, rows):
+    def choose(cls, rows, label=None):
+        """label(setting): the name of a setting as the app shows it, e.g. "LNA 6" (2027-01-01, issue #125)."""
+        def name(row):
+            db = f"{row['gain_db'] + 0.0:+.1f} dB"
+            return f"{label(row['setting'])} ({db})" if label else f"gain {db}"
+
         valid = [r for r in rows if not r["overload"] and r["adc_peak"] < cls.MAX_ADC_PEAK]
         if not valid:
             if not rows:
@@ -202,7 +207,8 @@ class GainOptimizer:
                 "ok": True,
                 "chosen": least["setting"],
                 "rows": rows,
-                "message": "Strong signals overload the receiver even at the lowest gain tested: chose the least gain. "
+                "message": "Strong signals overload the receiver even at the lowest gain tested: chose the least gain"
+                + (f", {label(least['setting'])}" if label else "") + ". "
                 "Try the MW/FM or DAB notch, or a band-pass filter.",
             }
         best = max(r["snr_rel_db"] for r in valid)
@@ -220,5 +226,5 @@ class GainOptimizer:
             "chosen": pick["setting"],
             "rows": rows,
             "snr_gain_db": round(pick["snr_rel_db"] - min(r["snr_rel_db"] for r in valid), 1),
-            "message": f"Chose gain {pick['gain_db'] + 0.0:+.1f} dB ({note}).",
+            "message": f"Chose {name(pick)}. {note[0].upper()}{note[1:]}.",
         }

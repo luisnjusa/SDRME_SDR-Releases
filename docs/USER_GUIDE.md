@@ -1,6 +1,6 @@
 # SDRMe Spectrum — Beginner's User Manual
 
-Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.113-alpha**)!
+Welcome to **SDRMe Spectrum** (`SDRME_SDR`, version **0.2.114-alpha**)!
 
 Whether this is your very first Software Defined Radio (SDR) or you have been listening to the airwaves for years, this manual walks you through everything in plain, everyday language. You can read it right inside the app (**Settings > Help** or press **F1**), view it on GitHub, or click **Print / Save PDF** at the top of the Help screen to keep a printable copy by your desk.
 
@@ -133,6 +133,61 @@ If you boost a band, the overall sound gets a little quieter so that it cannot d
 
 ---
 
+## The Vintage Radio
+
+Open **Settings > Appearance**, click the picture **Vintage** under **Front Panel**, and the whole window becomes an old table radio with a big dial. There is no spectrum: you tune with your hands and your ears. It is the same receiver, so the radio, filters and noise settings you chose before stay in use. **Modern View** at the bottom right brings the normal screen back.
+
+The vintage radio works only on the bands and modes it shows. If your station has a place on the dial, it stays. If not, the radio opens on the last station you heard on it, or, the first time, on the band closest to where you were.
+
+![The vintage radio panel: mahogany cabinet, dial with eight bands, keys, knobs and signal needle](guide/snap-vintage-radio.png)
+
+- **Dial** — Drag the red needle left and right; the sound follows as it moves. When you let go, the radio takes the nearest channel. You can also click where the needle should go. The mouse never changes the band: that is what the band keys are for. The dial prints **KC** for kHz and **MC** for MHz, as old sets did. The city names are only decoration.
+- **Tuning** and **Fine Tuning** — Drag around the knob, use the mouse wheel, or press the arrow keys: **Up / Down** for **Tuning**, **Left / Right** for **Fine Tuning**. The knobs stop at the ends of the band. Hold **Shift** to go 10 times faster. Drag the needle to get close, then use **Fine Tuning** for USB, LSB and CW.
+- **Band keys** — **LW** to **VHF**. Each key goes back to the station and mode you last had in that band.
+- **Mode keys** — **AM**, **FM**, **USB**, **LSB**, **CW**. **FM** is wide for broadcast stations and narrow on the other bands.
+- **Volume** — Wheel, or drag up and down. Double-click it or press **M** to mute.
+- **Bass** and **Treble** — The same way; a double-click sets the knob back to the middle. They work only on the vintage radio. If you boost one, the overall sound gets a little quieter so that it cannot distort.
+- **Frequency counter** — Click **FREQUENCY** to cover it and find stations by the dial alone. Click again to see it.
+- **Lamp** — A small light bulb behind glass. It glows brighter when the signal is stronger, and always a little while a radio is connected. When it is dark, click it to connect.
+- **Controls** — Shows or hides the normal left panel beside the radio: signal source, gain, filters, noise reduction and the rest. **Ctrl+B** does the same. Volume and mode are the same on both sides. Digital modes work only in the normal view.
+- **Other windows** — The Frequency Manager, the Shortwave Schedule, the FT8 / FT4 window and the HFDL map are closed while you use the vintage radio and come back with **Modern View**.
+- **I/Q recordings** — They play only in the normal view. A recording that was playing is paused and stays loaded: go back with **Modern View**, click **I/Q WAV** and press play.
+- **With [Follow my radio](#use-sdrme-with-your-own-radio-follow-my-radio)** — The needle moves with the dial of your real radio. If your radio goes to a frequency that is not on the dial, the vintage radio stays on its station and shows **Radio is outside this dial**. Nothing is sent to your radio. It follows again when your radio is back on one of the bands. **Open Modern View** takes you to the frequency of your radio.
+
+Nothing can tune the vintage radio off its dial. **Ctrl+Z** goes back to the last station that the dial has, and a program that asks for another frequency gets a no. The app opens with the panel you used last.
+
+---
+
+## The CB Radio
+
+Open **Settings > Appearance** and click the picture **CB Radio** under **Front Panel**. The window becomes a CB radio with channels instead of frequencies. It is the same receiver, and it only receives: the microphone socket is decoration. **MODERN VIEW** on the radio brings the normal screen back.
+
+![The CB radio panel: brushed metal front with signal meter, switches, chrome knobs and the channel number in red digits](guide/snap-cb-radio.png)
+
+| Channels | Frequencies |
+|---|---|
+| **-40** to **-1** | 26.515 to 26.955 MHz, the 40 channels below |
+| **1** to **40** | 26.965 to 27.405 MHz, the normal CB channels |
+| **41** to **80** | 27.415 to 27.855 MHz, the 40 channels above |
+
+There is no channel 0: after -1 comes 1. As on every CB radio, channels 23, 24 and 25 are not in order of frequency. The first time the radio opens on channel 19 in AM, later on the channel you last had.
+
+- **Channel** — The large knob on the right. Drag around it, use the mouse wheel, or press **Up / Down**. Hold **Shift** to go 10 channels at a time. It stops at -40 and 80.
+- **Channel number** — Put the mouse on it to see the exact frequency, with Fine Tune included. When it says **OFF**, click it to connect the radio.
+- **FINE TUNE** — For stations that are not exactly on the channel, and to make voices on USB and LSB sound right. Left is lower and right is higher, up to 5 kHz to each side. The small green lamp above the knob is on when it is exactly at the center. Wheel, drag, or **Left / Right**; a double-click goes back to the center.
+- **VOLUME** — Drag it right or up for louder, left or down for softer, or use the mouse wheel. **M** mutes. The squelch is in the left panel: click **CONTROLS**.
+- **RF GAIN** — The gain of your radio, more to the right. Drag it or use the mouse wheel. With an SDRplay or RTL-SDR, a double-click runs **Optimize gain**: for 5 to 30 seconds it tries every step and keeps the best one. The line below the radio shows the progress and the result; a second double-click stops it. On an Airspy HF+ a double-click switches on the automatic gain. Web receivers have no gain control, so the knob does nothing there.
+- **DIMMER** — Brightness of the meter and the channel number.
+- **NOISE** — **ANL** is the noise reduction, **NB/ANL** adds the noise blanker against crackling, **OFF** switches all noise filters off.
+- **MODE** — **FM**, **AM**, **USB**, **LSB**.
+- **TONE** — **HI** is brighter, **LOW** is softer, **NOR** leaves the sound as it is. It works only on the CB radio.
+- **Meter** and **RX** — The signal strength, and a lamp that is on while the squelch lets the sound through.
+- **CONTROLS** — Shows or hides the normal left panel beside the radio. **Ctrl+B** does the same.
+
+The same rules as on the vintage radio apply: nothing tunes it away from its channels, windows that can tune are closed until you go back, and I/Q recordings and digital modes work only in the normal view. With [Follow my radio](#use-sdrme-with-your-own-radio-follow-my-radio) the channel follows your real radio. If your radio goes somewhere else, the CB radio stays on its channel, says so, and sends nothing to your radio.
+
+---
+
 ## Reading the Spectrum & Waterfall
 
 If you have never seen a waterfall display before, it is actually super intuitive:
@@ -169,7 +224,7 @@ Use the illuminated **Mode pills** right underneath the frequency display:
 | **LSB** | Amateur radio voice on lower shortwave bands (`160m`, `80m`, `40m` — below `10 MHz`) | If voices sound like Donald Duck or Darth Vader, nudge the dial slowly by `100 Hz` or switch between **LSB** and **USB**. |
 | **USB** | Amateur radio voice on upper shortwave bands (`20m`–`10m` — `10 MHz` and above), maritime/utility, and digital modes | Also used for **FT8 / FT4 / WSPR** and for **DRM** with the external Dream program (Wide USB). The app also has its own **DRM** mode under **Digital**. |
 | **CW** | Morse code | Opens the live **CW Decoded Text** panel using the smart **Viterbi** decoder (copies weak and hand-sent Morse cleanly; switch to **Fast** for zero delay). |
-| **Digital** | Switches the pill row to digital voice, text, maritime & aviation decoders | Two groups, **HF** and **V/U** (see below). Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **ALE** (2G HF link log), **HFDL** (HF aircraft data link + Global Map + KML export + flight lookup), **ADS-B** (1090 MHz radar + flight lookup), **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, **POCSAG**, digital broadcast radio (**DRM**), and the picture modes **SSTV** and **WEFAX**. Press **‹ Digital** to return. |
+| **Digital** | Switches the pill row to digital voice, text, maritime & aviation decoders | Two groups, **HF** and **V/U** (see below). Includes **FT8/FT4**, **RTTY** (45.45/50/75 Bd, 170/450/850 Hz), **NAVTEX** (518/490/4209.5 kHz, `AUTO/NORM/REV`), **DSC** (MF/HF Maritime ITU-R M.493 with MMSI/Coast Station ID & `AUTO/NORM/REV`), **PSK31**, **ALE** (2G HF link log), **HFDL** (HF aircraft data link + Global Map + KML export + flight lookup), **ADS-B** (1090 MHz radar + flight lookup), **ACARS** and **VDL2** (aircraft messages + map), **P25** (auto C4FM/LSM + trunk following), **DMR**, **YSF**, **NXDN**, **D-STAR**, **M17**, **FreeDV**, **TETRA**, **POCSAG**, digital broadcast radio (**DRM**), and the picture modes **SSTV** and **WEFAX**. Press **‹ Digital** to return. |
 | **FT8/FT4** | Worldwide weak-signal amateur radio text modes (inside **Digital > HF**) | One click switches to USB, closes voice/CW panels, temporarily disables noise filters, and opens the **FT8 / FT4 Digital Modes** panel. |
 
 ### Digital modes: HF and V/U
@@ -177,7 +232,7 @@ Use the illuminated **Mode pills** right underneath the frequency display:
 After you click **Digital**, the slide switch under it selects one of two groups:
 
 - **HF** (below 30 MHz): **FT8/FT4**, **RTTY**, **CW**, **PSK31**, **NAVTEX**, **DSC**, **ALE**, **HFDL**, **DRM**, **FreeDV**, **WEFAX**, **SSTV**.
-- **V/U** (30 MHz and above): **DMR**, **YSF**, **P25**, **NXDN**, **D-STAR**, **M17**, **TETRA**, **ADS-B**, **POCSAG**, **SSTV**.
+- **V/U** (30 MHz and above): **DMR**, **YSF**, **P25**, **NXDN**, **D-STAR**, **M17**, **TETRA**, **ADS-B**, **ACARS**, **VDL2**, **POCSAG**, **SSTV**.
 
 ![The Digital mode pills: the HF group on 7.132 MHz and the V/U group on 145.8 MHz](guide/snap-digital-hf-vu.png)
 
@@ -215,7 +270,7 @@ Open **Settings > Station & Folders**. You need to do this only once.
 
 **Station location (QTH):** type a **city** (`Paris, France`), a **grid** (`FN31pr`) or **coordinates** (`41.88, -87.63`) and click **Save**. The line below shows the place that was found. These windows use it:
 
-- **ADS-B** and **HFDL**: centre of the map, distance and direction. Coordinates or a 6-character grid give the best distances.
+- **ADS-B**, **HFDL** and **ACARS / VDL2**: centre of the map, distance and direction. Coordinates or a 6-character grid give the best distances.
 - **Propagation**: which bands work where you are.
 - **SSTV** and **WEFAX**: frequency correction of satellites.
 - **FT8 / FT4**: your **Grid**. If you use a short grid of 4 characters, it stays short.
@@ -290,7 +345,8 @@ Radio airwaves always have some static, hiss, or electrical hum. Open **Noise Fi
 When connected to a real radio under **Signal Source > SDR Live**, you will see gain controls tailored to your hardware:
 
 - **Starting out (recommended):** Leave **IF AGC** and **LNA Auto** turned **On** (for SDRplay), or **Tuner AGC** **On** (for RTL-SDR). The app manages signal levels for you automatically.
-- **One-click Optimize:** Click **Optimize** in **RF Front-End Tools** and the app automatically measures your band and picks the cleanest gain setting with the best signal-to-noise ratio.
+- **One-click Optimize gain:** Click the large **Optimize gain** button in **RF Front-End Tools**, or the small **Optimize Gain** button under the S-meter (it also works with the left panel closed). The app tries each gain step, measures the noise, and keeps the cleanest one. It takes 5 to 30 seconds and the sound jumps in level meanwhile. The button glows amber while it measures; click it again to stop and get your old gain back. Run it once per band or antenna.
+- **After Optimize gain**, **LNA Auto** (SDRplay) or **Tuner AGC** (RTL-SDR) is off, so the chosen gain stays. Turn it on again if you want the app to manage the gain. Optimize gain is for SDRplay and RTL-SDR radios; with other sources the button is grey, and pointing at it tells you why.
 - **Seeing an `OVERLOAD` warning?** That just means a very strong nearby transmitter (like a local FM tower) is pushing too much signal into the radio. Turn **LNA State** up a notch (more attenuation) on SDRplay, or lower **Tuner RF Gain** on RTL-SDR, and try turning on the **MW / FM** or **DAB Notch** filters.
 - **Bandwidth (`BW`)** — Controls how wide a slice of radio spectrum you see on screen at once (from `250 kHz` up to `10 MHz` on SDRplay, or up to `3 MHz` on RTL-SDR; an Airspy, Hermes Lite 2, SpyServer or KiwiSDR shows its own list). Start at **`2 MHz`** — it gives a wide view while keeping CPU usage super low.
 - **Bias-T** — Sends DC power up the coax cable for an external active amplifier/LNA. Leave **Off** unless you specifically own a Bias-T powered amplifier (it always resets safely to Off when disconnecting or restarting).
@@ -505,7 +561,7 @@ The orbit data (**TLE**) is downloaded by itself when you pick a satellite, and 
 
 ---
 
-## Aircraft Tracking (ADS-B 1090 MHz & HFDL) & 2G ALE
+## Aircraft Tracking (ADS-B 1090 MHz, HFDL, ACARS & VDL2) & 2G ALE
 
 SDRMe Spectrum includes built-in aviation and HF link decoders that run right in the app:
 
@@ -544,7 +600,7 @@ Click **Google Earth** in the title row of the ADS-B window:
 The heights are those the aircraft send, measured by air pressure, so an aircraft on a runway can float a little above the ground or be hidden below it. **The saved KML file and the live view in Google Earth Pro also show the position of your station.** Remember this before you give a file to someone else.
 
 ### Choosing the Background Map
-The list in the title row of the ADS-B radar and the HFDL map sets the map behind the aircraft, also in the ADS-B 3D view. Both use the same choice, and the app remembers it. The maps need an internet connection.
+The list in the title row of the ADS-B radar, the HFDL map and the ACARS / VDL2 window sets the map behind the aircraft, also in the ADS-B 3D view. All use the same choice, and the app remembers it. The maps need an internet connection.
 - **Dark (OpenStreetMap)** — the standard map.
 - **Streets (OpenStreetMap)** — roads and towns in their usual colors, slightly darkened so that labels stay readable.
 - **Terrain (OpenTopoMap)** — mountains and height lines.
@@ -561,6 +617,36 @@ Found an error on an OpenStreetMap map? Anyone can [report it](https://www.opens
 3. All **16 ARINC ground stations** are shown on the map (highlighting heard stations and HF radio link arcs to aircraft). Click **Export KML** anytime to save tracks, trails, ground stations, and links for **Google Earth** (`.kml`).
 4. Click any aircraft in the list or on the map to load the same **public flight lookup card** used in ADS-B (photo, ICAO hex, registration, model, operator, route, and `ADS-Bx` / `FlightAware` links — resolved by ICAO hex, tail registration, or callsign).
 5. **A+** and **A-** in the title row, or the mouse wheel over the list while you hold **Ctrl**, change the text size of the lists and the flight card.
+
+### Aircraft Messages: ACARS and VDL2
+Airliners and their airlines exchange short text messages: positions, weather requests, gate times, maintenance reports. **ACARS** is the older system around 131 MHz, **VDL2** the newer and busier one around 136 MHz.
+
+1. Click **Digital > ACARS** or **Digital > VDL2**. The radio tunes to the main channel (**131.550 MHz** or **136.975 MHz**) and the **Aircraft data link** window opens. An antenna for the air band helps a lot, best outdoors.
+2. Choose what to receive:
+   - **One channel** stays on one channel. Pick it in the list next to it.
+   - **All channels** receives every channel of the chosen system inside the bandwidth of your SDR at the same time: with 2 MHz that is 10 ACARS or all 8 VDL2 channels. The middle of the spectrum moves so that as many as possible fit in. If **Center for more channels** appears, click it.
+   - **ACARS + VDL2** receives the channels of both systems together. This button only appears when your SDR is set to a bandwidth that is wide enough, about 6 MHz or more; with 10 MHz all 20 channels fit in.
+3. Each small button shows a channel and how many messages it received (with **ACARS + VDL2**, **A** and **V** in front tell which system it is). A bright green dot means that something was received just now. Click one to tune to it and listen.
+4. The newest message is on top. The list shows the full text of every message. Click a message to see what it means and its details. Long messages are joined from their parts. ACARS and VDL2 each have their own messages, aircraft, alerts and map; when you change the mode, the other one keeps its list. **Clear** empties only what you see. With **ACARS + VDL2** everything is shown together.
+5. **+ Channel** adds a channel of the chosen system that is missing in the list, for example one used only in your country.
+
+![The Aircraft data link window with made-up test messages: a marked message, the channels and the map](guide/snap-acars-vdl2.png)
+
+**Marked messages:** a red row means a distress or urgency call (MAYDAY, PAN PAN, squawk 7700 or 7500, an emergency report to air traffic control). An amber row has words that often go with a problem, such as medical, smoke, fire, diversion or engine failure. The light in the title row blinks until you click **Clear alerts**; the messages stay. **Alerts only** shows just these. A mark is only a hint: the app looks for words, so it can be wrong in both directions, and real emergencies are mostly handled by voice.
+
+**Map:** only some messages carry a position, so expect fewer aircraft than with ADS-B. An aircraft leaves the map one hour after its last position. Drag to move, turn the wheel to zoom, **Fit** shows everything again. Click an aircraft for its card with photo, type and operator. Set your **Station** location: it is shown on the map, and wrong positions far away are left out.
+
+**3D and Google Earth:** click **3D** to see the aircraft in the air above the map, and **Google Earth** to watch them live in Google Earth or to save a KML file. Both work as in the ADS-B window, see [Aircraft in 3D](#aircraft-in-3d) and [Aircraft in Google Earth](#aircraft-in-google-earth). Many messages carry no height: the aircraft then keeps its last known one, and without any height it is shown on the ground. The aircraft move in steps, because positions can be minutes apart; in Google Earth, click an aircraft to see the time of its last position.
+
+**Link frames** also shows acknowledgements and the messages that ground stations and aircraft use to set up the link.
+
+**Few or no messages?**
+- Channels differ by country. In North America try ACARS on 130.025, 130.450, 131.125, 131.550 and 131.725 MHz, in Europe on 131.525, 131.725 and 131.825 MHz. VDL2 on 136.975 MHz is used nearly everywhere.
+- Many airlines have moved to VDL2, so ACARS can be quiet for minutes.
+- A yellow note about **overload** means that near aircraft are too strong. Lower the RF gain by hand and switch the AGC of the radio off.
+- You can also play an I/Q recording of these channels (see **I/Q WAV**).
+
+These messages are not meant for the public. In some countries you may not pass on what you receive.
 
 ### 2G ALE (MIL-STD-188-141A)
 Select **Digital > ALE** and pick a channel from the preset dropdown (or tune any HF ALE channel in USB). Decoded `TO`, `TIS`, `TWAS`, `TWS` soundings, `CMD`, and `AMD` text messages appear in the shared Message Log.
@@ -630,7 +716,7 @@ Every text panel (**FT8/FT4**, **Voice Transcription**, **CW Decoded Text**, **R
 - **Pop out** to open the panel in its own window. Drag that window to **any monitor**. Click **Back**, or close the window, to return the panel to the app.
 - **% slider** (next to **Back**) to make the panel see-through, down to `55 %`. You see the live spectrum and waterfall behind the panel, slightly blurred.
 
-The **Frequency Manager**, **SW Schedule**, **SSTV / WEFAX** pictures, **ADS-B 1090 MHz Radar**, and **HFDL Global Map** also open in their own window (or pop out to any monitor). If a window is behind the app, click the same button again. Close it with its **X**.
+The **Frequency Manager**, **SW Schedule**, **SSTV / WEFAX** pictures, **ADS-B 1090 MHz Radar**, **Aircraft data link** (ACARS / VDL2), and **HFDL Global Map** also open in their own window (or pop out to any monitor). If a window is behind the app, click the same button again. Close it with its **X**.
 
 The first time, a window opens over the app. Drag it to the monitor you want. The app remembers its place, monitor, size and transparency, also after you close the window or the app, and which panels were popped out. If that monitor is not connected, the window opens on the main one. In the desktop app these windows stay in front of the main window. In a web browser, allow pop-ups for the page if it asks. Chrome and Edge also ask once if the page may manage windows on all your displays, after you moved a window to another monitor: click **Allow**, otherwise the windows come back on the monitor of the browser.
 
@@ -671,14 +757,64 @@ Open **Audio / Baseband Recorder** in the left column:
 
 ---
 
+## Use SDRMe With Your Own Radio (Follow My Radio)
+
+Do you have a ham radio or receiver that a computer can control? Then SDRMe can be its big spectrum display (a *panadapter*). Turn the dial of your radio and SDRMe follows. Click a signal in SDRMe and your radio goes there. The mode follows too.
+
+About 300 radios work: Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Xiegu and many more. There is nothing extra to install.
+
+1. Plug in your radio's USB or CAT cable and switch the radio on.
+2. In SDRMe, connect your SDR as usual.
+3. In the left panel open **CAT Control**. Under **Follow my radio** pick the **Maker**, the **Radio** and the **Radio's COM port**.
+4. Press **Off** so that it reads **On**. A green dot and your radio's frequency mean that it works. SDRMe goes to your radio's frequency first; your radio is not moved.
+
+This part is new and was tested with simulated radios only. If you try it with a real one, please tell us how it works: [Report a problem](https://github.com/luisnjusa/SDRME_SDR-Releases/issues).
+
+**Good to know**
+
+- **SDRMe never makes your radio transmit.** While you transmit, it waits.
+- **Protect your SDR.** If it shares an antenna with a transmitter, use a T/R switch or a receiver protector. The full power of a transmitter destroys an SDR.
+- **The CAT On / Off button at the top is for something else**: it lets programs such as N1MM or WSJT-X control SDRMe. You can use both together.
+- **Is the SDR connected to your radio's IF output?** That does not work yet. Give the SDR its own antenna, a splitter, or the radio's receive antenna output.
+
+### Which COM Port Goes Where?
+
+**CAT Control** has two places for COM ports. They work in opposite directions.
+
+| | **Radio's COM port** (Follow my radio) | **COM ports for programs** (Programs control SDRMe) |
+|---|---|---|
+| For | A real radio | Other software on your PC, such as N1MM, WSJT-X or a logger |
+| Who leads | SDRMe and the radio follow each other | The program tunes SDRMe, which acts as a Kenwood TS-2000, and follows it |
+| Which port | The one of the radio's USB or CAT cable | One end of a virtual pair made with com0com or VSPE. Pick the **other end** in the program |
+| Switch it on with | **On / Off** next to *Follow my radio* | **CAT On / Off** at the top |
+| Nothing to connect? | Leave it empty | Add no port |
+
+*Open, waiting for a program · 0 cmds* means that SDRMe is ready, but no program has sent anything yet. If it stays like that, check that the program uses the other end of the pair, not the port shown in SDRMe. Never use the same port in both places. You can use both at once, for example a real radio above and N1MM below.
+
+### If It Does Not Connect
+
+**If the dot is red**, the text below it says what to check. The usual reasons:
+
+| What you see | What to do |
+|---|---|
+| The port is in use | Close the other program that controls the radio. Or keep it: if it is flrig, rigctld or wfview, pick **Another program** as the maker |
+| The radio does not answer | Check the model, and set **Speed** to the same number as in your radio's menu. Some radios have two COM ports; try the other one |
+| An Icom does not answer | Its CI-V address may have been changed in the menu: type it under **Advanced > CI-V address** |
+| Linux: SDRMe may not use the port | Run `sudo usermod -aG dialout $USER` once, then log out and in |
+
+Under **Advanced** you can also let only one side lead, or follow the frequency without the mode.
+
+---
+
 ## Making the App Yours (Settings & Themes)
 
 Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum looks and works:
 
-![Settings window showing the 6 color themes, UI fonts, and 3D S-Meter styles](guide/snap-settings-appearance.png)
+![Settings window, Appearance: color themes, the three front panels as pictures, and fonts](guide/snap-settings-appearance.png)
 
 - **Appearance**:
   - **6 Themes** — Dark, Black, Night (red, easy on night vision), Green, Light, and Sepia.
+  - **Front Panel** — Click a picture to choose the front of the app: **Modern** (the normal screen), **Vintage** (the [vintage radio](#the-vintage-radio)) or **CB Radio** (the [CB radio](#the-cb-radio)). Put the mouse on a picture to read what it is.
   - **UI Fonts** — Pick the font easiest on your eyes.
   - **6 S-Meter Styles** — Digital LED Bar, Analog Amber, Vintage FT-101, Horizontal Ivory, Horizontal Warm Glow, and Digital Slim Bar.
   - **5 Frequency Display Styles** — Classic Dark, Amber LCD, Light Amber LCD, Teal VFD, and Green LCD.
@@ -698,7 +834,8 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
   4. **Tip if Contour's driver utility is installed:** Contour's background tray app may send keyboard shortcuts at the same time SDRMe Spectrum reads the USB wheel directly. To prevent duplicate inputs, either **pause/quit Contour's tray app** while running SDRMe Spectrum, or create a blank/do-nothing application profile for `SDRME_SDR` inside Contour's utility.
 - **What the app remembers** — Almost everything! Your last frequency, mode, custom band buttons, per-band memories, frequency history, ShuttlePRO settings, bookmarks, color palettes, theme, S-Meter, Noise Filter, gains, and FT8 settings come right back next time you open the app. *(Bias-T and Mute always reset safely off.)*
 - **Export / Import Settings** — Copy your entire setup (bookmarks, palettes, custom bands, ShuttlePRO mappings, preferences) between the browser version, the desktop app, or another PC in one `.json` file.
-- **CAT Control & DRM** — Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to the **Dream** program. For DRM radio in the app itself see [DRM Digital Radio](#drm-digital-radio).
+- **Follow my radio** — Keep a real radio and SDRMe on the same frequency: see [Use SDRMe With Your Own Radio](#use-sdrme-with-your-own-radio-follow-my-radio).
+- **CAT Control & DRM** — (Not sure which COM port goes where? See [the table](#which-com-port-goes-where).) Advanced users can connect logging apps like **N1MM, FLDigi, WSJT-X, or Log4OM** via **CAT Control** (Kenwood TS-2000 over virtual COM ports or Hamlib `rigctld`), or route **Wide USB** audio to the **Dream** program. For DRM radio in the app itself see [DRM Digital Radio](#drm-digital-radio).
 - **About** — Shows your version, checks for updates, and has buttons for the **Release notes** (what changed in each version), **Downloads** and **Report a problem**. In the desktop app they are also in the **Help** menu.
 - **Roadmap** — Open **Settings > Roadmap** to explore an interactive map of every feature in SDRMe Spectrum and what is planned next.
 
@@ -717,6 +854,8 @@ Click **Settings** in the top bar (gear icon) to customize how SDRMe Spectrum lo
 | Type a frequency directly | **F** (then type e.g. `14.074` + **Enter**) |
 | Mute / Unmute audio | **M** (or double-click **AF** knob) |
 | Step frequency down / up by current Step | **Left** / **Right** arrow keys |
+| Vintage radio: turn **Tuning** / **Fine Tuning** | **Up** / **Down** and **Left** / **Right** arrow keys (**Shift**: 10 times faster) |
+| CB radio: change the **channel** / turn **Fine Tune** | **Up** / **Down** and **Left** / **Right** arrow keys (**Shift**: 10 times faster) |
 | Zoom spectrum in / out | **Ctrl + mouse wheel** over spectrum |
 | Pan zoomed spectrum left / right | **Shift + drag** (or drag frequency scale) |
 | Round frequency cleanly to a digit | **Right-click** that digit on the display |

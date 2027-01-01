@@ -230,8 +230,47 @@ Changelog (UTC):
 - 2026-12-30T21:30:00Z: Next version (same branch): the current recordings folder is always shown with its full path; the text of the technical log does not name the Windows user (`server/homePath.ts`)
 - 2026-12-30T22:30:00Z: Next version (same branch): Esc leaves full screen in the desktop app, long file names wrap in the Recording menu, results of the test on Windows
 - 2026-12-30T22:45:00Z: Released as v0.2.113-alpha (PR 122): version numbers; the "next version" texts now name the version
+- 2026-12-31T02:30:00Z: Next version (branch feature/acars-vdl2, not released yet): VHF ACARS and VDL Mode 2 aircraft data link with distress highlights and a map (`npm run test:datalink`)
+- 2026-12-31T04:30:00Z: Next version (branch feature/vintage-radio-panel, not released yet): vintage radio panel, a mahogany radio with a big dial instead of the spectrum (`npm run test:vintage`)
+- 2027-01-01T20:00:00Z: Next version (branch feature/follow-my-radio, not released yet): Follow my radio, a real radio and SDRMe on the same frequency and mode, both ways, for about 300 radios (`npm run test:radio-link`)
+- 2027-01-01T20:30:00Z: Next version (branch feature/follow-my-radio, not released yet): large Optimize gain button, and an Optimize pill under the S-meter (issue #125, `npm run test:optimize-gain`)
+- 2027-01-01T20:45:00Z: Next version (branch feature/follow-my-radio, not released yet): vintage radio: opens on a station its dial has, no I/Q recordings, band names on the dial, a bulb that glows with the signal, waits while the real radio is outside the dial, nothing tunes it off the dial, arrow keys for both tuning knobs (issue #128, `npm run test:vintage`)
+- 2027-01-01T22:00:00Z: Next version (branch feature/cb-radio-panel, not released yet): CB radio panel, channels -40 to 80, and pictures to choose the front panel in Settings > Appearance (`npm run test:cb`)
+- 2027-01-01T22:50:00Z: Docs only (no code change): radiosonde (weather balloon) decoder and tracking on 400 to 406 MHz added to the future ideas (OPEN-ITEMS.md, roadmap)
+- 2027-01-01T23:10:00Z: Released as v0.2.114-alpha (PRs 123, 124, 127 and 129): version numbers; the "next version" texts now name the version
 -->
 # Release Notes — SDRME_SDR
+
+## v0.2.114-alpha (2027-01-01) — Follow Your Real Radio, Vintage and CB Radio Panels, Aircraft Messages (ACARS & VDL2)
+
+- **New: Follow my radio.** SDRMe and your real radio stay on the same frequency and mode. Turn the dial of the radio and SDRMe follows; click a signal in SDRMe and the radio goes there. Made for everyone who uses an SDR as a panadapter. Open **CAT Control**, pick maker, radio and COM port under **Follow my radio**, and switch it on.
+- **For about 300 radios with CAT control**: Icom, Yaesu, Kenwood, Elecraft, FlexRadio, Xiegu and many others. Nothing extra to install. It also works with a radio that flrig, rigctld or wfview already controls.
+- **It never makes your radio transmit**, and when it connects, SDRMe goes to the radio's frequency and not the other way round. It is checked with simulated radios, not yet with a real one, so tell us how your radio does.
+- **CAT Control warns** when you pick the USB port of a real radio for a program such as N1MM or WSJT-X. That list needs virtual port pairs. The two places for COM ports are now named **Radio's COM port** and **COM ports for programs**, each with a short explanation, and the User Guide has a table of which port goes where.
+- **Help**: links from one section of the guide to another now jump there; before, a click did nothing.
+- **Optimize gain is easy to find.** A large button in **RF Front-End Tools** with an explanation below it, and a small **Optimize Gain** button under the S-meter that works with the left panel closed. Both glow amber and fill up while the app measures; click again to stop. The result names the LNA step that was set, and says when **LNA Auto** or **Tuner AGC** was switched off.
+- **Fixed:** the Optimize gain button could stay on Stop when the connection to the radio ended during a measurement.
+- **New: read the messages between aircraft and the ground.** **Digital > V/U** has two new buttons: **ACARS** (131.550 MHz and others) and **VDL2** (136.975 MHz and others). A click tunes to the main channel and opens the **Aircraft data link** window with the messages in plain words.
+- **3D view and Google Earth for ACARS and VDL2.** The aircraft that send a position can be seen in 3D, live in Google Earth (Pro or web), and saved as a KML file, as in the ADS-B window.
+- **One channel or all at once.** **One channel** stays on the channel you pick. **All channels** receives every channel of the chosen system inside the bandwidth of your SDR at the same time: 10 ACARS or 8 VDL2 channels with 2 MHz. With a wide SDR, **ACARS + VDL2** receives both together, all 20 channels with 10 MHz. You can add your own channels.
+- **Messages that may mean trouble are marked.** Red for MAYDAY, PAN PAN, squawk 7700 or 7500 and emergency reports to air traffic control; amber for words such as medical, smoke, fire, diversion or engine failure. A light in the title row shows that there are new ones.
+- **Map.** Some messages carry a position. Those aircraft appear on a map with their track and altitude, with the same map choice as ADS-B. A click shows the aircraft card with photo, type and operator.
+- **Works with I/Q recordings too**, from about 50 kHz of bandwidth.
+- **The V/U group of the Digital buttons** has 2 rows of 6 now, like HF.
+- **New: a vintage radio.** **Settings > Appearance > Front Panel** turns the whole window into an old table radio: polished mahogany, brass, a big lit dial set deep into the cabinet and knobs to turn, with no spectrum. It is the same receiver behind a different front, so your radio, filters and noise settings stay as they are.
+- **Tune as on an old set.** Drag the needle and it glides with the mouse while the sound follows; let it go and the radio takes the nearest channel. Or turn **Tuning** and **Fine Tuning** with the mouse or the wheel. The keys choose one of eight bands from long wave to VHF, and go back to the station and mode you last had there.
+- **AM, FM, USB, LSB and CW keys, Volume, Bass and Treble knobs, a signal needle and a frequency counter.** Click **FREQUENCY** to cover the counter and tune by the dial alone. **Controls** (Ctrl+B) puts the left panel with source, gain, filters and noise reduction beside the radio. **Modern View** brings the normal panel back.
+- **The vintage radio always opens on a station it can show.** Your station stays if it is on the dial. Otherwise you get the last station you heard on the vintage radio, or the closest band the first time. Digital modes and I/Q recordings work only in Modern View; a recording that was playing is paused.
+- **Band names on the dial.** LW, MW, SW1 to SW4, FM and VHF, the same as on the keys.
+- **A light bulb that glows with the signal** instead of the red lamp. Click it to connect when it is dark.
+- **Follow my radio with the vintage radio.** If your real radio goes to a frequency that is not on the dial, the vintage radio waits on its station, says so, and follows again when your radio is back. It never moves your radio in the meantime.
+- **Nothing tunes the vintage radio off its dial.** Windows that can tune, such as the Frequency Manager, close while you use it and come back with **Modern View**. **Ctrl+Z** passes over stations that are not on the dial.
+- **Arrow keys on the vintage radio.** **Up / Down** turn **Tuning**, **Left / Right** turn **Fine Tuning**. Hold **Shift** to go 10 times faster.
+- **New: a CB radio.** **Settings > Appearance > Front Panel > CB Radio** turns the window into a CB radio with a brushed metal front, chrome knobs and a lit signal meter. It is the same receiver behind a different front, and it only receives.
+- **120 channels on a 3-digit display.** **1 to 40** are the normal CB channels, **-40 to -1** the 40 channels below (26.515 to 26.955 MHz) and **41 to 80** the 40 above (27.415 to 27.855 MHz). Put the mouse on the channel number to see the exact frequency.
+- **Fine Tune** moves up to 5 kHz to each side of the channel: left is lower, right is higher. A small green lamp shows the center, and a double-click goes back to it.
+- **Volume, RF gain (double-click runs Optimize gain) and dimmer knobs, and switches for noise, mode (FM, AM, USB, LSB) and tone.** **Up / Down** arrows change the channel, **Left / Right** arrows turn **Fine Tune**.
+- **Choose the front panel by its picture.** **Settings > Appearance** shows Modern, Vintage and CB Radio as pictures to click. Put the mouse on one to read what it is.
 
 ## v0.2.113-alpha (2026-12-30) — Your Location and Recordings Folder in Settings, Clean Disconnect & the Right Radio at Start
 

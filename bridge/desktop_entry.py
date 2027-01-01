@@ -31,6 +31,7 @@ Changelog (UTC):
 - 2026-12-29: `sdrme-bridge drm-server [--port 8769]` runs the DRM decoder (drm_server.py), `build-aac-codec` builds the
   user's own AAC library for its sound; self-test loads the bundled libsdrmedrm; same strict rule.
 - 2026-12-22T21:30:00Z: self-test also loads both bundled Airspy libraries; same strict rule.
+- 2027-01-01: self-test also runs the bundled rigctld (Follow my radio) with Hamlib's test radio; same strict rule.
 """
 
 import os
@@ -74,6 +75,7 @@ def self_test():
     import cat_control  # noqa: F401
     import hd_radio
     import hpsdr_driver  # noqa: F401
+    import radio_link
     import rsp1a_ws_bridge
     import rtlsdr_driver
     import drm_lib
@@ -105,6 +107,12 @@ def self_test():
         except RuntimeError as exc:
             soapy_error = str(exc)
 
+    radio = radio_error = None
+    try:
+        radio = radio_link.self_test()   # tunes Hamlib's test radio, not just the start of the program
+    except (radio_link.LinkError, OSError) as exc:
+        radio_error = str(exc)
+
     print(json.dumps({
         "numpy": numpy.__version__,
         "websockets": websockets.__version__,
@@ -123,6 +131,7 @@ def self_test():
         "soapyRemoteNoServer": soapy_error,
         "airspy": {kind: st["version"] for kind, st in airspy.items()},
         "airspyProbeError": airspy_probe["error"],
+        "rigctld": radio,
         "python": sys.version.split()[0],
     }))
     # [2026-12-16T21:30:00Z] Original: Windows only (sys.platform == "win32"); CI on Linux sets SDRME_REQUIRE_NATIVE_LIBS=1
@@ -151,6 +160,9 @@ def self_test():
     airspy_errors = [st["error"] for st in airspy.values() if not st["available"]]
     if strict and (airspy_errors or airspy_probe["error"]):
         print(f"Airspy library missing or not working: {airspy_errors or airspy_probe['error']}", file=sys.stderr)
+        sys.exit(1)
+    if strict and radio_error:
+        print(f"Hamlib's rigctld missing or not working: {radio_error}", file=sys.stderr)
         sys.exit(1)
     # The bundled RTL-SDR Blog library must be the one loaded (a system osmocom librtlsdr does not drive the V4's HF)
     bundle = getattr(sys, "_MEIPASS", "")

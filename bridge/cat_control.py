@@ -4,6 +4,7 @@ SDRME CAT control: lets logging / digital-mode programs (N1MM Logger+, WSJT-X, J
 read and set the receiver's frequency and mode, and follows the receiver when you tune in SDRME.
 
 Changelog (UTC):
+- 2027-01-01T20:00:00Z: Follow my radio: the shared RigState also drives a real radio (radio_link.py).
 - 2026-12-10T05:30:00Z: Initial version (v0.2.29-alpha).
   * Kenwood TS-2000 emulation on any number of serial ports at once (one end of a com0com / VSPE virtual
     pair each), like SDR Console's multi-port CAT: a change made by one program goes to SDRME and every
@@ -25,6 +26,9 @@ the rigctld server works without it.
 - 2026-12-16T00:50:00Z: FREEDV reports as USB (Kenwood mode 2) and a USB code from the CAT program keeps FREEDV
 - 2026-12-16T17:30:00Z: M17 (v0.2.76-alpha) reports as FM (Kenwood mode 4) and is kept when FM comes back, like DMR / YSF
   (v0.2.65-alpha).
+- 2027-01-01T20:00:00Z: Follow my radio (radio_link.py): RigState.on_drive tells it what SDRME or a program chose. The app now
+  says whether the user tuned (freq_user / mode_user) or it only repeats a value from CAT, so a user who tunes right after
+  a CAT change is no longer ignored.
 """
 
 import importlib
@@ -33,6 +37,8 @@ import subprocess
 import sys
 import threading
 import time
+
+import radio_link
 
 HAS_PYSERIAL = False
 try:
@@ -144,6 +150,7 @@ class RigState:
         self.tx = False
         self.version = 0                # bumps on every change, ports push AI updates when it moves
         self.on_external_change = None  # callback(freq_hz, app_mode_or_None, source)
+        self.on_drive = None            # callback(freq_hz=None, app_mode=None): a real radio should go there
         self._ext_until = 0.0           # ignore stale app echoes right after an external change
         self._ext_freq = None
 
@@ -160,28 +167,38 @@ class RigState:
         self.version += 1
 
     # --- from SDRME (the web app) ---
-    def set_from_app(self, freq_hz=None, app_mode=None):
+    def set_from_app(self, freq_hz=None, app_mode=None, freq_user=None, mode_user=None):
+        """freq_user / mode_user: True = chosen in SDRME, False = repeats a CAT value or the start value, None = not said."""
         with self.lock:
             changed = False
+            drive = {}
             if freq_hz is not None:
                 f = int(round(freq_hz))
                 now = time.monotonic()
                 # A program just set a frequency and SDRME has not caught up yet: don't let the stale
                 # app value bounce the radio back (it would look like the rig moved on its own)
                 stale = now < self._ext_until and self._ext_freq is not None and f != self._ext_freq
+                if freq_user:
+                    stale = False
                 if not stale and FREQ_MIN_HZ <= f <= FREQ_MAX_HZ and f != self.freq[self.rx_vfo]:
                     self.freq[self.rx_vfo] = f
                     changed = True
+                    if freq_user is not False:
+                        drive["freq_hz"] = f
             if app_mode:
                 m = str(app_mode).upper()
                 code = app_mode_to_kenwood(m)
                 if m != self.app_mode or code != self.mode:
+                    if mode_user is not False:
+                        drive["app_mode"] = m
                     self.app_mode = m
                     if code != self.mode:
                         self.mode = code
                         changed = True
             if changed:
                 self._bump()
+            if drive and self.on_drive:
+                self.on_drive(**drive)
             return changed
 
     # --- from a CAT program ---
@@ -205,6 +222,8 @@ class RigState:
                 cb(self.rx_freq, app_mode, source)
             except Exception as e:  # pragma: no cover
                 print(f"[CAT] notify error: {e}", file=sys.stderr, flush=True)
+        if self.on_drive and source != radio_link.RadioLink.SOURCE and (freq_changed or mode_changed):
+            self.on_drive(freq_hz=self.rx_freq if freq_changed else None, app_mode=self.app_mode if mode_changed else None)
 
     def set_vfo_freq(self, vfo, hz, source):
         with self.lock:
@@ -879,11 +898,17 @@ class CatManager:
         self.enabled = False
         self.ports = {}      # device -> SerialCatPort
         self.rigctld = None
+        self.radio = radio_link.RadioLink(self.state, lambda: self.rigctld.port if self.rigctld else None)
+        self.state.on_drive = self.radio.drive
         self.config = {"enabled": False, "ports": [], "rigctld": False, "rigctld_port": 4532}
 
     def configure(self, cfg):
-        """cfg: {"enabled": bool, "ports": [{"port": "COM11", "baud": 38400}], "rigctld": bool, "rigctld_port": 4532}"""
+        """cfg: {"enabled": bool, "ports": [{"port": "COM11", "baud": 38400}], "rigctld": bool, "rigctld_port": 4532,
+        "radio": settings of radio_link.clean_config}"""
+        radio = radio_link.clean_config(cfg.get("radio"))
         with self.lock:
+            if radio != self.radio.config:
+                self.radio.stop()  # first, so that its COM port is free for a program
             enabled = bool(cfg.get("enabled", False))
             wanted = {}
             for p in (cfg.get("ports") or [])[: self.MAX_PORTS]:
@@ -895,6 +920,9 @@ class CatManager:
                     wanted[dev] = baud
             if not enabled:
                 wanted = {}
+            # One program per COM port: the real radio's port is not for programs
+            if radio["enabled"]:
+                wanted.pop(radio["port"], None)
             # close ports no longer wanted (or with a new baud rate)
             for dev in list(self.ports):
                 sp = self.ports[dev]
@@ -916,15 +944,22 @@ class CatManager:
                 self.rigctld = RigctldServer(self.state, self.rigctld_host, rport)
                 self.rigctld.start()
             self.enabled = enabled
+            self.radio.configure(radio)
             self.config = {
                 "enabled": enabled,
                 "ports": [{"port": d, "baud": b} for d, b in wanted.items()],
                 "rigctld": bool(cfg.get("rigctld", False)),
                 "rigctld_port": rport,
+                "radio": radio,
             }
 
-    def update_from_app(self, freq_hz=None, app_mode=None):
-        self.state.set_from_app(freq_hz, app_mode)
+    def update_from_app(self, freq_hz=None, app_mode=None, freq_user=None, mode_user=None):
+        self.state.set_from_app(freq_hz, app_mode, freq_user, mode_user)
+
+    @property
+    def active(self):
+        """Something is running, so the app wants to see the status."""
+        return self.enabled or self.radio.config["enabled"]
 
     def status(self):
         with self.lock:
@@ -942,10 +977,12 @@ class CatManager:
                 "ports": [sp.info() for sp in self.ports.values()],
                 "rigctld": self.rigctld.info() if self.rigctld else None,
                 "rig": rig,
+                "radio": self.radio.report(),
             }
 
     def stop(self):
         with self.lock:
+            self.radio.stop()
             for sp in self.ports.values():
                 sp.stop()
             self.ports.clear()

@@ -15,6 +15,9 @@ Changelog (UTC):
 - 2026-12-29T19:00:00Z: ADS-B 3D view (NASA pictures, Natural Earth); Google Earth Pro, when installed by the user
 - 2026-12-29T23:45:00Z: Next version (branch feature/drm-decoder, not released yet): built-in DRM (Digital Radio Mondiale) decoder with AAC and xHE-AAC (`npm run test:drm-decoder`)
 - 2026-12-30T05:45:00Z: Next version (branch feature/hermes-lite-2, not released yet): Hermes Lite 2 and other openHPSDR Protocol 1 radios on the network, receive only (`npm run test:hpsdr`)
+- 2026-12-31T04:30:00Z: Jost and Kaushan Script fonts, Poly Haven veneer photos (vintage radio panel)
+- 2027-01-01T20:00:00Z: Hamlib (rigctld) with libusb, libgcc and winpthreads (Follow my radio)
+- 2027-01-01T22:00:00Z: CB radio panel: studio light from Poly Haven (CC0), same fonts as the vintage radio
 -->
 # Third-party notices and licences
 
@@ -48,7 +51,12 @@ This page states facts about the licences. It is not legal advice.
 |---|---|---|---|
 | React, React DOM, scheduler | User interface | MIT | `npm-bundled-notices.txt` |
 | Lucide icons (lucide-react) | Icons | ISC | `npm-bundled-notices.txt` |
+| Jost and Kaushan Script fonts | Lettering of the vintage radio and the CB radio panel. Jost: The Jost Project Authors; Kaushan Script: Pablo Impallari and Igino Marini. From `@fontsource/jost` and `@fontsource/kaushan-script`, unchanged | OFL-1.1 | `npm-bundled-notices.txt` |
+| Poly Haven wood photos | Wood of the vintage radio panel: [Okoume Veneer](https://polyhaven.com/a/okoume_veneer) and [Sapele Veneer 02](https://polyhaven.com/a/sapele_veneer_02) by Jenelle van Heerden, stained darker for this app; shipped with the app | [CC0 1.0](https://polyhaven.com/license) (public domain, no credit required) | |
+| Poly Haven studio light | Light and reflections in the pictures of the CB radio panel, which are made from our own 3D model. From `@pmndrs/assets`; the file itself is not part of the app | [CC0 1.0](https://polyhaven.com/license) (public domain, no credit required) | |
 | satellite.js | Satellite orbits (SGP4) for the SSTV Doppler correction | MIT | `npm-bundled-notices.txt` |
+| @airframes/acars-decoder | Contents of ACARS messages in plain words (ACARS and VDL2 modes), with the FANS CPDLC and ADS-C formats (https://github.com/airframesio/acars-decoder-typescript) | MIT | `npm-bundled-notices.txt` |
+| pako | Unpacks compressed ACARS messages (part of @airframes/acars-decoder) | MIT and Zlib | `npm-bundled-notices.txt` |
 | world-atlas (Natural Earth) | World map of the KiwiSDR receivers: land, borders and country names; coasts and borders in the Live Contact Map and in the ADS-B 3D view; shipped with the app (https://www.naturalearthdata.com) | ISC (package); map data public domain | `npm-bundled-notices.txt` |
 | NASA Blue Marble and Black Marble | Pictures of the earth by day and by night in the Live Contact Map of the FT8 / FT4 panel and in the ADS-B 3D view (GIBS layers BlueMarble_ShadedRelief_Bathymetry and VIIRS_Black_Marble), shipped with the app. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). NASA does not endorse this app | NASA open data ([data use guidance](https://www.earthdata.nasa.gov/learn/use-data/data-use-policy)), with acknowledgement | |
 | PyIRI (International Reference Ionosphere) | Table of the ionosphere (`src/data/ionosphere.bin`) for the band estimate of the Propagation window: monthly medians with the CCIR coefficients. Only the numbers are shipped, not the program (https://github.com/victoriyaforsythe/PyIRI). Forsythe et al. (2023), Space Weather | MIT (`licenses/PyIRI-MIT.txt`) | |
@@ -89,10 +97,12 @@ Notes:
 | libairspyhf 1.8.1 (airspyhf.dll) | Airspy HF+ / HF+ Discovery | BSD-3-Clause | https://github.com/airspy/airspyhf commit `eebf116c`; rebuild with `bridge/airspy/build_airspy.sh` |
 | libairspy 1.0.12 (airspy.dll) | Airspy R2 / Mini | BSD-3-Clause, MIT | https://github.com/airspy/airspyone_host commit `bd15be38` (before the 2025-06-11 licence change of later versions); same script |
 | inside airspyhf.dll and airspy.dll: libusb 1.0.27 | USB | LGPL-2.1 | https://github.com/libusb/libusb/releases/tag/v1.0.27; the same script relinks the DLLs |
+| Hamlib 4.7.2 (rigctld.exe, libhamlib-4.dll) | Follow my radio: control of a real radio; its own process | LGPL-2.1-or-later (library), GPL-2.0-or-later (rigctld program) | https://github.com/Hamlib/Hamlib/releases/tag/4.7.2, unchanged; the source is on the same page; `bridge/hamlib/build_hamlib.sh` downloads or rebuilds it |
+| Hamlib's Windows runtime files (libusb-1.0.dll, libgcc_s_seh-1.dll, libwinpthread-1.dll) | Needed by Hamlib on Windows | LGPL-2.1-or-later (libusb 1.0.24), GPL-3.0 with GCC Runtime Library Exception (libgcc), MIT and BSD-3-Clause (winpthreads) | From the same Hamlib release. Sources: https://github.com/libusb/libusb/releases/tag/v1.0.24, https://gcc.gnu.org/, https://www.mingw-w64.org/ |
 | RTL-SDR Blog driver (rtlsdr.dll) | RTL-SDR Blog V3 / V4 | GPL-2.0-or-later | https://github.com/rtlsdrblog/rtl-sdr-blog, the release the installer build downloaded |
 
 **Linux AppImage / .deb (v0.2.83-alpha)** ("Linux build: system libraries from Ubuntu 22.04" in Settings > Licences) ship the same parts built for Linux (`libcodec2.so`,
-`librade.so`, `libsdrmedrm.so`, `libftx.so`, `libsoapyremote.so`, `libairspyhf.so`, `libairspy.so`, from the same commits) plus:
+`librade.so`, `libsdrmedrm.so`, `libftx.so`, `libsoapyremote.so`, `libairspyhf.so`, `libairspy.so`, from the same commits, and `rigctld`, built from the source of the same Hamlib version) plus:
 
 | Part | Used for | Licence | Source |
 |---|---|---|---|
@@ -103,8 +113,8 @@ Notes:
 | libgcc_s, libstdc++ (Ubuntu 22.04) | C / C++ runtime | GPL-3.0 with GCC Runtime Library Exception | Ubuntu `gcc-12` source package |
 
 Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apache-2.0.txt`, `RADE-BSD-2-Clause.txt`,
-`Opus-BSD-3-Clause.txt`, `RADE-text-BSD-2-Clause.txt`, `ft8_lib-MIT.txt`, `BSL-1.0.txt`, `libairspyhf-BSD-3-Clause.txt`, `libairspy-BSD-MIT.txt` in [licenses/](licenses/). The bridge folder also keeps
-`nrsc5\LICENSE-nrsc5.txt` + `GPL-3.0.txt` and `freedv\LICENSE-*.txt` and `drm\LICENSE-*.txt` and `wsjtx\LICENSE-ft8_lib.txt` and `soapysdr\LICENSE-soapysdr.txt` and `airspy\LICENSE-*.txt` next to the libraries.
+`Opus-BSD-3-Clause.txt`, `RADE-text-BSD-2-Clause.txt`, `ft8_lib-MIT.txt`, `BSL-1.0.txt`, `libairspyhf-BSD-3-Clause.txt`, `libairspy-BSD-MIT.txt`, `GCC-Runtime-Library-Exception.txt`, `winpthreads-MIT-BSD-3-Clause.txt` in [licenses/](licenses/). The bridge folder also keeps
+`nrsc5\LICENSE-nrsc5.txt` + `GPL-3.0.txt` and `freedv\LICENSE-*.txt` and `drm\LICENSE-*.txt` and `wsjtx\LICENSE-ft8_lib.txt` and `soapysdr\LICENSE-soapysdr.txt` and `airspy\LICENSE-*.txt` and the texts for Hamlib in `hamlib\` next to the libraries.
 
 ## Installed, downloaded or accessed online by you (not shipped)
 
@@ -115,11 +125,11 @@ Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apach
 | External AMBE+2 vocoder (mbelib / mbelib-neo, user-supplied) | Optional AMBE+2 voice (DMR, YSF DN/V-D1, NXDN, P25 Phase 2) | ISC (code); DVSI US patent 8,359,197 B2 until May 2028 | Not shipped. Users supply their own compiled `libmbe` DLL / `.so` (or build locally via **Help > External AMBE+2 Vocoder...**) if permitted by local law |
 | nrsc5 (libnrsc5, user-supplied) | Optional HD Radio decoder (FM and AM / MW IBOC) | GPL-3.0-or-later | Not shipped. Users supply their own compiled `libnrsc5` DLL / `.so` (or build locally with `bridge/nrsc5/build_nrsc5.sh`) via **Help > External HD Radio (nrsc5)...** or the WFM / AM HD panel. HD Radio / HDC belong to Xperi |
 | FDK AAC 2.0.3 (libfdk-aac, user-supplied) | AAC and xHE-AAC sound of DRM stations | Fraunhofer FDK AAC licence (no patent licence) | Not shipped. Each user builds it from the published source code (**Help > AAC for DRM Radio...**, `bridge/aac_codec/build_aac_codec.py`) or selects their own library. Git-ignored and never in the installer. Do not share it together with SDRME_SDR |
-| OpenStreetMap tiles | Background maps Dark and Streets for ADS-B Radar & HFDL Global Map | OpenStreetMap ODbL (map data), OSM Foundation tile usage policy | Loaded live online (not shipped) from tile.openstreetmap.org. Attribution: *© OpenStreetMap contributors*. The app shows the tiles with dark colours (Dark) or darkened (Streets). [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/); [report a map error](https://www.openstreetmap.org/fixthemap) |
-| OpenTopoMap tiles | Background map Terrain for ADS-B Radar & HFDL Global Map, when chosen | CC-BY-SA 3.0 (map data: OpenStreetMap ODbL, SRTM) | Loaded live online (not shipped). Attribution: *Map data: © OpenStreetMap contributors, SRTM \| Map style: © [OpenTopoMap](https://opentopomap.org/about) ([CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))*. The app shows the tiles darkened |
-| NASA GIBS satellite imagery | Background map Satellite (Blue Marble) for ADS-B Radar & HFDL Global Map, when chosen | NASA open data ([data use guidance](https://www.earthdata.nasa.gov/learn/use-data/data-use-policy)), with acknowledgement | Loaded live online (not shipped). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). NASA does not endorse this app |
+| OpenStreetMap tiles | Background maps Dark and Streets for ADS-B Radar, HFDL Global Map & Aircraft data link | OpenStreetMap ODbL (map data), OSM Foundation tile usage policy | Loaded live online (not shipped) from tile.openstreetmap.org. Attribution: *© OpenStreetMap contributors*. The app shows the tiles with dark colours (Dark) or darkened (Streets). [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/); [report a map error](https://www.openstreetmap.org/fixthemap) |
+| OpenTopoMap tiles | Background map Terrain for ADS-B Radar, HFDL Global Map & Aircraft data link, when chosen | CC-BY-SA 3.0 (map data: OpenStreetMap ODbL, SRTM) | Loaded live online (not shipped). Attribution: *Map data: © OpenStreetMap contributors, SRTM \| Map style: © [OpenTopoMap](https://opentopomap.org/about) ([CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))*. The app shows the tiles darkened |
+| NASA GIBS satellite imagery | Background map Satellite (Blue Marble) for ADS-B Radar, HFDL Global Map & Aircraft data link, when chosen | NASA open data ([data use guidance](https://www.earthdata.nasa.gov/learn/use-data/data-use-policy)), with acknowledgement | Loaded live online (not shipped). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). NASA does not endorse this app |
 | Google Earth (Pro and web) | Shows the ADS-B aircraft live when the user clicks **Open live in Google Earth** or **Live on the web**; the KML files point to two symbols on Google's server | Proprietary, [Google Earth terms](https://www.google.com/help/terms_maps/) | Not shipped and not needed: a separate program that the user installs, or the website earth.google.com. The app sends nothing to Google by itself. With **Live on the web**, the website in the user's browser reads the aircraft from the app, without the position of the station. Google Earth itself loads its maps and the symbols |
-| ADSBdb, HexDB and adsb.lol | Public aircraft metadata, photo & route lookup (ADS-B / HFDL) | Public aviation lookup APIs | Queried live on demand; cached locally in memory |
+| ADSBdb, HexDB and adsb.lol | Public aircraft metadata, photo & route lookup (ADS-B / HFDL / ACARS / VDL2) | Public aviation lookup APIs | Queried live on demand; cached locally in memory |
 | Wikidata and Wikimedia Commons | Ship details & photos for ship numbers (MMSI) in the DSC log | Wikidata: CC0 1.0. Photos: the licence shown with each one (mostly Creative Commons) | Queried live when you click a ship number; the photo's author and licence are shown with it. The MarineTraffic and VesselFinder buttons only open their web pages; no data is read from them. Not affiliated |
 | NOAA Space Weather Prediction Center | Solar flux, Kp index and forecast, X-ray flares and NOAA scales in the Propagation window | Public domain (US government data) | Loaded live from services.swpc.noaa.gov while the window is open or its alert is on. NOAA does not endorse this app |
 | HamQSL.com solar data (N0NBH) | Band conditions by day and night in the Propagation window | Free online service, with credit; no formal licence | Loaded live from hamqsl.com, at most once per hour as the author asks. By Paul L. Herrman, N0NBH. Not affiliated |
@@ -144,6 +154,7 @@ Full texts: `GPL-3.0.txt`, `GPL-2.0.txt`, `LGPL-2.1.txt`, `LGPL-3.0.txt`, `Apach
 | Dyatlov map maker | Format of the KiwiSDR list file (https://github.com/priyom/dyatlov); no code copied | GPL-3.0-or-later |
 | openHPSDR Protocol 1 description, Hermes Lite 2 wiki and gateware | Hermes Lite 2 / HPSDR connection: packets, settings, gain and filter board (https://github.com/softerhardware/Hermes-Lite2). The driver in the Hardware Bridge is written from the description; no code copied | Several, see the project |
 | hl2_tcp, hpsdrconnector, piHPSDR, Quisk, AetherSDR | Cross-checks for the same connection: order of the packets, I/Q order, filter board bits; no code copied | MPL-2.0 (hl2_tcp), Apache-2.0 (hpsdrconnector), GPL-3.0 (piHPSDR, AetherSDR), GPL (Quisk) |
+| acarsdec and dumpvdl2 | VHF ACARS and VDL Mode 2: test recording, message texts to compare with, protocol constants (receivers written from the published standards; no code copied) | LGPL-2.0 (acarsdec), GPL-3.0 (dumpvdl2) |
 | dumphfdl and liquid-dsp | Cross-checks for ARINC 635 HFDL framing, scrambler, constellation and PDU field conventions (clean-room implementation; no code copied) | GPL-3.0 (dumphfdl), MIT (liquid-dsp) |
 
 Protocol tables (sync words, interleave orders, CRC polynomials) come from the published standards and were
